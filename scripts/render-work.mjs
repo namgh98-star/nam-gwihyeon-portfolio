@@ -33,10 +33,10 @@ function renderProject(project) {
   <a class="skip" href="#content">본문으로 이동</a>
   <header class="header frame">
     <a class="signature" href="../index.html" aria-label="남귀현 포트폴리오 홈">남귀현<span></span></a>
-    <nav aria-label="주 메뉴"><a href="../index.html#projects">대표 작업</a><a href="../index.html#tools">업무 도구</a><a href="../index.html#profile">프로필</a></nav>
+    <nav aria-label="주 메뉴"><a href="../detail.html#projects">대표 작업</a><a href="../detail.html#tools">업무 도구</a><a href="../detail.html#profile">프로필</a></nav>
   </header>
   <main id="content" class="frame detail" tabindex="-1">
-    <a class="back" href="../index.html#card-${escapeHtml(id)}">대표 작업 목록</a>
+    <a class="back" href="../detail.html#card-${escapeHtml(id)}">대표 작업 목록</a>
     <article aria-labelledby="project-title">
       <header class="detail-head">
         <div><p class="eyebrow">${escapeHtml(category)} · ${escapeHtml(period)}</p><h1 id="project-title">${escapeHtml(title)}</h1><p class="detail-context">${escapeHtml(context)}</p></div>

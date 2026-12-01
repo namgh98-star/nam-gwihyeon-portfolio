@@ -528,3 +528,5 @@ main{max-width:var(--max);margin:0 auto;padding:0 24px 96px}
 }
 .hv .scale-strip{grid-column:1/-1;margin-top:0}
 .hv .hero-kpis dd:not(.kpi-basis){font-size:clamp(21px,2.3vw,27px);white-space:nowrap}
+.nav-slides{font-weight:700;color:var(--acc)!important}
+@media screen and (max-width:899px){.nav-slides{display:none}}
