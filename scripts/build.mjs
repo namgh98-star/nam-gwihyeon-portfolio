@@ -44,7 +44,56 @@ await mkdir('site/projects',{recursive:true});
 // CSS 주소에 내용 해시를 붙여, 배포 직후 브라우저가 예전 CSS를 캐시로 쓰지 않게 함
 const cssVer=createHash('md5').update(await readFile('site/assets/portfolio.css')).digest('hex').slice(0,8);
 const slides=await readFile('content/slides.html','utf8');
-await Promise.all([writeFile('site/index.html', slides), writeFile('site/detail.html', home.replace('href="assets/portfolio.css"',`href="assets/portfolio.css?v=${cssVer}"`)), buildWork()]);
+function buildGrowthDeck(masterHtml){
+  const re=/<section class="slide[^"]*" data-sid="([^"]+)">[\s\S]*?<\/section>/g;
+  const map={};let firstIdx=-1,lastIdx=-1,m;
+  while((m=re.exec(masterHtml))){if(firstIdx<0)firstIdx=m.index;lastIdx=m.index+m[0].length;map[m[1]]=m[0];}
+  const order=['cover','intro','perf','ax','promo','crm','crm-sys','influencer','collab','end'];
+  for(const k of order){if(!map[k])throw Error('슬라이드 누락: '+k);}
+  const head=masterHtml.slice(0,firstIdx)
+    .replace('<title>남귀현 포트폴리오</title>','<title>남귀현 포트폴리오 · 그로스·퍼포먼스</title>')
+    .replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="숏폼 소재 실험과 라스트클릭 검증으로 ROAS를 만들고, Claude Code로 업무를 자동화하는 D2C 그로스 마케터 남귀현의 포트폴리오. 10장 요약.">');
+  const tail=masterHtml.slice(lastIdx)
+    .replaceAll('assets/nam-gwihyeon-portfolio.pdf','assets/nam-gwihyeon-portfolio-growth.pdf');
+  map.cover=map.cover
+    .replace('이커머스 · 자사몰 마케터 포트폴리오 · 2025 – 2026','D2C 그로스 · 퍼포먼스 마케터 포트폴리오 · 2025 – 2026')
+    .replace('원가와 데이터로 전환을 설계하고, AI 자동화로 자사몰 운영을 끝까지 챙기는 이커머스·CRM 마케터','숏폼 소재 실험과 라스트클릭 검증으로 ROAS를 만들고, Claude Code로 업무를 자동화하는 D2C 그로스 마케터')
+    .replace(/<div class="ckpi">[\s\S]*?<ol class="cidx">[\s\S]*?<\/ol>/,`<div class="ckpi">
+      <div><b><em>327.8%</em></b><span>Meta 숏폼 ROAS (6종)<br>라스트클릭 165.8% · 최고 488.2%</span></div>
+      <div><b><em>AX 3종</em></b><span>업무 자동화 직접 개발<br>371개 캠페인 통합 · 유료 툴 해지</span></div>
+      <div><b><em>13.8%</em> · <em>4.7%</em></b><span>자사몰 온사이트 전환<br>기획전 쿠폰 13.8% · 친구톡 4.7%</span></div>
+    </div>
+    <ol class="cidx">
+      <li><i>01</i>숏폼 6종 제작 · Meta 라스트클릭 검증<em>만들고</em></li>
+      <li><i class="b">AX</i>업무 자동화 도구 3종 직접 개발<em>만들고</em></li>
+      <li><i>02</i>원가율 기반 프로모션 쿠폰 집중<em>고르고</em></li>
+      <li><i>03</i>행동 세그먼트 CRM 전환 · 시스템화<em>고르고</em></li>
+      <li><i>04</i>인플루언서 시딩 · UGC 메타 소재화<em>챙기고</em></li>
+      <li><i>협업</i>5개 유관 부서 기획전 완결 운영<em>챙기고</em></li>
+    </ol>`)
+    .replace('namgh98-star.github.io/nam-gwihyeon-portfolio','namgh98-star.github.io/nam-gwihyeon-portfolio/growth.html');
+  map.perf=map.perf.replace('CASE 03 · 퍼포먼스','CASE 01 · 퍼포먼스');
+  map.promo=map.promo.replace('CASE 01 · 자사몰 프로모션','CASE 02 · 자사몰 프로모션');
+  map.crm=map.crm.replace('CASE 02 · CRM 마케팅','CASE 03 · CRM 마케팅');
+  map['crm-sys']=map['crm-sys'].replace('CASE 02 · CRM 시스템화','CASE 03 · CRM 시스템화');
+  map.collab=map.collab.replace('CASE 01 · 5개 부서 협업','CASE 02 · 5개 부서 협업');
+  map.end=map.end
+    .replace('남귀현 · 이커머스·CRM 마케터','남귀현 · 그로스·퍼포먼스 마케터')
+    .replaceAll('assets/nam-gwihyeon-portfolio.pdf','assets/nam-gwihyeon-portfolio-growth.pdf');
+  const body=order.map((k,i)=>{
+    let s=map[k];
+    if(i>=1&&i<=8)s=s.replace(/(<div class="foot"><span>[^<]*<\/span><span>)\d+(<\/span><\/div>)/,`$1${i+1}$2`);
+    return s;
+  }).join('\n\n');
+  return head+body+tail;
+}
+const growthSlides=buildGrowthDeck(slides);
+await Promise.all([
+  writeFile('site/index.html', slides),
+  writeFile('site/growth.html', growthSlides),
+  writeFile('site/detail.html', home.replace('href="assets/portfolio.css"',`href="assets/portfolio.css?v=${cssVer}"`)),
+  buildWork()
+]);
 for(let i=0;i<projects.length;i++){const p=projects[i];const next=projects[(i+1)%projects.length];const body=`<main id="main"><div class="breadcrumb"><a href="../detail.html#projects">프로젝트</a> / ${p.name}</div><header class="case-hero"><h1>${p.title}</h1><p class="lede">${p.intro}</p><dl class="meta"><div><dt>담당 범위</dt><dd>${p.role}</dd></div><div><dt>운영 환경</dt><dd>${p.scope}</dd></div><div><dt>자료 기준</dt><dd>${p.basis||'2026년 9월 기획안'}</dd></div></dl></header><div class="case-layout"><nav class="toc" aria-label="사례 목차"><a href="#problem">발견과 문제 정의</a><a href="#decision">가설·판단과 실행</a><a href="#results">결과</a><a href="#fieldwork">추가 업무</a><a href="#limits">회고와 다음 단계</a></nav><article>${p.sections.map(([id,title,html])=>`<section class="case-section" id="${id}"><h2>${title}</h2>${html}</section>`).join('')}</article></div><nav class="case-bottom" aria-label="다른 프로젝트"><a class="text-link" href="../detail.html#projects">프로젝트 목록</a><a class="text-link" href="${next.id}.html">${next.name} ${arrow}</a></nav></main>`;await writeFile(`site/projects/${p.id}.html`,shell(p.name,body,'../'));}
 await writeFile('site/.nojekyll','');
 await writeFile('site/404.html',shell('페이지를 찾을 수 없습니다','<main id="main" class="hero"><h1>페이지를 찾을 수 없습니다.</h1><p class="lede">주소를 확인하거나 포트폴리오 홈으로 돌아가 주세요.</p><a class="text-link" href="./index.html">포트폴리오 홈</a></main>'));

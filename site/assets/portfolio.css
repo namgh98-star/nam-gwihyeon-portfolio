@@ -531,3 +531,15 @@ main{max-width:var(--max);margin:0 auto;padding:0 24px 96px}
 .hv .hero-kpis dd:not(.kpi-basis){font-size:clamp(21px,2.3vw,27px);white-space:nowrap}
 .nav-slides{font-weight:700;color:var(--acc)!important}
 @media screen and (max-width:899px){.nav-slides{display:none}}
+.hv-mail{position:relative;z-index:1;margin:14px 0 0;font-size:13px;opacity:.9}.hv-mail a{color:#fff;text-decoration:none}.hv-mail a:hover{text-decoration:underline}
+.ce-kicker{margin:0 0 8px!important;font-size:13px;font-weight:700;opacity:.85!important;letter-spacing:.02em}
+.ce-upd{margin:20px 0 0!important;font-size:13px;opacity:.72!important}
+.ce-btn.g{background:var(--soft);color:var(--ink);font-size:13.5px;padding:10px 8px}
+.ce-btn.g:hover{background:var(--acc-soft);color:var(--acc)}
+.ce-btn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.ce-btn-row .ce-btn{margin-top:0}
+.ce-links{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:13px}
+.ce-copy{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--acc);cursor:pointer}.ce-copy:hover{text-decoration:underline}
+.ce-links a{color:var(--muted);text-decoration:none;font-weight:600}.ce-links a:hover{color:var(--ink)}
+.steps.team li{grid-template-columns:130px 1fr}
+@media screen and (max-width:600px){.steps.team li{grid-template-columns:1fr}.ce-btn-row{grid-template-columns:1fr}}
