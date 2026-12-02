@@ -95,6 +95,7 @@ main{max-width:var(--max);margin:0 auto;padding:0 24px 96px}
 .steps{list-style:none;padding:0!important}
 .steps{display:grid;gap:12px}
 .steps li{display:grid;grid-template-columns:44px 1fr;column-gap:10px;row-gap:2px;margin:0!important}
+.steps.team li{grid-template-columns:116px 1fr}
 .steps b{grid-row:span 2;color:var(--ink);font-size:15px;line-height:1.5}
 .steps em{font-style:normal;justify-self:start;padding:1px 9px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink)}
 .steps span{font-size:15px;color:var(--sub);line-height:1.5}
