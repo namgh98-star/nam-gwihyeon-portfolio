@@ -26,12 +26,13 @@ if(window.matchMedia&&matchMedia('(max-width: 899px)').matches&&!/[?&]deck\b/.te
 .verbs{margin:14px 0 0;font-size:38px;font-weight:800;line-height:1.28;letter-spacing:-.02em}
 .verbs em{font-style:normal;color:var(--acc)}.verbs span{display:block}
 .csub{margin:12px 0 0;font-size:16px;font-weight:600;color:var(--sub)}
-.ckpi{display:grid;grid-template-columns:repeat(3,1fr);margin:28px 0 0;border-top:2px solid var(--ink)}
-.ckpi div{padding:15px 14px 0 0}.ckpi div+div{padding-left:16px;border-left:1px solid var(--line)}
+.ckpi{display:grid;grid-template-columns:repeat(3,1fr);margin:24px 0 0;border-top:2px solid var(--ink)}
+.ckpi div{padding:14px 14px 0 0}.ckpi div+div{padding-left:16px;border-left:1px solid var(--line)}
 .ckpi b{display:block;font-size:28px;font-weight:800;letter-spacing:-.01em}.ckpi b em{font-style:normal;color:var(--acc)}
 .ckpi span{display:block;margin-top:5px;font-size:13px;color:var(--muted);line-height:1.45}
-.cidx{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:9px 26px;font-size:14.5px}
-.cidx li{display:flex;gap:10px;align-items:baseline}.cidx i{font-style:normal;font-size:11.5px;font-weight:800;color:#fff;background:var(--ink);padding:2px 6px;min-width:34px;text-align:center}
+.cidx{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:8px;font-size:15px}
+.cidx li{display:flex;gap:12px;align-items:baseline;padding:5px 0;border-bottom:1px solid #f0f2f5}.cidx li:last-child{border-bottom:0}
+.cidx i{font-style:normal;font-size:11.5px;font-weight:800;color:#fff;background:var(--ink);padding:2px 7px;min-width:34px;text-align:center}
 .cidx i.b{background:var(--acc)}
 .cidx em{font-style:normal;color:var(--acc);font-weight:700;margin-left:auto;white-space:nowrap;font-size:12.5px}
 .web{margin-top:auto;font-size:14px;color:var(--sub)}.web b{color:var(--ink)}
@@ -41,29 +42,26 @@ if(window.matchMedia&&matchMedia('(max-width: 899px)').matches&&!/[?&]deck\b/.te
 .s2-head{display:flex;justify-content:space-between;align-items:flex-end;margin-top:8px}
 .s2-head h2{margin:0;font-size:34px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
 .s2-head span{font-size:13.5px;color:var(--muted)}
-.tl{margin-top:26px;display:grid;grid-template-columns:1fr 1.12fr 1.12fr 1.95fr;gap:18px}
+.tl{margin-top:30px;display:grid;grid-template-columns:1fr 1.15fr 1.15fr 1.65fr;gap:20px}
 .tl>div{border-top:2px solid #cfd5de;padding-top:14px;display:flex;flex-direction:column}
 .tl>div.main{border-top:3px solid var(--acc)}
 .tl small{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
-.tl b{display:block;margin-top:5px;font-size:17px;font-weight:800;color:var(--ink)}
+.tl b{display:block;margin-top:6px;font-size:17.5px;font-weight:800;color:var(--ink)}
 .tl>div.main b{color:var(--acc)}
-.tl p{margin:4px 0 0;font-size:13px;color:var(--sub);line-height:1.5}
-.tl-grid{margin-top:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.tl-grid span{background:var(--acc-soft);color:var(--ink);border-radius:8px;padding:7px 8px;font-size:11.5px;line-height:1.35;font-weight:600}
-.tl-grid span i{display:block;font-style:normal;font-size:10.5px;font-weight:800;color:var(--acc);margin-bottom:2px}
-.sk-title{margin:30px 0 12px;display:flex;justify-content:space-between;align-items:baseline}
+.tl p{margin:5px 0 0;font-size:13.5px;color:var(--sub);line-height:1.55}
+.sk-title{margin:38px 0 14px;display:flex;justify-content:space-between;align-items:baseline}
 .sk-title h3{margin:0;font-size:15px;font-weight:800;color:var(--ink)}
 .sk-title span{font-size:12.5px;color:var(--muted)}
 .sk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.sk-card{background:var(--soft);border-radius:18px;padding:18px 20px}
+.sk-card{background:var(--soft);border-radius:18px;padding:20px 22px}
 .sk-card small{display:block;font-size:12px;font-weight:800;color:var(--acc)}
-.sk-card h4{margin:3px 0 12px;font-size:17px;font-weight:800}
-.sk-list{list-style:none;margin:0;padding:0;display:grid;gap:9px}
-.sk-list li{padding-top:8px;border-top:1px solid var(--line);font-size:13px;line-height:1.45;color:var(--sub)}
+.sk-card h4{margin:4px 0 14px;font-size:17.5px;font-weight:800}
+.sk-list{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.sk-list li{padding-top:10px;border-top:1px solid var(--line);font-size:13px;line-height:1.48;color:var(--sub)}
 .sk-list li:first-child{padding-top:0;border-top:0}
 .sk-list b{display:block;font-size:13.5px;font-weight:800;color:var(--ink);margin-bottom:2px}
 .sk-list b em{font-style:normal;margin-left:6px;padding:1px 6px;border-radius:5px;background:var(--acc-soft);color:var(--acc);font-size:11px;font-weight:700;vertical-align:1px}
-.meta-bar{margin-top:20px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:24px;font-size:13px;color:var(--sub);line-height:1.5}
+.meta-bar{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:24px;font-size:13px;color:var(--sub);line-height:1.5}
 .meta-bar b{color:var(--ink);margin-right:8px}
 
 .cs{display:grid;grid-template-columns:1fr 540px;column-gap:56px;grid-template-rows:auto auto 1fr}
@@ -75,9 +73,14 @@ if(window.matchMedia&&matchMedia('(max-width: 899px)').matches&&!/[?&]deck\b/.te
 .row:first-child{border-top:2px solid var(--ink)}
 .row dt{font-size:14px;font-weight:800;color:var(--acc);padding-top:2px}
 .row dd{margin:0;font-size:15px;line-height:1.58}.row dd ul{margin:0;padding-left:16px}
-.res{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;background:var(--acc-soft)}
-.res div{padding:14px 15px}.res div+div{border-left:1px solid #d6def8}
-.res b{display:block;font-size:23px;font-weight:800;color:var(--acc)}.res b.t{font-size:17px;padding:3px 0}.res span{font-size:12.5px;color:var(--sub);line-height:1.4;display:block;margin-top:2px}
+.res{display:grid;grid-template-columns:1.28fr 1fr 1fr;gap:10px;margin-top:14px}
+.res div{padding:14px 16px;background:var(--soft);border-radius:14px}
+.res div:first-child{background:var(--acc);color:#fff}
+.res b{display:block;font-size:19.5px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.res div:first-child b{font-size:22px;color:#fff}
+.res b.t{font-size:17px;padding:3px 0}
+.res span{font-size:12px;color:var(--muted);line-height:1.4;display:block;margin-top:3px}
+.res div:first-child span{color:rgba(255,255,255,.86)}
 .panel{margin:24px 0 0;border:1px solid var(--line);background:var(--soft);padding:22px 26px;display:flex;flex-direction:column;align-self:start}
 .panel h3{margin:0;font-size:15px;font-weight:800}.panel small{font-size:12.5px;color:var(--muted)}
 .fs{width:100%;text-align:center;padding:12px 14px;background:#fff;margin-top:8px;border:1px solid var(--line)}.fs b{display:block;font-size:14.5px}.fs span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
@@ -131,7 +134,6 @@ if(window.matchMedia&&matchMedia('(max-width: 899px)').matches&&!/[?&]deck\b/.te
 .band img{border-radius:18px}
 .cidx i{border-radius:6px}
 .row:first-child{border-top:2px solid var(--ink)}
-.res{border-radius:16px;overflow:hidden}
 .panel{border:0;border-radius:22px}
 .fs{border-radius:12px}
 .bars i{border-radius:10px 10px 0 0}.hb i{border-radius:8px}
@@ -193,10 +195,9 @@ if(window.matchMedia&&matchMedia('(max-width: 899px)').matches&&!/[?&]deck\b/.te
     <ol class="cidx">
       <li><i>01</i>숏폼 6종 제작 · Meta 라스트클릭 검증<em>만들고</em></li>
       <li><i class="b">AX</i>업무 자동화 도구 3종 직접 개발<em>만들고</em></li>
-      <li><i>02</i>고마진 상품 중심 프로모션 쿠폰<em>고르고</em></li>
+      <li><i>02</i>고마진 상품 프로모션 · 5개 부서 협업<em>고르고 · 챙기고</em></li>
       <li><i>03</i>행동 세그먼트 CRM 전환 · 소재 표준화<em>고르고</em></li>
       <li><i>04</i>인플루언서 60명 섭외 · 시딩 운영<em>챙기고</em></li>
-      <li><i>협업</i>5개 유관 부서 프로모션 완결 운영<em>챙기고</em></li>
     </ol>
     <p class="web">웹 포트폴리오 <b>namgh98-star.github.io/nam-gwihyeon-portfolio/growth.html</b></p>
   </div>
@@ -227,13 +228,7 @@ if(window.matchMedia&&matchMedia('(max-width: 899px)').matches&&!/[?&]deck\b/.te
     <div class="main">
       <small>2025.12 – 2026.12</small>
       <b>더블유아일랜드</b>
-      <p>주얼리 자사몰 마케터 · 프로모션, CRM, Meta 광고, 사내 자동화 도구까지 맡은 범위가 넓어졌습니다.</p>
-      <div class="tl-grid">
-        <span><i>01</i>프로모션 · 5부서 협업</span>
-        <span><i>02</i>행동 세그먼트 CRM</span>
-        <span><i>03</i>Meta 숏폼 광고</span>
-        <span><i>AX</i>업무 도구 3종 개발</span>
-      </div>
+      <p>주얼리 자사몰 마케터<br>프로모션 · 5부서 협업 · CRM · Meta 숏폼 · 자동화 도구 3종 개발</p>
     </div>
   </div>
   <div class="sk-title">
@@ -284,7 +279,7 @@ if(window.matchMedia&&matchMedia('(max-width: 899px)').matches&&!/[?&]deck\b/.te
     <div class="row"><dt>기준</dt><dd>카페24 SERA에서 <b>클릭당 주문금액이 높은 상품</b>을 먼저 고르고,<br>이지어드민 최소 재고 기준을 넘는 SKU만 광고했습니다.</dd></div>
     <div class="row"><dt>실행</dt><dd><ul><li>첫 장면과 후킹 카피를 짜서 9:16 숏폼 6종 직접 편집(CapCut)</li><li>클릭률 1위(CTR 5.1%)보다 전환 효율 1위(ROAS 488.2%)를 남기고, 매체 과대계상을 확인하려 라스트클릭을 따로 봤습니다</li></ul></dd></div>
   </dl>
-  <div class="res"><div><b>327.8%</b><span>Meta ROAS · 소재 6종 합계</span></div><div><b>165.8%</b><span>같은 기간 라스트클릭 기준</span></div><div><b>488.2%</b><span>최고 소재 ROAS · CTR 3.8%</span></div></div></div>
+  <div class="res"><div><b>327.8%</b><span>Meta ROAS · 숏폼 6종 합계</span></div><div><b>488.2%</b><span>최고 소재 ROAS · CTR 3.8%</span></div><div><b>165.8%</b><span>동기간 라스트클릭 기준</span></div></div></div>
   <div class="panel"><h3>숏폼 소재 6종 중 3종 · CTR vs ROAS</h3><small>직접 편집한 첫 장면 · Meta 전환과 라스트클릭 분리 확인</small>
     <div class="cr">
       <figure><img src="assets/ax/creative-1.jpg" alt="귀걸이 착용 숏폼 소재"><figcaption><b>488.2%</b>CTR 3.8%</figcaption></figure>
@@ -321,7 +316,7 @@ if(window.matchMedia&&matchMedia('(max-width: 899px)').matches&&!/[?&]deck\b/.te
     <div class="row" style="padding:10px 0"><dt>실행</dt><dd><ul><li>카페24 판매 · 이지어드민 원가로 쿠폰 원가율 계산 및 대상 선별</li><li>쿠폰 모두받기 배너 기획 · 카페24 세팅 · 오픈 전 랜딩 쿠폰 QA</li></ul></dd></div>
     <div class="row" style="padding:10px 0"><dt>협업</dt><dd><ul style="font-size:14px;line-height:1.48"><li><b>CEO</b> — 할인 방향 · 원가율 기준 컨펌</li><li><b>물류팀</b> — 상품 원가 · 사은품 재고 교차 확인</li><li><b>크리에이티브팀</b> — 기획전 페이지 · 배너 제작 요청 및 검수</li><li><b>MD(글로벌커머스팀)</b> — 공구 중복 상품 쿠폰 제외 · 원복 조율</li><li><b>CX팀</b> — 리워드 대상자 추출 · 지급 협조</li></ul></dd></div>
   </dl>
-  <div class="res"><div><b>13.8%</b><span>쿠폰 사용률 · 후반 3건 평균</span></div><div><b>15.0%</b><span>대표 행사 썸머 블랙 프라이데이</span></div><div><b>+53%</b><span>쿠폰 사용 건수 · 직전 행사 대비</span></div></div></div>
+  <div class="res"><div><b>5.7% → 13.8%</b><span>쿠폰 사용률 · 후반 3건 평균</span></div><div><b>+53%</b><span>쿠폰 사용 건수 · 직전 행사 대비</span></div><div><b>3일 만에 80%</b><span>쿠폰 모두받기 · 전월 대비</span></div></div></div>
   <div class="panel"><h3>기획전 쿠폰 사용률 · 오픈 전 QA</h3><small>2026년 1–8월 자사몰 프로모션 · 막대 길이는 실제 비율</small>
     <div class="bars">
       <div><b>5.7%</b><i style="height:62px"></i><span>초반 3건 평균</span></div>
@@ -342,7 +337,7 @@ if(window.matchMedia&&matchMedia('(max-width: 899px)').matches&&!/[?&]deck\b/.te
     <div class="row"><dt>기준</dt><dd>발송량을 늘리지 않았습니다. <b>살 신호가 있는 고객만 남기고</b>,<br>최근 같은 카테고리를 산 고객은 뺐습니다.</dd></div>
     <div class="row"><dt>실행</dt><dd><ul><li>장바구니 미구매 · 최근 N일 반복 방문 조건 세팅</li><li>최근 구매자 제외 조건 설계 · 고객명 개인화 카피</li></ul></dd></div>
   </dl>
-  <div class="res"><div><b>4.7%</b><span>전환율 (3.3%에서)</span></div><div><b>82%</b><span>개인화 메시지 비중 (7%에서)</span></div><div><b>844%</b><span>대표 캠페인 ROAS · 단일</span></div></div></div>
+  <div class="res"><div><b>3.3% → 4.7%</b><span>친구톡 전환율 · 카페24 기준</span></div><div><b>7% → 82%</b><span>고객명 개인화 발송 비중</span></div><div><b>844%</b><span>단일 대표 캠페인 ROAS</span></div></div></div>
   <div class="panel"><h3>발송 대상 설계</h3><small>실제 기간 · 횟수는 N으로 표기</small>
     <div class="fs"><b>전체 회원</b><span>기존: 이 모수 전체에 일괄 발송</span></div>
     <div class="fs s2"><b>행동 조건으로 좁힘</b><span>장바구니 미구매 또는 최근 N일 N회 이상 방문</span></div>
@@ -376,7 +371,7 @@ if(window.matchMedia&&matchMedia('(max-width: 899px)').matches&&!/[?&]deck\b/.te
     <div class="row"><dt>기준</dt><dd>업로드를 의무로 강요하지 않고,<br><b>응답 연동 시트와 주간 리마인드</b>로 참여와 완주를 챙겼습니다.</dd></div>
     <div class="row"><dt>실행</dt><dd><ul><li>DM 60명 제안 → 19명 확정 · 릴스 18건, 스포츠 유튜브 13채널 무상 협찬</li><li>더블유아일랜드에서 협업 영상 Meta 광고 채택 · 올영 세일 가이드 당일 수정(47분 재승인) · 13인 사전검수</li></ul></dd></div>
   </dl>
-  <div class="res"><div><b>19명 · 18건</b><span>참여 확정 · 업로드 (DM 60명)</span></div><div><b>18.2만 회</b><span>릴스 18건 누적 조회 · 유튜브 13채널</span></div><div><b>Meta 채택</b><span>협업 영상 광고 소재 2차 활용</span></div></div></div>
+  <div class="res"><div><b>18.2만 회</b><span>릴스 18건 · DM 60→19명</span></div><div><b>13채널</b><span>스포츠 유튜브 무상 협찬</span></div><div><b>Meta 채택</b><span>협업 영상 광고 소재 2차 활용</span></div></div></div>
   <div class="panel"><h3>인스타그램 시딩 · 뷰티 디바이스</h3><small>팔로워 5K–50K · 막대 길이는 실제 비율</small>
     <div class="hb"><div><span>DM 제안</span><i style="width:100%"></i><b>60명</b></div><div><span>참여 확정</span><i style="width:32%"></i><b>19명</b></div><div class="a"><span>릴스 업로드</span><i style="width:30%"></i><b>18건</b></div></div>
     <img class="shot" src="assets/deck/influencer-feedback.png" alt="많이 협업해봤지만 담당자가 제일 친절했다며 다음에도 제안해달라는 인플루언서 메시지">
