@@ -104,19 +104,27 @@ button:focus-visible,a:focus-visible,input:focus-visible{
 @keyframes fadeUp{from{opacity:.6;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.tool-panel.on{animation:none}}
 
-/* Context Header Strip */
+/* Context Header Strip — 3-Level Hierarchy */
 .ctx{
-  display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
-  margin-bottom:10px;
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  margin-bottom:14px;
 }
-.ctx h1{font-size:23px;font-weight:900;letter-spacing:-.03em;line-height:1.25}
-.ctx h1 em{font-style:normal;color:var(--acc)}
+.ctx-badge{
+  display:inline-flex;align-items:center;padding:3px 8px;border-radius:6px;
+  background:var(--ink);color:#fff;font-size:11px;font-weight:800;letter-spacing:.04em;
+  margin-bottom:7px;
+}
+.ctx h1{font-size:27px;font-weight:900;letter-spacing:-.03em;line-height:1.18;color:var(--ink)}
+.ctx-sub{
+  margin-top:5px;font-size:14.5px;font-weight:700;color:var(--acc);letter-spacing:-.01em;line-height:1.4;
+}
 .ctx-metrics{display:flex;gap:8px;flex-wrap:wrap}
 .ctx-m{
-  background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px 13px;
-  display:flex;align-items:baseline;gap:6px;font-size:12.5px;color:var(--sub);font-weight:600;
+  background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 14px;
+  display:flex;flex-direction:column;gap:2px;min-width:118px;
 }
-.ctx-m b{font-size:15px;font-weight:900;color:var(--ink)}
+.ctx-m b{font-size:18px;font-weight:900;color:var(--ink);line-height:1.15;letter-spacing:-.02em}
+.ctx-m span{font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.3}
 .ctx-m.hi{border-color:var(--acc-border);background:var(--acc-soft)}
 .ctx-m.hi b{color:var(--acc)}
 
@@ -412,7 +420,9 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
   <section class="tool-panel on" data-tool-panel="ax-01" aria-label="AX 01 CRM 성과 대시보드">
     <header class="ctx">
       <div>
-        <h1>AX 01 · CRM 성과 대시보드 <em>4개 솔루션 통합 · 세그먼트 · 마진 선별</em></h1>
+        <span class="ctx-badge">AX 01</span>
+        <h1>CRM 성과 대시보드</h1>
+        <p class="ctx-sub">- 4개 솔루션 통합 · 세그먼트 · 마진 선별</p>
       </div>
       <div class="ctx-metrics">
         <div class="ctx-m hi"><b class="num">371개</b><span>통합 판정 캠페인</span></div>
@@ -685,7 +695,9 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
   <section class="tool-panel" data-tool-panel="ax-02" aria-label="AX 02 프로모션 운영 대시보드">
     <header class="ctx">
       <div>
-        <h1>AX 02 · 프로모션 운영 대시보드 <em>원가 연동 · 자동 필터 · QA 17건</em></h1>
+        <span class="ctx-badge">AX 02</span>
+        <h1>프로모션 운영 대시보드</h1>
+        <p class="ctx-sub">- 물류 원가 연동 · 쿠폰 자동 필터 · 오픈 전 QA 17건</p>
       </div>
       <div class="ctx-metrics">
         <div class="ctx-m hi"><b class="num">3종</b><span>API 쿠폰 자동 등록</span></div>
@@ -889,7 +901,9 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
   <section class="tool-panel" data-tool-panel="ax-03" aria-label="AX 03 PPL 통합 관리 대시보드 v2.0">
     <header class="ctx">
       <div>
-        <h1>AX 03 · PPL 통합 관리 대시보드 v2.0 <em>스프레드시트 8개 → 대시보드 일원화</em></h1>
+        <span class="ctx-badge">AX 03</span>
+        <h1>PPL 관리 대시보드</h1>
+        <p class="ctx-sub">- 스프레드시트 8개 → 대시보드 일원화</p>
       </div>
       <div class="ctx-metrics">
         <div class="ctx-m hi"><b class="num">53건</b><span>승인~정산 추적</span></div>
