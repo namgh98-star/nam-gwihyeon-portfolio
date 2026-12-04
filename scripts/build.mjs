@@ -87,11 +87,142 @@ function buildGrowthDeck(masterHtml){
 }
 const growthSlides=buildGrowthDeck(slides);
 const axGuide=await readFile('content/ax-guide.html','utf8');
+const portfolioMd=await readFile('site/portfolio.md','utf8');
+function escHtml(s){return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');}
+function inlineMd(s){
+  return escHtml(s)
+    .replace(/`([^`]+)`/g,'<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
+    .replace(/\*([^*]+)\*/g,'<em>$1</em>')
+    .replace(/(https?:\/\/[^\s<)]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
+}
+function renderMd(md){
+  const lines=md.replace(/\r\n/g,'\n').split('\n');
+  let out=[],i=0;
+  while(i<lines.length){
+    const line=lines[i];
+    if(!line.trim()){i++;continue;}
+    if(/^---+$/.test(line.trim())){out.push('<hr>');i++;continue;}
+    const hm=line.match(/^(#{1,3})\s+(.*)$/);
+    if(hm){const lv=hm[1].length;out.push(`<h${lv}>${inlineMd(hm[2])}</h${lv}>`);i++;continue;}
+    if(line.trim().startsWith('|')&&i+1<lines.length&&/^\|[\s:|-]+\|$/.test(lines[i+1].trim())){
+      const parseRow=r=>r.trim().replace(/^\|/,'').replace(/\|$/,'').split('|').map(c=>c.trim());
+      const head=parseRow(line);i+=2;
+      const rows=[];while(i<lines.length&&lines[i].trim().startsWith('|')){rows.push(parseRow(lines[i]));i++;}
+      out.push('<div class="tbl-wrap"><table><thead><tr>'+head.map(c=>`<th>${inlineMd(c)}</th>`).join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>`<td>${inlineMd(c)}</td>`).join('')+'</tr>').join('')+'</tbody></table></div>');
+      continue;
+    }
+    if(/^\d+\.\s+/.test(line)){
+      let items=[];while(i<lines.length&&/^\d+\.\s+/.test(lines[i])){items.push(`<li>${inlineMd(lines[i].replace(/^\d+\.\s+/,''))}</li>`);i++;}
+      out.push('<ol>'+items.join('')+'</ol>');continue;
+    }
+    if(/^-\s+/.test(line)){
+      let items=[];
+      while(i<lines.length&&/^(\s*)-\s+/.test(lines[i])){
+        const m=lines[i].match(/^(\s*)-\s+(.*)$/);
+        if(m[1].length>=2&&items.length){
+          const prev=items.pop();
+          items.push(prev.includes('<ul class="sub">')?prev.replace(/<\/ul><\/li>$/,`<li>${inlineMd(m[2])}</li></ul></li>`):prev.replace(/<\/li>$/,`<ul class="sub"><li>${inlineMd(m[2])}</li></ul></li>`));
+        }else{items.push(`<li>${inlineMd(m[2])}</li>`);}
+        i++;
+      }
+      out.push('<ul>'+items.join('')+'</ul>');continue;
+    }
+    out.push(`<p>${inlineMd(line)}</p>`);i++;
+  }
+  return out.join('\n');
+}
+function buildAiPage(md){
+  const rendered=renderMd(md);
+  const rawEsc=escHtml(md);
+  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>남귀현 포트폴리오 · AI 검토용 텍스트판</title><meta name="description" content="채용 담당자·실무자·AI 스크리닝을 위한 남귀현 포트폴리오 텍스트판(Markdown). 원클릭 복사 및 .md 다운로드 지원."><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><style>
+:root{--ink:#14171c;--sub:#4b5563;--muted:#6b7280;--line:#e5e7eb;--soft:#f4f6f9;--acc:#1a56db;--acc-soft:#eef4ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--soft);color:var(--ink);font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:920px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.back{color:var(--ink);text-decoration:none;font-size:14px;font-weight:700;padding:7px 12px;border-radius:10px;border:1px solid var(--line);background:#fff}
+.back:hover{background:var(--soft)}
+.spacer{flex:1}
+.tabs{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:3px}
+.tabs button{border:0;background:transparent;color:var(--sub);font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border-radius:7px;cursor:pointer}
+.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.btn{border:0;background:var(--acc);color:#fff;font:inherit;font-size:13.5px;font-weight:700;padding:8px 14px;border-radius:10px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{filter:brightness(.94)}
+.btn.g{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.g:hover{background:var(--acc-soft);color:var(--acc);border-color:#c7d9ff}
+.wrap{max-width:920px;margin:28px auto 64px;padding:0 20px}
+.notice{background:var(--acc-soft);border:1px solid #d5e3ff;color:#1e3a8a;border-radius:14px;padding:14px 18px;font-size:14px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.notice b{color:#123796}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:36px 40px;box-shadow:0 8px 30px rgba(15,23,42,.04)}
+.doc h1{font-size:26px;line-height:1.3;margin:0 0 18px;letter-spacing:-.02em}
+.doc h2{font-size:19px;line-height:1.35;margin:32px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line);letter-spacing:-.01em}
+.doc h3{font-size:15.5px;line-height:1.45;margin:22px 0 8px;color:var(--acc)}
+.doc p{margin:8px 0}
+.doc ul,.doc ol{margin:8px 0 14px;padding-left:22px}
+.doc li{margin:5px 0}
+.doc ul.sub{margin:6px 0 6px;padding-left:20px;color:var(--sub)}
+.doc hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+.doc code{background:#f1f5f9;padding:2px 6px;border-radius:5px;font-size:.9em;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.doc a{color:var(--acc);text-decoration:none;word-break:break-all}
+.doc a:hover{text-decoration:underline}
+.tbl-wrap{overflow-x:auto;margin:14px 0}
+.doc table{width:100%;border-collapse:collapse;font-size:14px}
+.doc th,.doc td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.doc th{background:var(--soft);font-weight:700;white-space:nowrap}
+.raw{display:none;margin:0;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13.5px;line-height:1.7;color:#1f2937}
+body.mode-raw .doc{display:none}
+body.mode-raw .raw{display:block}
+@media(max-width:640px){.card{padding:22px 18px}.topbar-in{padding:10px 14px}.spacer{display:none}}
+</style></head><body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="back" id="back-link" href="index.html">← 돌아가기</a>
+    <div class="spacer"></div>
+    <div class="tabs" role="tablist" aria-label="보기 방식">
+      <button type="button" id="tab-doc" class="on" role="tab" aria-selected="true">읽기 모드</button>
+      <button type="button" id="tab-raw" role="tab" aria-selected="false">원본 Markdown</button>
+    </div>
+    <button type="button" class="btn" id="copy-btn">전체 복사 (AI 붙여넣기용)</button>
+    <a class="btn g" href="portfolio.md" download="nam-gwihyeon-portfolio.md">.md 다운로드 ↓</a>
+  </div>
+</header>
+<main class="wrap">
+  <div class="notice">
+    <span><b>AI 채용 검토 · 실무자 빠른 스크리닝용 텍스트판</b> — 우측 <b>전체 복사</b>를 눌러 ChatGPT · Claude 등에 바로 붙여넣으실 수 있습니다.</span>
+  </div>
+  <article class="card">
+    <div class="doc">${rendered}</div>
+    <pre class="raw" id="raw-text">${rawEsc}</pre>
+  </article>
+</main>
+<script>
+(function(){
+  var ref=document.referrer||'';
+  var back=document.getElementById('back-link');
+  if(ref.indexOf('growth.html')>-1){back.href='growth.html';back.textContent='← 슬라이드로';}
+  else if(ref.indexOf('detail.html')>-1){back.href='detail.html';back.textContent='← 상세 페이지로';}
+  else if(ref.indexOf('index.html')>-1){back.href='index.html';back.textContent='← 슬라이드로';}
+  var tDoc=document.getElementById('tab-doc'),tRaw=document.getElementById('tab-raw');
+  function setMode(raw){document.body.classList.toggle('mode-raw',raw);tDoc.classList.toggle('on',!raw);tRaw.classList.toggle('on',raw);tDoc.setAttribute('aria-selected',String(!raw));tRaw.setAttribute('aria-selected',String(raw));}
+  tDoc.onclick=function(){setMode(false);};tRaw.onclick=function(){setMode(true);};
+  var copyBtn=document.getElementById('copy-btn'),rawText=document.getElementById('raw-text').textContent;
+  copyBtn.onclick=function(){
+    var done=function(){copyBtn.textContent='복사 완료 ✓';setTimeout(function(){copyBtn.textContent='전체 복사 (AI 붙여넣기용)';},2000);};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(rawText).then(done);}
+    else{var ta=document.createElement('textarea');ta.value=rawText;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();done();}
+  };
+})();
+</script>
+</body></html>`;
+}
+const aiPage=buildAiPage(portfolioMd);
 await Promise.all([
   writeFile('site/index.html', slides),
   writeFile('site/growth.html', growthSlides),
   writeFile('site/detail.html', home.replace('href="assets/portfolio.css"',`href="assets/portfolio.css?v=${cssVer}"`)),
   writeFile('site/ax-guide.html', axGuide),
+  writeFile('site/ai.html', aiPage),
   buildWork()
 ]);
 for(let i=0;i<projects.length;i++){const p=projects[i];const next=projects[(i+1)%projects.length];const body=`<main id="main"><div class="breadcrumb"><a href="../detail.html#projects">프로젝트</a> / ${p.name}</div><header class="case-hero"><h1>${p.title}</h1><p class="lede">${p.intro}</p><dl class="meta"><div><dt>담당 범위</dt><dd>${p.role}</dd></div><div><dt>운영 환경</dt><dd>${p.scope}</dd></div><div><dt>자료 기준</dt><dd>${p.basis||'2026년 9월 기획안'}</dd></div></dl></header><div class="case-layout"><nav class="toc" aria-label="사례 목차"><a href="#problem">발견과 문제 정의</a><a href="#decision">가설·판단과 실행</a><a href="#results">결과</a><a href="#fieldwork">추가 업무</a><a href="#limits">회고와 다음 단계</a></nav><article>${p.sections.map(([id,title,html])=>`<section class="case-section" id="${id}"><h2>${title}</h2>${html}</section>`).join('')}</article></div><nav class="case-bottom" aria-label="다른 프로젝트"><a class="text-link" href="../detail.html#projects">프로젝트 목록</a><a class="text-link" href="${next.id}.html">${next.name} ${arrow}</a></nav></main>`;await writeFile(`site/projects/${p.id}.html`,shell(p.name,body,'../'));}
