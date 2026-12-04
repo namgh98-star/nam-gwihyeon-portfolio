@@ -343,44 +343,63 @@ code{font-family:inherit;font-weight:700;background:#e2e8f0;color:var(--ink);pad
     <div class="tool-head">
       <div>
         <span class="tool-tag">AX 01 · CRM 성과 대시보드</span>
-        <h2 id="ax-01-h">4개 솔루션 자동 수집 · <em>371개 캠페인 단일 기준 판정</em></h2>
+        <h2 id="ax-01-h">4개 솔루션 자동 수집 · <em>371개 판정부터 AI 판단 큐 · 세그먼트까지</em></h2>
       </div>
       <div class="tool-kpis">
         <span><b>371개</b>통합 판정 캠페인</span>
         <span><b>4곳</b>연동 솔루션 자동 수집</span>
-        <span><b>7일</b>카페24 UTM 단일 기준</span>
+        <span><b>6대 모듈</b>판단 큐·세그먼트·코호트</span>
       </div>
     </div>
 
     <div class="ba-strip">
-      <div><b>전</b>솔루션 4곳 관리자 화면을 매일 따로 열어 시트에 옮겨 적고, 매출 기여 기준이 달라 캠페인 간 비교 불가</div>
-      <div class="after"><b>후</b>매일 자동 수집 → 카페24 UTM 주문(발송 후 7일) 단일 기준으로 통합 → 한 화면에서 캠페인별 ROAS 자동 판정</div>
+      <div><b>전</b>솔루션 4곳 관리자 화면을 매일 따로 열어 시트에 옮겨 적고, 매출 기여 기준이 달라 캠페인 간 비교 및 누락 점검 불가</div>
+      <div class="after"><b>후</b>매일 자동 수집 → 카페24 UTM(7일) 단일 기준 판정 → 아침 AI 판단 큐 · 히어로 세그먼트 · D+7 회고 · 리텐션 코호트까지 한 화면 통합</div>
     </div>
 
-    <div class="split">
-      <div class="mock" aria-label="AX 01 CRM 성과 대시보드 기능 목업">
-        <div class="mock-bar">
-          <i class="dot"></i><i class="dot"></i><i class="dot"></i>
-          <span class="url">crm-dashboard · 성과</span>
-          <span class="demo-badge">UI 구조 목업 · 예시 데이터</span>
-        </div>
-        <div class="mock-body">
-          <div class="m-row">
-            <div style="display:flex;align-items:center;gap:10px">
-              <strong style="font-size:16px">성과</strong>
-              <div class="m-tabs"><span class="on">성과</span><span>데이터 정리 146</span></div>
-            </div>
-            <div style="display:flex;align-items:center;gap:8px">
-              <span style="font-size:11px;color:var(--ok);font-weight:700">● 마지막 수집 09:50</span>
-              <span class="m-btn">성과 최신화</span><i class="pin">1</i>
-            </div>
+    <!-- Full-width authentic CRM OS shell mockup -->
+    <div class="mock" aria-label="AX 01 CRM 성과 대시보드 전체 화면 목업">
+      <div class="mock-bar">
+        <i class="dot"></i><i class="dot"></i><i class="dot"></i>
+        <span class="url">crm-dashboard · 성과 (/utm-performance)</span>
+        <span class="demo-badge">UI 구조 목업 · 예시 데이터</span>
+      </div>
+      <div class="app-shell">
+        <aside class="app-side">
+          <div class="app-logo">
+            <b>CRM 성과 대시보드</b>
+            <small>브랜드 A · 브랜드 B 전환</small>
           </div>
+          <div class="app-side-sub">핵심 <i class="pin" style="width:17px;height:17px;font-size:10px">1</i></div>
+          <ul class="app-nav">
+            <li>오늘 (AI 판단 큐)</li>
+            <li class="on">성과 · 데이터 정리</li>
+          </ul>
+          <div class="app-side-sub">자동화 (채널·세그먼트)</div>
+          <ul class="app-nav">
+            <li>발송 예정 <span style="font-size:9px;color:var(--acc);font-weight:800">NEW</span></li>
+            <li>플친 · 알림톡 · 앱푸시</li>
+            <li>문자 · 특별 할인</li>
+            <li>세그먼트 (히어로)</li>
+          </ul>
+          <div class="app-side-sub">도구 · 자료</div>
+          <ul class="app-nav">
+            <li>마케팅 캘린더</li>
+            <li>링크 · UTM 만들기</li>
+            <li>고객 (코호트)</li>
+          </ul>
+        </aside>
 
-          <div class="m-card m-row">
+        <div class="app-main">
+          <div class="m-row">
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-              <span style="color:var(--muted);font-weight:700">범위</span>
+              <strong style="font-size:15px">성과</strong>
+              <div class="m-tabs"><span class="on">성과</span><span>데이터 정리</span></div>
               <div class="m-pills"><span class="on">이번 달</span><span>지난달</span><span>최근 30일</span><span>12개월</span></div>
-              <span style="color:var(--sub)">기간 <b>예시 11.01 ~ 11.20</b> · 캠페인 37개</span><i class="pin">2</i>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px">
+              <span style="font-size:10.5px;color:var(--ok);font-weight:700">● 마지막 수집 09:50</span>
+              <span class="m-btn">성과 최신화</span><i class="pin">2</i>
             </div>
           </div>
 
@@ -392,73 +411,71 @@ code{font-family:inherit;font-weight:700;background:#e2e8f0;color:var(--ink);pad
                 <div class="m-bar"><i style="width:77%"></i><i class="b" style="width:23%"></i></div>
                 <small>데일리 77% · 스팟 23%</small>
               </div>
-              <div class="m-kpi"><small>통합 ROAS <i class="pin">3</i></small><b style="color:var(--acc)">예시 ROAS</b><small style="margin-top:4px">매출 카페24 · 스팟 7일 기준</small></div>
+              <div class="m-kpi">
+                <small>통합 ROAS · 임계 게이지 <i class="pin">3</i></small>
+                <b style="color:var(--acc)">예시 ROAS</b>
+                <div style="margin-top:4px"><span class="m-pills"><span class="green">달성</span><span class="amber">미달</span><span class="pink">손실</span></span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tool-mini-row">
+            <div class="mini-box">
+              <b>매출 추이 · 7일 ROAS (차트 ↔ 표 토글)</b>
+              <p>일별 스택 막대(<code>업체별</code> / <code>데일리·스팟</code>) + 7일 이동평균 및 목표 ROAS 기준선 비교</p>
+            </div>
+            <div class="mini-box">
+              <b>업체별 매출 비중 · 클릭 필터</b>
+              <p>솔루션별 매출 비중·데일리/스팟 구성·판정 배지 카드 (클릭 시 해당 업체 성과만 즉시 필터링)</p>
             </div>
           </div>
 
           <div class="m-card">
-            <div class="m-row" style="margin-bottom:8px">
-              <div><strong style="font-size:13px">스팟</strong> <span style="color:var(--muted)">이번 기간 4회 · 기간 전 회차 포함</span></div>
-              <div style="display:flex;align-items:center;gap:6px">
-                <span style="color:var(--acc);font-weight:700">회고 쓸 차례 6회 →</span>
+            <div class="m-row" style="margin-bottom:6px">
+              <div><strong style="font-size:12.5px">스팟</strong> <span style="color:var(--muted);font-size:11px">목록 ↔ 달력 히트맵 · 회차 상세(D+0~D+7 · 회고)</span></div>
+              <div style="display:flex;align-items:center;gap:5px">
+                <span style="color:var(--acc);font-weight:700;font-size:11px">회고 쓸 차례 →</span>
                 <span class="m-btn soft">업체 전체 ▾</span>
-                <span class="m-btn soft">목록 ▾</span><i class="pin">4</i>
+                <span class="m-btn soft">목록 / 달력 ▾</span><i class="pin">4</i>
               </div>
             </div>
             <table class="m-tbl">
               <thead><tr><th>보낸 날</th><th>발송 캠페인 (예시)</th><th>발송비</th><th>매출 (7일)</th><th>ROAS</th><th>판정</th></tr></thead>
               <tbody>
-                <tr><td>11/17</td><td><b>[예시] 블랙 프라이데이 마감 안내</b></td><td>—</td><td>예시</td><td>—</td><td><span class="m-pills"><span>매출 확인 전</span></span></td></tr>
-                <tr><td>11/17</td><td><b>[예시] 홀리데이 위크 세그먼트</b></td><td>—</td><td>예시</td><td>—</td><td><span class="m-pills"><span class="amber">집계 중 D+2</span></span></td></tr>
-                <tr><td>11/04</td><td><b>[예시] 장바구니 미구매 리마인드</b></td><td>예시</td><td>예시</td><td><b style="color:var(--acc)">예시</b></td><td><span class="m-pills"><span class="green">기준 충족</span></span></td></tr>
-                <tr><td>11/03</td><td><b>[예시] BF 핫딜 선오픈 안내</b></td><td>—</td><td>예시</td><td>—</td><td><span class="m-pills"><span>발송비 확인 전</span></span></td></tr>
+                <tr><td>예시일</td><td><b>[예시] 블랙 프라이데이 마감 안내</b></td><td>—</td><td>예시</td><td>—</td><td><span class="m-pills"><span>매출 확인 전</span></span></td></tr>
+                <tr><td>예시일</td><td><b>[예시] 홀리데이 위크 세그먼트</b></td><td>—</td><td>예시</td><td>—</td><td><span class="m-pills"><span class="amber">집계 중 D+2</span></span></td></tr>
+                <tr><td>예시일</td><td><b>[예시] 장바구니 미구매 리마인드</b></td><td>예시</td><td>예시</td><td><b style="color:var(--acc)">예시</b></td><td><span class="m-pills"><span class="green">달성</span></span></td></tr>
               </tbody>
             </table>
+            <div style="margin-top:8px;padding-top:7px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;font-size:11px;color:var(--sub)">
+              <span><b>데일리 상시 자동</b> · 직전 대비 등락 · 판정 배지</span>
+              <span style="color:var(--warn);font-weight:700">손실 · 매출 0원 자동화 접이식 경고 ▾</span>
+            </div>
           </div>
         </div>
       </div>
-
-      <div>
-        <ol class="feat-list">
-          <li>
-            <span class="num">1</span>
-            <div>
-              <h3>4개 솔루션 매일 자동 수집 · 실패 알림</h3>
-              <p>데이터라이즈·스냅푸시 등 4곳 관리자 데이터를 수기 복붙 없이 매일 자동 수집합니다. 수집 실패 시 감시 알림을 띄우고, <code>데이터 정리</code> 탭에서 미매핑 건을 바로 보정합니다.</p>
-            </div>
-          </li>
-          <li>
-            <span class="num">2</span>
-            <div>
-              <h3>기간 필터 연동 &amp; 데일리·스팟 비중 분리</h3>
-              <p><code>이번 달 / 지난달 / 최근 30일 / 12개월</code> 범위가 하단 카드·목록 전체에 동시 적용됩니다. 상시 자동화(데일리)와 캠페인 발송(스팟)의 매출 비중을 한눈에 비교합니다.</p>
-            </div>
-          </li>
-          <li>
-            <span class="num">3</span>
-            <div>
-              <h3>카페24 UTM(발송 후 7일) 단일 기준 판정</h3>
-              <p>솔루션마다 다른 매출 귀속 기준을 배제하고, 카페24 UTM 주문(발송 후 7일) 한 기준으로 371개 캠페인의 ROAS를 자동 판정합니다.</p>
-            </div>
-          </li>
-          <li>
-            <span class="num">4</span>
-            <div>
-              <h3>발송 회고 · 달력/목록 보기 · 히어로 세그먼트</h3>
-              <p>집계 완료 시점에 맞춰 <code>회고 쓸 차례</code>를 자동 안내합니다. 대표·이사 요청에 따라 고성과 세그먼트 조건을 바로 정렬·공유할 수 있게 구성했습니다.</p>
-            </div>
-          </li>
-        </ol>
-
-        <details class="proof">
-          <summary>실제 사내 운영 화면 캡처 보기 (금액·솔루션명 블러) <span>열기 ▾</span></summary>
-          <div class="proof-body">
-            <img src="assets/ax/crm-board.jpg" alt="AX 01 CRM 성과 대시보드 실제 화면, 금액과 솔루션명 가림" loading="lazy">
-            <small>실제 재직 중 운영한 화면 일부 · NDA 준수를 위해 금액·ROAS·솔루션명 가림</small>
-          </div>
-        </details>
-      </div>
     </div>
+
+    <div class="mod-head">
+      <h3>CRM 성과 대시보드 6대 핵심 모듈 (실제 구축 범위)</h3>
+      <span>아침 판단 큐부터 자동 수집 · D+7 회고 · 히어로 세그먼트 · 고객 코호트까지</span>
+    </div>
+    <div class="mod-grid">
+      <div class="mod-card"><small>MODULE 01</small><h4>오늘 판단 큐 (AI 자동 분류)</h4><p>밤사이 자동 연결·분류 요약과 함께 저효율 데일리 경고, 매출 0원 자동화, 고성과 스팟, 7일 경과 회고 대상을 우선순위 큐로 제시.</p></div>
+      <div class="mod-card"><small>MODULE 02</small><h4>성과 대시보드 · 달력 히트맵</h4><p>4개 솔루션 매일 자동 수집, 카페24 UTM(7일) 단일 기준 371개 판정, 일별 매출·7일 ROAS 추이 및 목록/월간 달력 뷰 전환 지원.</p></div>
+      <div class="mod-card"><small>MODULE 03</small><h4>회차 상세 · D+7 귀속 · 회고</h4><p>캠페인 클릭 시 D+0~D+7 누적 ROAS, <code>1,000건당 매출</code>, 과거 스팟 중앙값 비교와 원인·다음 액션 회고 기록 모달 제공.</p></div>
+      <div class="mod-card"><small>MODULE 04</small><h4>데이터 정리 · 판정 감사 로그</h4><p>소재 이미지 자동 매칭(<code>확실해요/골라 주세요</code>), 미연결 발송비 짝 맞추기, 최근 7일 자동 분류 변경(관찰 중→데일리 등) 이력 추적.</p></div>
+      <div class="mod-card"><small>MODULE 05</small><h4>히어로 세그먼트 · 추천/통계</h4><p>표본 보정 ROAS·1천 건당 매출 기준 <code>★ 히어로</code> 세그먼트 정렬, 예상 모수·비용·ROAS 시뮬레이션 및 규칙 기반 조건 빌더 제공.</p></div>
+      <div class="mod-card"><small>MODULE 06</small><h4>채널 자동화 · 고객 코호트</h4><p>2주 <code>발송 예정</code> 매트릭스, 플친·알림톡·앱푸시·문자·특별 할인 워크스페이스, 4개월 캘린더 및 1·3·6개월 가입 리텐션 코호트.</p></div>
+    </div>
+
+    <details class="proof">
+      <summary>실제 사내 운영 화면 캡처 보기 (금액·솔루션명 블러) <span>열기 ▾</span></summary>
+      <div class="proof-body">
+        <img src="assets/ax/crm-board.jpg" alt="AX 01 CRM 성과 대시보드 실제 화면, 금액과 솔루션명 가림" loading="lazy">
+        <small>실제 재직 중 운영한 화면 일부 · NDA 준수를 위해 금액·ROAS·솔루션명 가림</small>
+      </div>
+    </details>
   </section>
 
   <!-- ==================== AX 02 ==================== -->
