@@ -3,307 +3,614 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="남귀현이 직접 개발·운영한 사내 마케팅 도구 3종(CRM, 프로모션, PPL v2.0)의 핵심 화면 목업.">
-<title>AX 업무 자동화 3종 목업 | 남귀현 포트폴리오</title>
+<meta name="description" content="남귀현이 직접 개발·운영한 사내 마케팅 도구 3종(CRM 성과 대시보드, 프로모션 운영 대시보드, PPL 통합 관리 v2.0)의 인터랙티브 UI 쇼케이스.">
+<title>AX 업무 자동화 3종 쇼케이스 | 남귀현 포트폴리오</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
 <style>
 :root{
-  --ink:#0f172a;--sub:#475569;--muted:#64748b;--line:#e2e8f0;--bg:#f8fafc;--card:#ffffff;
-  --acc:#1b4fd8;--acc-soft:#eef3ff;
-  --ok:#059669;--ok-soft:#ecfdf5;--warn:#dc2626;--warn-soft:#fef2f2;--amber:#d97706;--amber-soft:#fffbeb;
+  --canvas:#f6f7f9;
+  --surface:#ffffff;
+  --subtle:#f8fafc;
+  --ink:#0f172a;
+  --sub:#475569;
+  --muted:#64748b;
+  --line:#e2e8f0;
+  --line-strong:#cbd5e1;
+  --acc:#1b4fd8;
+  --acc-hover:#153eb0;
+  --acc-soft:#eef3ff;
+  --acc-border:#c7d7fe;
+  --ok:#047857;
+  --ok-soft:#ecfdf5;
+  --ok-border:#a7f3d0;
+  --warn:#b91c1c;
+  --warn-soft:#fef2f2;
+  --warn-border:#fecaca;
+  --amber:#b45309;
+  --amber-soft:#fffbeb;
+  --amber-border:#fde68a;
+  --r-frame:16px;
+  --r-card:10px;
+  --r-ctrl:7px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html,body{height:100%}
 body{
   font-family:'Pretendard','Malgun Gothic',-apple-system,BlinkMacSystemFont,sans-serif;
-  color:var(--ink);background:var(--bg);line-height:1.45;word-break:keep-all;
+  color:var(--ink);background:var(--canvas);line-height:1.5;word-break:keep-all;
+  -webkit-font-smoothing:antialiased;overflow-x:clip;
 }
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{
+  outline:2px solid var(--acc);outline-offset:2px;
+}
+.num{font-variant-numeric:tabular-nums}
+.ic{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-/* Topbar */
+/* Top Navigation */
 .topbar{
   position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);
   backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
 }
 .topbar-in{
-  max-width:1160px;margin:0 auto;padding:12px 24px;
-  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  max-width:1240px;margin:0 auto;padding:11px 24px;
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
 }
-.brand{font-weight:900;font-size:15px;display:flex;align-items:center;gap:8px}
-.brand i{font-style:normal;background:var(--acc);color:#fff;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px}
-.jumps{display:flex;gap:6px;margin-left:8px;flex-wrap:wrap}
-.jumps a{font-size:13px;font-weight:700;color:var(--sub);padding:6px 12px;border-radius:999px;background:#f1f5f9}
-.jumps a:hover{background:var(--acc-soft);color:var(--acc)}
-.backs{margin-left:auto;display:flex;gap:8px}
-.backs a{font-size:13px;font-weight:700;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:#fff}
-.backs a.pri{background:var(--ink);border-color:var(--ink);color:#fff}
-.backs a.pri:hover{background:var(--acc);border-color:var(--acc)}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:14.5px;letter-spacing:-.02em}
+.brand-mark{
+  width:26px;height:26px;border-radius:7px;background:var(--ink);color:#fff;
+  display:grid;place-items:center;font-size:11px;font-weight:900;letter-spacing:.02em;
+}
+.tool-switch{
+  display:inline-flex;background:#f1f5f9;padding:3px;border-radius:10px;gap:2px;
+  border:1px solid var(--line);margin-left:6px;
+}
+.tool-switch button{
+  border:0;background:transparent;padding:7px 14px;border-radius:7px;
+  font-size:13px;font-weight:700;color:var(--sub);display:inline-flex;align-items:center;gap:6px;
+  transition:background .15s,color .15s,box-shadow .15s;
+}
+.tool-switch button:hover{color:var(--ink)}
+.tool-switch button.on{
+  background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(15,23,42,.08);
+}
+.tool-switch button .code{
+  font-size:10.5px;font-weight:800;color:var(--muted);background:#e2e8f0;
+  padding:1px 6px;border-radius:4px;
+}
+.tool-switch button.on .code{background:var(--acc);color:#fff}
 
-/* Wrap & Hero */
-.wrap{max-width:1160px;margin:0 auto;padding:32px 24px 64px}
-.hero{margin-bottom:28px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
-.hero h1{font-size:clamp(24px,3vw,32px);font-weight:900;letter-spacing:-.03em}
-.hero p{margin-top:6px;font-size:14.5px;color:var(--sub)}
-.nda-pill{
-  font-size:12px;font-weight:700;color:var(--acc);background:var(--acc-soft);
-  border:1px solid #c7d7fe;padding:7px 13px;border-radius:999px;white-space:nowrap;
+.top-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.sample-tag{
+  display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;
+  color:var(--sub);background:#f8fafc;border:1px solid var(--line);padding:5px 10px;border-radius:999px;
+}
+.sample-tag i{width:6px;height:6px;border-radius:50%;background:var(--acc);display:inline-block}
+.nav-btn{
+  font-size:13px;font-weight:700;padding:7px 13px;border-radius:8px;
+  border:1px solid var(--line);background:#fff;color:var(--ink);
+  transition:border-color .15s,color .15s,background .15s;
+}
+.nav-btn:hover{border-color:var(--acc);color:var(--acc)}
+.nav-btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.nav-btn.dark:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+
+/* Main Stage */
+.stage{max-width:1240px;margin:0 auto;padding:24px 24px 48px}
+.anchor-sp{position:relative;top:-70px;height:0;display:block}
+.tool-panel{display:none}
+.tool-panel.on{display:block;animation:fadeUp .22s cubic-bezier(.16,1,.3,1)}
+@keyframes fadeUp{from{opacity:.6;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.tool-panel.on{animation:none}}
+
+/* Context Header Strip */
+.ctx{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  margin-bottom:16px;
+}
+.ctx h1{font-size:24px;font-weight:900;letter-spacing:-.03em;line-height:1.25}
+.ctx h1 em{font-style:normal;color:var(--acc)}
+.ctx p{font-size:13.5px;color:var(--sub);margin-top:3px}
+.ctx-metrics{display:flex;gap:8px;flex-wrap:wrap}
+.ctx-m{
+  background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px 13px;
+  display:flex;align-items:baseline;gap:6px;font-size:12.5px;color:var(--sub);font-weight:600;
+}
+.ctx-m b{font-size:15px;font-weight:900;color:var(--ink)}
+.ctx-m.hi{border-color:var(--acc-border);background:var(--acc-soft)}
+.ctx-m.hi b{color:var(--acc)}
+
+/* App Window Frame */
+.app-frame{
+  background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r-frame);
+  overflow:hidden;box-shadow:0 14px 38px rgba(15,23,42,.07);
+}
+.app-chrome{
+  background:#f8fafc;border-bottom:1px solid var(--line);padding:9px 16px;
+  display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);
+}
+.dots{display:flex;gap:5px}
+.dots i{width:9px;height:9px;border-radius:50%;background:#cbd5e1;display:block}
+.addr{
+  background:#fff;border:1px solid var(--line);border-radius:6px;padding:3px 11px;
+  font-size:11.5px;color:var(--sub);font-weight:600;display:inline-flex;align-items:center;gap:6px;
+}
+.addr .live-dot{width:6px;height:6px;border-radius:50%;background:#10b981}
+.chrome-note{
+  margin-left:auto;font-size:11.5px;font-weight:700;color:var(--acc);
+  display:inline-flex;align-items:center;gap:5px;
 }
 
-/* Tool Card */
-.tool-sec{
-  background:var(--card);border:1px solid var(--line);border-radius:20px;
-  padding:26px 28px;margin-bottom:28px;box-shadow:0 4px 18px rgba(15,23,42,.04);
-  scroll-margin-top:72px;
-}
-.tool-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-.tool-head .tag{
-  display:inline-block;font-size:11.5px;font-weight:800;color:var(--acc);
-  background:var(--acc-soft);padding:3px 10px;border-radius:999px;margin-right:8px;vertical-align:2px;
-}
-.tool-head h2{font-size:21px;font-weight:900;letter-spacing:-.025em;display:inline}
-.tool-head h2 em{font-style:normal;color:var(--acc)}
-.chips{display:flex;gap:6px;flex-wrap:wrap}
-.chips span{font-size:12px;font-weight:700;background:#f1f5f9;color:var(--ink);padding:5px 11px;border-radius:8px}
-.chips span b{color:var(--acc);margin-right:3px}
-
-/* Mockup Shell */
-.mock{border:1px solid #cbd5e1;border-radius:14px;overflow:hidden;background:#f8fafc}
-.mock-bar{
-  background:#f1f5f9;border-bottom:1px solid var(--line);padding:8px 14px;
-  display:flex;align-items:center;gap:6px;
-}
-.dot{width:9px;height:9px;border-radius:50%;background:#cbd5e1;display:inline-block}
-.mock-bar .hint{margin-left:auto;font-size:11.5px;font-weight:800;color:var(--acc)}
-
-.shell{display:grid;grid-template-columns:204px 1fr;min-height:370px}
-.side{
-  background:#fff;border-right:1px solid var(--line);padding:14px 12px;
+/* App Shell: Left Sidebar + Right Workspace */
+.shell{display:grid;grid-template-columns:224px 1fr;min-height:460px}
+.sidebar{
+  background:#fbfcfd;border-right:1px solid var(--line);padding:16px 12px;
   display:flex;flex-direction:column;gap:4px;
 }
-.side .stitle{font-size:12.5px;font-weight:900;color:var(--ink);padding:0 8px 8px;border-bottom:1px solid var(--line);margin-bottom:6px}
-.side button{
-  width:100%;text-align:left;border:0;background:transparent;
-  padding:9px 10px;border-radius:9px;font-size:13px;font-weight:700;color:var(--sub);
-  display:flex;align-items:center;justify-content:space-between;transition:background .12s,color .12s;
+.sb-head{padding:2px 10px 12px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.sb-head b{display:block;font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.sb-head small{font-size:11px;color:var(--muted)}
+.sb-sec{font-size:10.5px;font-weight:800;color:var(--muted);padding:8px 10px 4px;letter-spacing:.03em;text-transform:uppercase}
+.sb-btn{
+  width:100%;border:0;background:transparent;text-align:left;
+  padding:9px 10px;border-radius:var(--r-ctrl);font-size:13px;font-weight:600;color:var(--sub);
+  display:flex;align-items:center;gap:9px;position:relative;
+  transition:background .12s,color .12s;
 }
-.side button:hover{background:#f1f5f9;color:var(--ink)}
-.side button.on{background:var(--acc);color:#fff}
-.side .sfoot{margin-top:auto;padding:10px 8px 0;font-size:11px;color:var(--muted);border-top:1px solid var(--line)}
+.sb-btn:hover{background:#f1f5f9;color:var(--ink)}
+.sb-btn.on{background:var(--acc-soft);color:var(--acc);font-weight:800}
+.sb-btn.on::before{
+  content:"";position:absolute;left:0;top:7px;bottom:7px;width:3px;
+  border-radius:0 3px 3px 0;background:var(--acc);
+}
+.sb-btn .badge{
+  margin-left:auto;font-size:10px;font-weight:800;padding:1px 6px;border-radius:999px;
+  background:#e2e8f0;color:var(--sub);
+}
+.sb-btn.on .badge{background:var(--acc);color:#fff}
+.sb-foot{
+  margin-top:auto;padding:12px 10px 2px;border-top:1px solid var(--line);
+  font-size:11px;color:var(--muted);line-height:1.45;
+}
 
-.main{padding:20px 22px;display:flex;flex-direction:column;justify-content:center}
-.pane{display:none;flex-direction:column;gap:14px}
-.pane.on{display:flex}
+.workspace{background:#f8fafc;padding:22px 24px;min-width:0}
+.view{display:none;flex-direction:column;gap:14px}
+.view.on{display:flex;animation:fadeUp .18s ease-out}
 
-.pane-hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.pane-hd h3{font-size:17px;font-weight:900;color:var(--ink);letter-spacing:-.02em}
-.pane-hd span{font-size:12.5px;font-weight:700;color:var(--acc)}
+.vw-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.vw-head h2{font-size:17px;font-weight:900;letter-spacing:-.02em;color:var(--ink)}
+.vw-head .sub{font-size:12.5px;color:var(--muted);margin-top:1px}
 
-/* Clean UI blocks */
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.kpis.k4{grid-template-columns:repeat(4,1fr)}
-.kpi{background:#fff;border:1px solid var(--line);border-radius:11px;padding:13px 15px}
-.kpi small{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-bottom:4px}
-.kpi b{font-size:18px;font-weight:900;color:var(--ink)}
-.kpi.blue{background:var(--acc-soft);border-color:#bfdbfe}
-.kpi.blue b{color:var(--acc)}
-.kpi.ok{background:var(--ok-soft);border-color:#a7f3d0}
-.kpi.ok b{color:var(--ok)}
-.kpi.bad{background:var(--warn-soft);border-color:#fecaca}
-.kpi.bad b{color:var(--warn)}
-.kpi.amber{background:var(--amber-soft);border-color:#fde68a}
-.kpi.amber b{color:var(--amber)}
+/* Surface Cards & Controls */
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r-card);padding:15px 17px;min-width:0}
+.app-frame,.tool-panel,.shell>*,.g2>*,.g2-64>*,.g3>*,.g4>*,.kpi-row>*{min-width:0}
+.card-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.card-hd h3{font-size:13px;font-weight:800;color:var(--ink)}
+.card-hd span{font-size:11.5px;color:var(--muted);font-weight:600}
 
-.bar{height:7px;border-radius:99px;background:#e2e8f0;overflow:hidden;margin:7px 0 4px;display:flex}
-.bar i{display:block;background:#334155}
-.bar i.l{background:#94a3b8}
+.kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kpi-row.k4{grid-template-columns:repeat(4,1fr)}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r-card);padding:14px 16px}
+.kpi .lbl{font-size:11.5px;font-weight:700;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+.kpi .val{font-size:22px;font-weight:900;color:var(--ink);letter-spacing:-.02em;margin-top:5px;line-height:1.15}
+.kpi .meta{font-size:11.5px;color:var(--sub);margin-top:6px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.kpi.ok{background:var(--ok-soft);border-color:var(--ok-border)}
+.kpi.ok .val{color:var(--ok)}
+.kpi.bad{background:var(--warn-soft);border-color:var(--warn-border)}
+.kpi.bad .val{color:var(--warn)}
+.kpi.amber{background:var(--amber-soft);border-color:var(--amber-border)}
+.kpi.amber .val{color:var(--amber)}
+.kpi.blue{background:var(--acc-soft);border-color:var(--acc-border)}
+.kpi.blue .val{color:var(--acc)}
 
-.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+/* Bullet Gauge (ui-ux-pro-max chart recommendation) */
+.bullet{position:relative;height:10px;border-radius:99px;overflow:hidden;display:flex;margin-top:8px}
+.bullet .r1{width:30%;background:#fecaca}
+.bullet .r2{width:35%;background:#fde68a}
+.bullet .r3{width:35%;background:#bbf7d0}
+.bullet .fill{position:absolute;left:0;top:2px;bottom:2px;background:var(--acc);border-radius:99px}
+.bullet .target{position:absolute;top:0;bottom:0;width:2.5px;background:var(--ink)}
+
+/* Segmented pills & tags */
+.seg-bar{display:inline-flex;background:#f1f5f9;padding:3px;border-radius:8px;gap:2px}
+.seg-bar button{
+  border:0;background:transparent;padding:5px 11px;border-radius:6px;
+  font-size:12px;font-weight:700;color:var(--sub);
+}
+.seg-bar button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.07)}
+
+.tag{
+  display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;
+  font-size:11px;font-weight:800;background:#f1f5f9;color:var(--sub);white-space:nowrap;
+}
+.tag.ok{background:var(--ok-soft);color:var(--ok)}
+.tag.bad{background:var(--warn-soft);color:var(--warn)}
+.tag.amber{background:var(--amber-soft);color:var(--amber)}
+.tag.blue{background:var(--acc-soft);color:var(--acc)}
+
+.btn{
+  display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:var(--r-ctrl);
+  border:1px solid var(--line);background:#fff;color:var(--ink);font-size:12px;font-weight:700;
+}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.pri:hover{background:var(--acc-hover)}
+
+/* Data Tables */
 .tbl{width:100%;border-collapse:collapse;font-size:12.5px}
-.tbl th{text-align:left;font-size:11px;font-weight:700;color:var(--muted);padding:7px 10px;border-bottom:1px solid var(--line);background:#f8fafc}
-.tbl td{padding:9px 10px;border-bottom:1px solid #f1f5f9;font-weight:600}
+.tbl th{
+  text-align:left;font-size:11px;font-weight:700;color:var(--muted);
+  padding:8px 10px;border-bottom:1px solid var(--line);background:#f8fafc;
+}
+.tbl th.r,.tbl td.r{text-align:right}
+.tbl td{padding:9px 10px;border-bottom:1px solid #f1f5f9;color:var(--ink)}
 .tbl tr:last-child td{border-bottom:0}
-.tbl .hi{background:#eff6ff;color:var(--acc);font-weight:900;border-left:2px solid var(--acc);border-right:2px solid var(--acc)}
-.tbl th.hi{border-top:2px solid var(--acc);color:var(--acc)}
-.tbl tr:last-child td.hi{border-bottom:2px solid var(--acc)}
+.tbl tr.dim td{opacity:.42}
+.tbl .hi-col{background:#eff6ff;color:var(--acc);font-weight:800;border-left:2px solid var(--acc);border-right:2px solid var(--acc)}
+.tbl th.hi-col{border-top:2px solid var(--acc);color:var(--acc)}
+.tbl tr:last-child td.hi-col{border-bottom:2px solid var(--acc)}
 
-.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:800;background:#f1f5f9;color:var(--sub)}
-.pill.ok{background:var(--ok-soft);color:var(--ok)}
-.pill.bad{background:var(--warn-soft);color:var(--warn)}
-.pill.amber{background:var(--amber-soft);color:var(--amber)}
-.pill.blue{background:var(--acc-soft);color:var(--acc)}
-.chk{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:var(--ok-soft);color:var(--ok);font-weight:900;font-size:12px}
-
+/* Grids */
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g2-64{display:grid;grid-template-columns:1.35fr 1fr;gap:12px}
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 
-/* Formula / Flow strip */
-.eq{
-  background:var(--acc-soft);border:1.5px solid #93c5fd;border-radius:12px;padding:16px 18px;
-  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+/* Interactive Condition Checkboxes (AX 01 Segment) */
+.cond-list{display:flex;flex-direction:column;gap:7px}
+.cond{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;
+  border:1px solid var(--line);background:#fff;cursor:pointer;transition:border-color .12s,background .12s;
 }
-.eq .step{background:#fff;border-radius:9px;padding:10px 14px;text-align:center;flex:1;min-width:100px}
-.eq .step small{display:block;font-size:11px;color:var(--muted)}
-.eq .step b{font-size:15px;font-weight:900}
-.eq .op{font-size:18px;font-weight:900;color:var(--acc)}
+.cond:has(input:checked){border-color:var(--acc-border);background:var(--acc-soft)}
+.cond input{width:16px;height:16px;accent-color:var(--acc);flex:none}
+.cond b{display:block;font-size:12.5px;color:var(--ink)}
+.cond small{display:block;font-size:11px;color:var(--sub)}
 
-/* Timer Banner */
-.tbar{display:flex;gap:6px}
-.tbar button{border:1px solid var(--line);background:#fff;padding:5px 11px;border-radius:8px;font-size:12px;font-weight:700;color:var(--sub)}
-.tbar button.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.timer{background:#0f172a;color:#fff;border-radius:12px;padding:18px;text-align:center}
-.timer.urgent{background:linear-gradient(135deg,#991b1b,#dc2626)}
-.timer.ended{background:#475569}
-.timer small{display:block;font-size:12px;opacity:.85;margin-bottom:4px}
-.timer .num{font-size:26px;font-weight:900;letter-spacing:.04em;font-variant-numeric:tabular-nums}
-
-/* Proof toggle */
-.proof{margin-top:14px;border:1px solid var(--line);border-radius:10px;background:#fff}
-.proof summary{
-  padding:9px 14px;font-size:12.5px;font-weight:700;color:var(--sub);cursor:pointer;
-  list-style:none;display:flex;justify-content:space-between;
+/* Interactive Range Sliders (AX 01 Margin / AX 02 Select) */
+.ctrl-strip{
+  display:grid;grid-template-columns:1fr 1fr auto;gap:14px;align-items:center;
+  background:#fff;border:1px solid var(--line);border-radius:var(--r-card);padding:13px 16px;
 }
-.proof summary::-webkit-details-marker{display:none}
-.proof summary span{color:var(--acc)}
-.proof-in{padding:0 14px 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
-.proof-in img{width:100%;border-radius:8px;border:1px solid var(--line);display:block}
+.slider-box label{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--sub);margin-bottom:5px}
+.slider-box label b{color:var(--acc);font-size:13.5px}
+.slider-box input[type=range]{width:100%;accent-color:var(--acc);cursor:pointer}
 
-/* Footer CTA */
-.foot{
-  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
-  background:var(--ink);color:#fff;border-radius:14px;padding:18px 24px;
+/* Rank Badge (No Emoji!) */
+.rank{
+  display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;
+  font-size:11.5px;font-weight:900;background:#e2e8f0;color:var(--ink);
 }
-.foot a{font-size:13px;font-weight:700;padding:8px 14px;border-radius:9px;background:#fff;color:var(--ink)}
-.foot a.g{background:rgba(255,255,255,.14);color:#fff}
-.foot a:hover{background:var(--acc);color:#fff}
+.rank.r1{background:var(--ink);color:#fff}
+.rank.r2{background:var(--acc);color:#fff}
+.rank.r3{background:var(--acc-soft);color:var(--acc)}
 
-@media (max-width:860px){
-  .shell{grid-template-columns:1fr}
-  .side{border-right:0;border-bottom:1px solid var(--line);flex-direction:row;flex-wrap:wrap}
-  .side .stitle,.side .sfoot{display:none}
-  .side button{width:auto;padding:7px 11px;font-size:12px}
-  .kpis,.kpis.k4,.g2,.g3,.g4{grid-template-columns:1fr 1fr}
-  .tool-sec{padding:20px 16px}
+/* Check icon cell */
+.chk{
+  display:inline-grid;place-items:center;width:20px;height:20px;border-radius:5px;
+  background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok-border);
+}
+
+/* Countdown Timer */
+.timer-box{
+  background:#0f172a;color:#fff;border-radius:12px;padding:20px 22px;text-align:center;
+  transition:background .2s;
+}
+.timer-box.urgent{background:linear-gradient(135deg,#991b1b,#dc2626)}
+.timer-box.ended{background:#475569}
+.timer-box small{display:block;font-size:12px;opacity:.85;margin-bottom:5px}
+.timer-digits{font-size:28px;font-weight:900;letter-spacing:.05em;font-variant-numeric:tabular-nums}
+.timer-foot{font-size:11.5px;opacity:.8;margin-top:6px}
+
+/* Bottom Verification Strip */
+.ver-strip{
+  margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:12px;
+  padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.ver-strip p{font-size:13px;color:var(--sub)}
+.ver-strip p b{color:var(--ink)}
+
+/* Proof Modal */
+dialog.proof-modal{
+  margin:auto;padding:0;border:0;border-radius:16px;max-width:860px;width:92vw;
+  box-shadow:0 24px 60px rgba(15,23,42,.28);background:#fff;overflow:hidden;
+}
+dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(3px)}
+.pm-hd{
+  padding:14px 18px;border-bottom:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.pm-hd b{font-size:14.5px;font-weight:800}
+.pm-body{padding:18px;max-height:78vh;overflow:auto;display:grid;gap:12px}
+.pm-body img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block}
+.pm-body small{font-size:12px;color:var(--muted)}
+
+@media (max-width:940px){
+  .shell{grid-template-columns:1fr;min-height:0}
+  .sidebar{border-right:0;border-bottom:1px solid var(--line);flex-direction:row;flex-wrap:wrap;padding:10px;gap:6px}
+  .sb-head,.sb-sec,.sb-foot{display:none}
+  .sb-btn{width:auto;padding:7px 11px;font-size:12px}
+  .sb-btn.on::before{display:none}
+  .kpi-row,.kpi-row.k4,.g2,.g2-64,.g3,.g4,.ctrl-strip{grid-template-columns:1fr}
+  .tool-switch{width:100%;margin-left:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tool-switch button{justify-content:center;padding:7px 4px;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .tool-switch button .code{display:none}
+  .sample-tag,.chrome-note{display:none}
+  .topbar-in{padding:10px 14px;gap:8px}
+  .top-right{margin-left:auto}
+  .nav-btn{padding:6px 10px;font-size:12px}
+  .workspace{padding:16px 14px}
+  .card{overflow-x:auto}
+  .stage{padding:16px 14px 40px}
 }
 </style>
 </head>
 <body>
 
-<nav class="topbar" aria-label="AX 목업 탐색">
+<nav class="topbar" aria-label="AX 도구 전환">
   <div class="topbar-in">
-    <a class="brand" href="index.html"><i>AX</i>업무 자동화 3종 목업</a>
-    <div class="jumps">
-      <a href="#ax-01">AX 01 · CRM</a>
-      <a href="#ax-02">AX 02 · 프로모션</a>
-      <a href="#ax-03">AX 03 · PPL v2.0</a>
+    <a class="brand" href="index.html">
+      <span class="brand-mark">AX</span>
+      <span>업무 자동화 3종</span>
+    </a>
+
+    <div class="tool-switch" role="tablist" aria-label="도구 선택">
+      <button type="button" role="tab" aria-selected="true" class="on" data-tool="ax-01"><span class="code">01</span>CRM 성과 대시보드</button>
+      <button type="button" role="tab" aria-selected="false" data-tool="ax-02"><span class="code">02</span>프로모션 운영</button>
+      <button type="button" role="tab" aria-selected="false" data-tool="ax-03"><span class="code">03</span>PPL 통합 v2.0</button>
     </div>
-    <div class="backs">
-      <a href="detail.html#ax">상세 페이지</a>
-      <a class="pri" href="index.html">← 슬라이드 덱</a>
+
+    <div class="top-right">
+      <span class="sample-tag"><i></i>NDA 준수 · 화면 수치는 샘플</span>
+      <a class="nav-btn" href="detail.html#ax">상세 설명</a>
+      <a class="nav-btn dark" href="index.html">← 슬라이드 덱</a>
     </div>
   </div>
 </nav>
 
-<main class="wrap">
-  <header class="hero">
-    <div>
-      <h1>직접 개발·운영한 마케팅 도구 3종</h1>
-      <p>왼쪽 메뉴를 눌러 실제 구현한 핵심 화면을 바로 확인하세요.</p>
-    </div>
-    <span class="nda-pill">NDA 준수 · 화면 수치는 예시 데이터</span>
-  </header>
+<main class="stage">
+  <!-- Deep-link anchors verified by check.mjs -->
+  <span id="ax-01" class="anchor-sp" aria-hidden="true"></span>
+  <span id="ax-02" class="anchor-sp" aria-hidden="true"></span>
+  <span id="ax-03" class="anchor-sp" aria-hidden="true"></span>
 
-  <!-- ==================== AX 01 ==================== -->
-  <section class="tool-sec" id="ax-01" aria-labelledby="ax-01-h">
-    <div class="tool-head">
-      <div><span class="tag">AX 01</span><h2 id="ax-01-h">CRM 성과 대시보드 · <em>4곳 자동 수집 · 세그먼트 · 마진 선별</em></h2></div>
-      <div class="chips"><span><b>371개</b>단일 기준 판정</span><span><b>4곳</b>자동 수집</span></div>
-    </div>
+  <!-- ==================== TOOL 01: CRM 성과 대시보드 ==================== -->
+  <section class="tool-panel on" data-tool-panel="ax-01" aria-label="AX 01 CRM 성과 대시보드">
+    <header class="ctx">
+      <div>
+        <h1>AX 01 · CRM 성과 대시보드 <em>4개 솔루션 통합 · 세그먼트 · 마진 선별</em></h1>
+        <p>매일 자동 수집한 데이터를 카페24 UTM(7일) 단일 기준으로 판정하고, 타겟·마진·UTM까지 한 화면에서 운영합니다.</p>
+      </div>
+      <div class="ctx-metrics">
+        <div class="ctx-m hi"><b class="num">371개</b><span>통합 판정 캠페인</span></div>
+        <div class="ctx-m"><b class="num">4곳</b><span>솔루션 자동 수집</span></div>
+      </div>
+    </header>
 
-    <div class="mock" data-app="ax01">
-      <div class="mock-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="hint">← 메뉴를 눌러보세요</span></div>
+    <div class="app-frame" data-app="ax01">
+      <div class="app-chrome">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <div class="addr"><span class="live-dot"></span><span data-addr>crm-dashboard / utm-performance</span></div>
+        <span class="chrome-note">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          좌측 메뉴 · 조건·슬라이더를 직접 조작해 보세요
+        </span>
+      </div>
+
       <div class="shell">
-        <aside class="side">
-          <div class="stitle">CRM 성과 대시보드</div>
-          <button type="button" class="on" data-tab="perf"><span>성과 통합</span><span>→</span></button>
-          <button type="button" data-tab="seg"><span>★ 히어로 세그먼트</span><span>→</span></button>
-          <button type="button" data-tab="margin"><span>상품 마진 선별</span><span>→</span></button>
-          <button type="button" data-tab="utm"><span>UTM · 상세 타이머</span><span>→</span></button>
-          <div class="sfoot">카페24 · 4개 솔루션 연동</div>
+        <aside class="sidebar">
+          <div class="sb-head">
+            <b>CRM 성과 대시보드</b>
+            <small>카페24 · 4개 솔루션 연동</small>
+          </div>
+          <div class="sb-sec">Analytics</div>
+          <button type="button" class="sb-btn on" data-view="perf" data-addr-val="crm-dashboard / utm-performance">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+            <span>성과 통합</span>
+          </button>
+          <div class="sb-sec">Targeting &amp; Ops</div>
+          <button type="button" class="sb-btn" data-view="seg" data-addr-val="crm-dashboard / segments (hero)">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
+            <span>히어로 세그먼트</span>
+            <span class="badge">체험</span>
+          </button>
+          <button type="button" class="sb-btn" data-view="margin" data-addr-val="crm-dashboard / margin-guardrail">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L3 7v6c0 5 3.8 8.4 9 9 5.2-.6 9-4 9-9V7l-9-5z"/><path d="M9 12l2 2 4-4"/></svg>
+            <span>상품 마진 선별</span>
+            <span class="badge">체험</span>
+          </button>
+          <button type="button" class="sb-btn" data-view="utm" data-addr-val="crm-dashboard / utm-timer">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.5-1.5"/></svg>
+            <span>UTM · 상세 타이머</span>
+          </button>
+          <div class="sb-foot">실제 사내 도구의 UX를 재현한 샘플 데이터 쇼케이스입니다.</div>
         </aside>
 
-        <div class="main">
-          <!-- 1. 성과 통합 -->
-          <div class="pane on" data-pane="perf">
-            <div class="pane-hd"><h3>카페24 UTM(7일) 단일 기준 · 371개 자동 판정</h3><span>매일 자동 수집 · 목록/달력 · D+7 회고</span></div>
-            <div class="kpis">
-              <div class="kpi"><small>발송비 (4곳 합산)</small><b>예시 금액</b></div>
-              <div class="kpi"><small>매출 (데일리 / 스팟)</small><b>예시 매출</b><div class="bar"><i style="width:77%"></i><i class="l" style="width:23%"></i></div></div>
-              <div class="kpi blue"><small>통합 ROAS · 임계 판정</small><b>달성 · 미달 · 손실</b></div>
+        <div class="workspace">
+          <!-- AX01 VIEW 1: 성과 통합 -->
+          <div class="view on" data-pane="perf">
+            <div class="vw-head">
+              <div>
+                <h2>성과 통합 · 카페24 UTM(7일) 단일 기준</h2>
+                <div class="sub">솔루션 4곳 매일 자동 수집 · 목록/달력 히트맵 · D+7 회고</div>
+              </div>
+              <div class="seg-bar" id="crm-period">
+                <button type="button" class="on" data-p="m">이번 달</button>
+                <button type="button" data-p="d30">최근 30일</button>
+                <button type="button" data-p="y">12개월</button>
+              </div>
             </div>
-            <div class="box">
-              <table class="tbl">
-                <thead><tr><th>보낸 날</th><th>스팟 캠페인 (예시)</th><th>매출 (7일)</th><th>판정</th></tr></thead>
-                <tbody>
-                  <tr><td>11/17</td><td>블랙 프라이데이 마감 안내</td><td>집계 중</td><td><span class="pill amber">집계 중 D+2</span></td></tr>
-                  <tr><td>11/04</td><td>장바구니 미구매 · 최근 구매 제외</td><td>예시 매출</td><td><span class="pill ok">달성</span></td></tr>
-                  <tr><td>11/03</td><td>홀리데이 위크 세그먼트</td><td>예시 매출</td><td><span class="pill blue">회고 차례</span></td></tr>
-                </tbody>
+
+            <div class="kpi-row">
+              <div class="kpi">
+                <div class="lbl"><span>총 발송비 (VAT 포함)</span><span class="tag">SAMPLE</span></div>
+                <div class="val num" id="crm-cost">₩1,840,000</div>
+                <div class="meta">4개 솔루션 자동 합산</div>
+              </div>
+              <div class="kpi">
+                <div class="lbl"><span>귀속 매출 (UTM 7일)</span><span class="tag ok">+18.4%</span></div>
+                <div class="val num" id="crm-rev">₩7,620,000</div>
+                <div class="meta"><span>데일리 77%</span> · <span>스팟 23%</span></div>
+              </div>
+              <div class="kpi blue">
+                <div class="lbl"><span>통합 ROAS · 목표 300%</span><span class="tag ok">달성</span></div>
+                <div class="val num" id="crm-roas">414%</div>
+                <div class="bullet" aria-label="목표 ROAS 대비 달성 게이지">
+                  <span class="r1"></span><span class="r2"></span><span class="r3"></span>
+                  <span class="fill" id="crm-fill" style="width:78%"></span>
+                  <span class="target" style="left:60%" title="목표 300%"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="g2-64">
+              <div class="card">
+                <div class="card-hd">
+                  <h3>일별 귀속 매출 · 7일 ROAS 추이</h3>
+                  <span>샘플 7일 데이터</span>
+                </div>
+                <svg viewBox="0 0 420 132" width="100%" height="132" role="img" aria-label="일별 매출 막대와 7일 ROAS 추세선 샘플 차트">
+                  <line x1="24" y1="22" x2="404" y2="22" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+                  <line x1="24" y1="62" x2="404" y2="62" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+                  <line x1="24" y1="104" x2="404" y2="104" stroke="#cbd5e1"/>
+                  <!-- Stacked bars: daily (#1b4fd8) + spot (#93c5fd) -->
+                  <rect x="38" y="64" width="28" height="40" rx="4" fill="#1b4fd8"/>
+                  <rect x="38" y="50" width="28" height="12" rx="3" fill="#93c5fd"/>
+                  <rect x="92" y="56" width="28" height="48" rx="4" fill="#1b4fd8"/>
+                  <rect x="92" y="42" width="28" height="12" rx="3" fill="#93c5fd"/>
+                  <rect x="146" y="46" width="28" height="58" rx="4" fill="#1b4fd8"/>
+                  <rect x="146" y="28" width="28" height="16" rx="3" fill="#93c5fd"/>
+                  <rect x="200" y="58" width="28" height="46" rx="4" fill="#1b4fd8"/>
+                  <rect x="200" y="48" width="28" height="8" rx="3" fill="#93c5fd"/>
+                  <rect x="254" y="40" width="28" height="64" rx="4" fill="#1b4fd8"/>
+                  <rect x="254" y="20" width="28" height="18" rx="3" fill="#93c5fd"/>
+                  <rect x="308" y="50" width="28" height="54" rx="4" fill="#1b4fd8"/>
+                  <rect x="308" y="34" width="28" height="14" rx="3" fill="#93c5fd"/>
+                  <rect x="362" y="44" width="28" height="60" rx="4" fill="#1b4fd8"/>
+                  <rect x="362" y="26" width="28" height="16" rx="3" fill="#93c5fd"/>
+                  <!-- 7-day ROAS trend polyline -->
+                  <polyline fill="none" stroke="#059669" stroke-width="2.2" points="52,58 106,49 160,34 214,52 268,26 322,38 376,30"/>
+                  <circle cx="268" cy="26" r="4" fill="#059669"/>
+                  <circle cx="376" cy="30" r="4" fill="#059669"/>
+                  <g font-size="10" fill="#64748b" text-anchor="middle">
+                    <text x="52" y="122">D-6</text><text x="106" y="122">D-5</text><text x="160" y="122">D-4</text>
+                    <text x="214" y="122">D-3</text><text x="268" y="122">D-2</text><text x="322" y="122">D-1</text><text x="376" y="122">오늘</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="card">
+                <div class="card-hd"><h3>스팟 발송 목록</h3><span>D+7 귀속 판정</span></div>
+                <table class="tbl">
+                  <thead><tr><th>캠페인 (샘플)</th><th class="r">ROAS</th><th>판정</th></tr></thead>
+                  <tbody>
+                    <tr><td><b>블프 마감 4시간 전</b></td><td class="r num">—</td><td><span class="tag amber">집계 D+2</span></td></tr>
+                    <tr><td><b>장바구니 이탈 리마인드</b></td><td class="r num"><b>486%</b></td><td><span class="tag ok">달성</span></td></tr>
+                    <tr><td><b>홀리데이 위크 세그먼트</b></td><td class="r num"><b>392%</b></td><td><span class="tag blue">회고 차례</span></td></tr>
+                    <tr><td><b>전체 회원 일괄 발송</b></td><td class="r num">148%</td><td><span class="tag bad">미달</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- AX01 VIEW 2: 히어로 세그먼트 (Interactive!) -->
+          <div class="view" data-pane="seg">
+            <div class="vw-head">
+              <div>
+                <h2>히어로 세그먼트 · 발송 전 ROAS 시뮬레이터</h2>
+                <div class="sub">조건을 체크·해제해 예상 모수·발송비·ROAS 변화를 바로 확인해 보세요</div>
+              </div>
+              <span class="tag blue">표본 보정 ROAS 순</span>
+            </div>
+
+            <div class="g2-64">
+              <div class="card">
+                <div class="card-hd"><h3>행동 조건 · 피로도 가드레일 (클릭)</h3><span>16개 조건 중 핵심 4종</span></div>
+                <div class="cond-list" id="seg-conds">
+                  <label class="cond"><input type="checkbox" checked data-aud="4200" data-roas="140"><div><b>장바구니 담기 후 24시간 미구매</b><small>구매 신호 최상위 행동 조건</small></div></label>
+                  <label class="cond"><input type="checkbox" checked data-aud="2800" data-roas="95"><div><b>최근 N일 동일 카테고리 2회+ 반복 방문</b><small>탐색 고관심군 포함</small></div></label>
+                  <label class="cond"><input type="checkbox" checked data-aud="-1600" data-roas="110"><div><b>최근 동일 카테고리 구매자 자동 제외</b><small>불필요한 발송비 차단</small></div></label>
+                  <label class="cond"><input type="checkbox" checked data-aud="-900" data-roas="75"><div><b>최근 N일 메시지 수신자 피로도 제외</b><small>수신거부율 방어</small></div></label>
+                </div>
+              </div>
+
+              <div class="card" style="display:flex;flex-direction:column;gap:10px">
+                <div class="card-hd" style="margin-bottom:0"><h3>과거 이력 시뮬레이션</h3><span class="tag ok">히어로 기준 충족</span></div>
+                <div class="kpi-row" style="grid-template-columns:1fr 1fr;gap:8px">
+                  <div class="kpi"><div class="lbl">예상 발송 모수</div><div class="val num" id="sim-aud" style="font-size:19px">4,500명</div></div>
+                  <div class="kpi"><div class="lbl">예상 발송비</div><div class="val num" id="sim-cost" style="font-size:19px">₩99,000</div></div>
+                  <div class="kpi blue"><div class="lbl">예상 ROAS</div><div class="val num" id="sim-roas" style="font-size:19px">420%</div></div>
+                  <div class="kpi ok"><div class="lbl">1천건당 매출</div><div class="val num" id="sim-rpm" style="font-size:19px">₩92,400</div></div>
+                </div>
+                <div style="margin-top:auto;padding-top:10px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px">
+                  <span style="font-size:11.5px;color:var(--sub)">외부 콘솔 <b>발송 OFF 폴더</b>로 안전 생성</span>
+                  <span class="btn pri">조건만 연동</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- AX01 VIEW 3: 상품 마진 선별 (Interactive!) -->
+          <div class="view" data-pane="margin">
+            <div class="vw-head">
+              <div>
+                <h2>상품 마진 가드레일 · 원가·재고 실시간 필터</h2>
+                <div class="sub">슬라이더를 움직이면 쿠폰 적용 후 원가율이 상한을 넘는 상품이 즉시 제외됩니다</div>
+              </div>
+              <span class="tag ok" id="mg-pass-count">4개 중 3개 통과</span>
+            </div>
+
+            <div class="ctrl-strip">
+              <div class="slider-box">
+                <label for="sl-disc"><span>쿠폰 할인율</span><b class="num" id="lb-disc">15%</b></label>
+                <input id="sl-disc" type="range" min="5" max="30" step="5" value="15">
+              </div>
+              <div class="slider-box">
+                <label for="sl-cap"><span>사내 한계 원가율 상한</span><b class="num" id="lb-cap">35%</b></label>
+                <input id="sl-cap" type="range" min="25" max="45" step="1" value="35">
+              </div>
+              <span class="tag blue">이지어드민 재고 연동</span>
+            </div>
+
+            <div class="card">
+              <table class="tbl" id="mg-tbl">
+                <thead><tr><th>순위</th><th>상품 (샘플)</th><th class="r">정상가</th><th class="r">할인가</th><th class="r hi-col">쿠폰 후 원가율</th><th class="r">재고</th><th>판정</th></tr></thead>
+                <tbody></tbody>
               </table>
             </div>
           </div>
 
-          <!-- 2. 히어로 세그먼트 -->
-          <div class="pane" data-pane="seg">
-            <div class="pane-hd"><h3>표본 보정 ROAS 기준 ‘★ 히어로 세그먼트’ · 발송 전 시뮬레이션</h3><span>피로도 제외 · 발송 OFF 안전 연동</span></div>
-            <div class="g2">
-              <div class="box">
-                <span class="pill blue">★ 히어로 1순위</span>
-                <strong style="display:block;font-size:14.5px;margin:7px 0 4px">장바구니 이탈 · 최근 구매 제외</strong>
-                <span style="font-size:12px;color:var(--sub)">16개 행동 조건 조합 · 최근 수신자 자동 제외</span>
-              </div>
-              <div class="box">
-                <span class="pill blue">★ 히어로 2순위</span>
-                <strong style="display:block;font-size:14.5px;margin:7px 0 4px">최근 N일 반복 방문 고관심군</strong>
-                <span style="font-size:12px;color:var(--sub)">1천 건당 매출 상위 10% · 반복 검증 완료</span>
+          <!-- AX01 VIEW 4: UTM · 상세 타이머 -->
+          <div class="view" data-pane="utm">
+            <div class="vw-head">
+              <div>
+                <h2>팀 공용 UTM 단축 URL · 비파괴 상세 타이머</h2>
+                <div class="sub">cafe_mkt=ue_ 자동 동기화 · 200건 이력 관리 · 마감 후 자동 숨김</div>
               </div>
             </div>
-            <div class="kpis k4">
-              <div class="kpi"><small>예상 모수</small><b>예시 명</b></div>
-              <div class="kpi"><small>예상 발송비</small><b>예시 원</b></div>
-              <div class="kpi blue"><small>예상 ROAS (표본 보정)</small><b>상위 구간</b></div>
-              <div class="kpi ok"><small>외부 콘솔 연동</small><b>발송 OFF 생성</b></div>
-            </div>
-          </div>
 
-          <!-- 3. 상품 마진 선별 -->
-          <div class="pane" data-pane="margin">
-            <div class="pane-hd"><h3>할인 후 원가율 · 이지어드민 재고 가드레일</h3><span>마진 깨지는 상품 자동 제외 · TOP 3 추천</span></div>
-            <div class="kpis">
-              <div class="kpi"><small>쿠폰 할인율</small><b>10% (예시)</b></div>
-              <div class="kpi"><small>한계 원가율 상한</small><b>사내 기준 적용</b></div>
-              <div class="kpi ok"><small>필터 조건</small><b>☑ 통과 상품만 보기</b></div>
-            </div>
-            <div class="g3">
-              <div class="kpi amber"><small>🥇 TOP 1</small><b>고마진 귀걸이 A</b><small style="margin-top:4px;color:var(--ok)">원가율 안전 · 재고 충분</small></div>
-              <div class="kpi"><small>🥈 TOP 2</small><b>데일리 목걸이 B</b><small style="margin-top:4px;color:var(--ok)">최근 미발송 · 전환 상위</small></div>
-              <div class="kpi"><small>🥉 TOP 3</small><b>시그니처 링 C</b><small style="margin-top:4px;color:var(--ok)">품절 없음 · 특가 추천</small></div>
-            </div>
-          </div>
-
-          <!-- 4. UTM · 상세 타이머 -->
-          <div class="pane" data-pane="utm">
-            <div class="pane-hd"><h3>팀 공용 UTM 단축 URL · 마감 후 자동 숨김 타이머</h3><span>cafe_mkt=ue_ 자동 동기화 · 200건 이력</span></div>
             <div class="g2">
-              <div class="box">
-                <span class="pill blue">UTM + 단축 URL</span>
-                <strong style="display:block;font-size:14px;margin:8px 0 6px">https://short.example/2612-crm</strong>
-                <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill ok">YYMMDD 자동 접두</span><span class="pill ok">200건 팀 이력</span></div>
+              <div class="card" style="display:flex;flex-direction:column;gap:10px">
+                <div class="card-hd" style="margin-bottom:0"><h3>표준 UTM + 자사 단축 URL</h3><span class="tag blue">200건 팀 감사 이력</span></div>
+                <div style="background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:11px 13px;font-size:12px">
+                  <div style="color:var(--muted);font-size:11px;margin-bottom:3px">자동 생성 결과 (샘플)</div>
+                  <b style="color:var(--acc);word-break:break-all">https://short.example/2612-crm-01</b>
+                  <div style="margin-top:7px;display:flex;gap:5px;flex-wrap:wrap">
+                    <span class="tag ok">utm_campaign=261204_kakao</span>
+                    <span class="tag ok">cafe_mkt=ue_261204</span>
+                  </div>
+                </div>
+                <div style="font-size:12px;color:var(--sub)">작성자·채널·상품번호가 자동 기록되어 팀원 간 태그 누락을 원천 차단합니다.</div>
               </div>
-              <div class="timer" style="padding:14px">
-                <small>비파괴 HTML 마커 · 마감 시 자동 숨김</small>
-                <div class="num" style="font-size:20px">00일 : 06시간 : 14분 : 22초</div>
+
+              <div class="card" style="display:flex;flex-direction:column;gap:10px">
+                <div class="card-hd" style="margin-bottom:0"><h3>상세페이지 카운트다운 배너</h3><span class="tag ok">비파괴 HTML 마커</span></div>
+                <div class="timer-box" style="padding:16px">
+                  <small>오늘 자정 마감 · 단독 특가 (샘플)</small>
+                  <div class="timer-digits num" id="live-clock" style="font-size:22px">00 : 06 : 14 : 22</div>
+                  <div class="timer-foot">마감 도달 시 자동 숨김 · 카페24 write_product 연동</div>
+                </div>
               </div>
             </div>
           </div>
@@ -311,253 +618,585 @@ button{font-family:inherit;cursor:pointer}
       </div>
     </div>
 
-    <details class="proof">
-      <summary>실제 사내 운영 화면 캡처 보기 (금액·솔루션명 블러) <span>열기 ▾</span></summary>
-      <div class="proof-in"><img src="assets/ax/crm-board.jpg" alt="CRM 성과 대시보드 실제 화면" loading="lazy"></div>
-    </details>
+    <div class="ver-strip">
+      <p><b>실제 사내 검증 기록</b> · 4개 솔루션 자동 수집 · 카페24 UTM(7일) 단일 기준 371개 캠페인 판정</p>
+      <button type="button" class="btn" data-open-proof="proof-ax01">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        실제 블러 화면 증빙 보기
+      </button>
+    </div>
   </section>
 
-  <!-- ==================== AX 02 ==================== -->
-  <section class="tool-sec" id="ax-02" aria-labelledby="ax-02-h">
-    <div class="tool-head">
-      <div><span class="tag">AX 02</span><h2 id="ax-02-h">프로모션 운영 대시보드 · <em>원가 선별 · API 등록 · QA 17건</em></h2></div>
-      <div class="chips"><span><b>3종</b>API 쿠폰 등록</span><span><b>17건</b>사전 QA</span><span><b>사내 에이전트 편입</b></span></div>
-    </div>
+  <!-- ==================== TOOL 02: 프로모션 운영 대시보드 ==================== -->
+  <section class="tool-panel" data-tool-panel="ax-02" aria-label="AX 02 프로모션 운영 대시보드">
+    <header class="ctx">
+      <div>
+        <h1>AX 02 · 프로모션 운영 대시보드 <em>원가율 선별 · API 등록 · QA 17건</em></h1>
+        <p>고마진 쿠폰 대상 선별부터 카페24 API 자동 등록, 오픈 전 랜딩 17건 사전 점검까지 묶어 사내 통합 에이전트로 편입됐습니다.</p>
+      </div>
+      <div class="ctx-metrics">
+        <div class="ctx-m hi"><b class="num">3종</b><span>API 쿠폰 자동 등록</span></div>
+        <div class="ctx-m"><b class="num">17건</b><span>오픈 전 사전 QA</span></div>
+      </div>
+    </header>
 
-    <div class="mock" data-app="ax02">
-      <div class="mock-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="hint">← 메뉴를 눌러보세요</span></div>
-      <div class="shell" style="min-height:330px">
-        <aside class="side">
-          <div class="stitle">프로모션 운영 대시보드</div>
-          <button type="button" class="on" data-tab="sel"><span>1. 원가율 상품 선별</span><span>→</span></button>
-          <button type="button" data-tab="api"><span>2. API 쿠폰 등록</span><span>→</span></button>
-          <button type="button" data-tab="qa"><span>3. 오픈 전 QA 17건</span><span>→</span></button>
-          <div class="sfoot">추석 감사제 적용 → 사내 편입</div>
+    <div class="app-frame" data-app="ax02">
+      <div class="app-chrome">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <div class="addr"><span class="live-dot"></span><span data-addr>promo-ops / coupon-selector</span></div>
+        <span class="chrome-note">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          3단계 파이프라인 메뉴를 클릭해 보세요
+        </span>
+      </div>
+
+      <div class="shell">
+        <aside class="sidebar">
+          <div class="sb-head">
+            <b>프로모션 운영 대시보드</b>
+            <small>WBL · VIVOIR 카페24 API</small>
+          </div>
+          <div class="sb-sec">Workflow</div>
+          <button type="button" class="sb-btn on" data-view="sel" data-addr-val="promo-ops / coupon-selector">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M7 12h10M10 18h4"/></svg>
+            <span>1. 원가율 상품 선별</span>
+          </button>
+          <button type="button" class="sb-btn" data-view="api" data-addr-val="promo-ops / cafe24-api-sync">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            <span>2. API 쿠폰 등록</span>
+          </button>
+          <button type="button" class="sb-btn" data-view="qa" data-addr-val="promo-ops / pre-launch-qa">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>3. 오픈 전 QA 17건</span>
+            <span class="badge">11건</span>
+          </button>
+          <div class="sb-foot">추석 감사제 앵콜 실전 적용 후 사내 통합 에이전트 체계로 편입됐습니다.</div>
         </aside>
 
-        <div class="main">
-          <div class="pane on" data-pane="sel">
-            <div class="pane-hd"><h3>쿠폰 적용 후 원가율 안전 상품만 자동 추천</h3><span>1,742건 중 757건 통과 · 원가 미확정 유보</span></div>
-            <div class="box">
+        <div class="workspace">
+          <!-- AX02 VIEW 1 -->
+          <div class="view on" data-pane="sel">
+            <div class="vw-head">
+              <div>
+                <h2>쿠폰 상품 선정 · 원가율 판정 모듈</h2>
+                <div class="sub">1,742건 중 기준 충족 757건 자동 선별 · 원가 미확정 985건 별도 유보</div>
+              </div>
+              <span class="tag ok">마진 상한 보호</span>
+            </div>
+            <div class="kpi-row k4">
+              <div class="kpi ok"><div class="lbl">선정 가능 상품</div><div class="val num">757개</div></div>
+              <div class="kpi"><div class="lbl">원가 미확정 (유보)</div><div class="val num">985개</div></div>
+              <div class="kpi blue"><div class="lbl">쿠폰 할인율</div><div class="val num">10%</div></div>
+              <div class="kpi"><div class="lbl">원가율 초과 숨기기</div><div class="val" style="font-size:16px">활성화</div></div>
+            </div>
+            <div class="card">
               <table class="tbl">
-                <thead><tr><th>상품 (예시)</th><th>판매가</th><th>쿠폰 적용가</th><th class="hi">쿠폰 적용 원가율</th><th>판정</th></tr></thead>
+                <thead><tr><th>상품 (샘플)</th><th class="r">판매가</th><th class="r">쿠폰 적용가</th><th class="r hi-col">쿠폰 적용 원가율</th><th class="r">예상 마진율</th><th>판정</th></tr></thead>
                 <tbody>
-                  <tr><td>원터치 귀걸이 A</td><td>예시</td><td>예시</td><td class="hi">사내 기준 이내</td><td><span class="pill ok">선정 가능</span></td></tr>
-                  <tr><td>데일리 목걸이 B</td><td>예시</td><td>예시</td><td class="hi">사내 기준 이내</td><td><span class="pill ok">선정 가능</span></td></tr>
-                  <tr><td>포인트 링 C</td><td>예시</td><td>예시</td><td class="hi">사내 기준 이내</td><td><span class="pill ok">선정 가능</span></td></tr>
+                  <tr><td><b>실버 원터치 이어링 A</b></td><td class="r num">₩34,000</td><td class="r num">₩30,600</td><td class="r num hi-col">26.4%</td><td class="r num">73.6%</td><td><span class="tag ok">선정 통과</span></td></tr>
+                  <tr><td><b>데일리 체인 네크리스 B</b></td><td class="r num">₩48,000</td><td class="r num">₩43,200</td><td class="r num hi-col">29.8%</td><td class="r num">70.2%</td><td><span class="tag ok">선정 통과</span></td></tr>
+                  <tr><td><b>볼륨 시그니처 링 C</b></td><td class="r num">₩42,000</td><td class="r num">₩37,800</td><td class="r num hi-col">31.5%</td><td class="r num">68.5%</td><td><span class="tag ok">선정 통과</span></td></tr>
                 </tbody>
               </table>
             </div>
           </div>
 
-          <div class="pane" data-pane="api">
-            <div class="pane-hd"><h3>카페24 API 쿠폰 3종 자동 등록 · 노션 기획안 내보내기</h3><span>등록 후 재조회 검증 · 예외 수기 병행</span></div>
-            <div class="box">
+          <!-- AX02 VIEW 2 -->
+          <div class="view" data-pane="api">
+            <div class="vw-head">
+              <div>
+                <h2>카페24 API 쿠폰 3종 등록 · 노션 기획안 내보내기</h2>
+                <div class="sub">자동 생성 후 재조회 검증 · 예외 회차는 수기 검수 병행</div>
+              </div>
+            </div>
+            <div class="card">
               <table class="tbl">
-                <thead><tr><th>쿠폰 (예시)</th><th>혜택</th><th>처리 방식</th><th>상태</th></tr></thead>
+                <thead><tr><th>쿠폰명 (샘플)</th><th>할인 조건</th><th>자동화 범위</th><th>검증 결과</th></tr></thead>
                 <tbody>
-                  <tr><td>고마진 상품 쿠폰</td><td>10%</td><td>API 등록 · 기간 예약</td><td><span class="pill ok">완료</span></td></tr>
-                  <tr><td>카테고리 쿠폰</td><td>20%</td><td>API 등록 · 링크 생성</td><td><span class="pill ok">완료</span></td></tr>
-                  <tr><td>앱 전용 쿠폰</td><td>정액</td><td>노션 기획안 연동</td><td><span class="pill blue">수기 병행</span></td></tr>
+                  <tr><td><b>고마진 주력 10% 쿠폰</b></td><td>정률 10%</td><td>API 생성 · 사용 기간 예약</td><td><span class="tag ok">재조회 통과</span></td></tr>
+                  <tr><td><b>카테고리 특가 20% 쿠폰</b></td><td>정률 20%</td><td>API 생성 · 쿠폰 링크/진열</td><td><span class="tag ok">재조회 통과</span></td></tr>
+                  <tr><td><b>앱 전용 추가 할인 쿠폰</b></td><td>정액 할인</td><td>노션 기획안 자동 내보내기</td><td><span class="tag blue">수기 검수 병행</span></td></tr>
                 </tbody>
               </table>
             </div>
           </div>
 
-          <div class="pane" data-pane="qa">
-            <div class="pane-hd"><h3>오픈 전 랜딩 쿠폰 17건 자동 스캔</h3><span>종료일 불일치 · 발급 오류 사전 차단</span></div>
-            <div class="kpis k4">
-              <div class="kpi ok"><small>정상</small><b>6건</b></div>
-              <div class="kpi bad"><small>수정 필요 (사전 발견)</small><b>11건</b></div>
-              <div class="kpi amber"><small>확인 필요</small><b>0건</b></div>
-              <div class="kpi"><small>전체 점검</small><b>17건</b></div>
+          <!-- AX02 VIEW 3: QA (Interactive Filter!) -->
+          <div class="view" data-pane="qa">
+            <div class="vw-head">
+              <div>
+                <h2>오픈 전 랜딩 쿠폰 QA · 17건 사전 점검</h2>
+                <div class="sub">실제 오픈 전 11건의 설정·기간 오류를 먼저 잡아내어 CS 사고를 예방</div>
+              </div>
+              <div class="seg-bar" id="qa-filter">
+                <button type="button" class="on" data-qf="all">전체 17</button>
+                <button type="button" data-qf="bad">수정 필요 11</button>
+                <button type="button" data-qf="ok">정상 6</button>
+              </div>
+            </div>
+            <div class="kpi-row k4">
+              <div class="kpi ok"><div class="lbl">정상</div><div class="val num">6건</div></div>
+              <div class="kpi bad"><div class="lbl">수정 필요</div><div class="val num">11건</div></div>
+              <div class="kpi amber"><div class="lbl">확인 필요</div><div class="val num">0건</div></div>
+              <div class="kpi"><div class="lbl">전체 점검</div><div class="val num">17건</div></div>
+            </div>
+            <div class="card">
+              <table class="tbl" id="qa-tbl">
+                <thead><tr><th>점검 항목 (샘플)</th><th>발견 내용</th><th>권장 조치</th><th>상태</th></tr></thead>
+                <tbody>
+                  <tr data-qs="bad"><td><b>랜딩 배너 기간 표기</b></td><td>종료일 표기와 실제 쿠폰 종료일 불일치</td><td>배너 문구 수정 후 재검사</td><td><span class="tag bad">수정 필요</span></td></tr>
+                  <tr data-qs="bad"><td><b>쿠폰 #04 발급 상태</b></td><td>예약 대기 상태 (발급 불가)</td><td>카페24 발급 상태 활성화</td><td><span class="tag bad">수정 필요</span></td></tr>
+                  <tr data-qs="bad"><td><b>모두받기 링크 매핑</b></td><td>모바일 구좌 링크 누락</td><td>쿠폰 일괄 발급 URL 재연결</td><td><span class="tag bad">수정 필요</span></td></tr>
+                  <tr data-qs="ok"><td><b>고마진 10% 메인 쿠폰</b></td><td>기간·적용 대상·발급 정상</td><td>오픈 준비 완료</td><td><span class="tag ok">정상</span></td></tr>
+                </tbody>
+              </table>
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <details class="proof">
-      <summary>실제 사내 운영 화면 캡처 보기 (숫자·쿠폰번호 블러) <span>열기 ▾</span></summary>
-      <div class="proof-in">
-        <img src="assets/ax/promo-coupon-select.jpg" alt="쿠폰 상품 선정 화면" loading="lazy">
-        <img src="assets/ax/promo-coupon-table.jpg" alt="원가율 강조 표" loading="lazy">
-        <img src="assets/ax/promo-qa.jpg" alt="랜딩 쿠폰 QA 화면" loading="lazy">
-      </div>
-    </details>
+    <div class="ver-strip">
+      <p><b>실제 사내 검증 기록</b> · 카페24 API 쿠폰 3종 자동 등록 · 랜딩 QA 17건 사전 점검 · 추석 감사제 적용 후 사내 에이전트 편입</p>
+      <button type="button" class="btn" data-open-proof="proof-ax02">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        실제 블러 화면 증빙 보기 (3장)
+      </button>
+    </div>
   </section>
 
-  <!-- ==================== AX 03 ==================== -->
-  <section class="tool-sec" id="ax-03" aria-labelledby="ax-03-h">
-    <div class="tool-head">
-      <div><span class="tag">AX 03</span><h2 id="ax-03-h">PPL 통합 관리 대시보드 v2.0 · <em>시트 8→1 · 유료 툴 해지</em></h2></div>
-      <div class="chips"><span><b>53건</b>통합 추적</span><span><b>9개 모듈</b>팀 공식 툴 채택</span></div>
-    </div>
+  <!-- ==================== TOOL 03: PPL 통합 관리 대시보드 v2.0 ==================== -->
+  <section class="tool-panel" data-tool-panel="ax-03" aria-label="AX 03 PPL 통합 관리 대시보드 v2.0">
+    <header class="ctx">
+      <div>
+        <h1>AX 03 · PPL 통합 관리 대시보드 v2.0 <em>시트 8→1 · 9개 모듈 · 유료 툴 해지</em></h1>
+        <p>흩어진 시트 8개와 유료 자동화 메일 툴을 단일 웹앱으로 통합해 마케팅팀 공식 업무툴로 안착시켰습니다.</p>
+      </div>
+      <div class="ctx-metrics">
+        <div class="ctx-m hi"><b class="num">53건</b><span>승인~정산 추적</span></div>
+        <div class="ctx-m"><b class="num">8 → 1</b><span>시트 허브 · 유료 툴 해지</span></div>
+      </div>
+    </header>
 
-    <div class="mock" data-app="ax03">
-      <div class="mock-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="hint">← 메뉴를 눌러보세요</span></div>
+    <div class="app-frame" data-app="ax03">
+      <div class="app-chrome">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <div class="addr"><span class="live-dot"></span><span data-addr>ppl-workbench / home-dashboard</span></div>
+        <span class="chrome-note">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          계산기·타이머·기획안 조합을 눌러 체험해 보세요
+        </span>
+      </div>
+
       <div class="shell">
-        <aside class="side">
-          <div class="stitle">PPL 통합 관리 v2.0</div>
-          <button type="button" class="on" data-tab="home"><span>홈 · 8→1 허브</span><span>→</span></button>
-          <button type="button" data-tab="calc"><span>전환율 계산기</span><span>→</span></button>
-          <button type="button" data-tab="studio"><span>기획안 AI 조합</span><span>→</span></button>
-          <button type="button" data-tab="comp"><span>경쟁사 PPL</span><span>→</span></button>
-          <button type="button" data-tab="timer"><span>비밀링크 · 타이머</span><span>→</span></button>
-          <div class="sfoot">+ 성과 차트 · 컨택 · 계약 총 9모듈</div>
+        <aside class="sidebar">
+          <div class="sb-head">
+            <b>PPL 통합 관리 v2.0</b>
+            <small>9개 실무 모듈 · Gmail 연동</small>
+          </div>
+          <div class="sb-sec">Core Views</div>
+          <button type="button" class="sb-btn on" data-view="home" data-addr-val="ppl-workbench / home-dashboard">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            <span>홈 · 8→1 허브</span>
+          </button>
+          <button type="button" class="sb-btn" data-view="calc" data-addr-val="ppl-workbench / roi-calculator">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg>
+            <span>전환율 계산기</span>
+            <span class="badge">체험</span>
+          </button>
+          <button type="button" class="sb-btn" data-view="studio" data-addr-val="ppl-workbench / brief-studio">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+            <span>기획안 AI 조합</span>
+          </button>
+          <button type="button" class="sb-btn" data-view="comp" data-addr-val="ppl-workbench / competitor-radar">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
+            <span>경쟁사 PPL</span>
+          </button>
+          <button type="button" class="sb-btn" data-view="timer" data-addr-val="ppl-workbench / secret-link-timer">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg>
+            <span>비밀링크 · 타이머</span>
+            <span class="badge">체험</span>
+          </button>
+          <div class="sb-foot">+ 성과 차트 · 컨택 후보 · 계약 현황 포함 총 9개 모듈</div>
         </aside>
 
-        <div class="main">
-          <!-- 1. 홈 -->
-          <div class="pane on" data-pane="home">
-            <div class="pane-hd"><h3>분산 시트 8개 → 1화면 · 유료 메일 툴 해지(Gmail 연동)</h3><span>진행중 5건 · 완료 48건 · AI 오늘 할 일</span></div>
-            <div class="box">
+        <div class="workspace">
+          <!-- AX03 VIEW 1: 홈 -->
+          <div class="view on" data-pane="home">
+            <div class="vw-head">
+              <div>
+                <h2>홈 대시보드 · 53건 파이프라인 &amp; 시트 8종 허브</h2>
+                <div class="sub">진행중 5건 · 완료 48건 · AI 오늘 챙길 업무 · 유료 메일 툴 해지(Gmail 직접 연동)</div>
+              </div>
+              <span class="tag ok">마케팅팀 공식 툴</span>
+            </div>
+            <div class="card">
+              <div class="card-hd"><h3>최근 진행 상황</h3><span>승인 · 계약 · 지급 · 정산</span></div>
               <table class="tbl">
-                <thead><tr><th>채널 (예시)</th><th>제품</th><th>승인</th><th>계약</th><th>지급</th><th>정산</th></tr></thead>
+                <thead><tr><th>채널 (샘플)</th><th>온에어</th><th>제품</th><th>승인</th><th>계약</th><th>지급</th><th>정산</th></tr></thead>
                 <tbody>
-                  <tr><td>채널 A</td><td>예시 제품 1</td><td><span class="chk">✓</span></td><td><span class="chk">✓</span></td><td><span class="chk">✓</span></td><td>—</td></tr>
-                  <tr><td>채널 B</td><td>예시 제품 1</td><td><span class="chk">✓</span></td><td><span class="chk">✓</span></td><td><span class="chk">✓</span></td><td><span class="chk">✓</span></td></tr>
-                  <tr><td>채널 C</td><td>예시 제품 2</td><td><span class="chk">✓</span></td><td><span class="chk">✓</span></td><td>—</td><td>—</td></tr>
+                  <tr><td><b>뷰티·라이프 채널 A</b></td><td class="num">07-21</td><td>딥슬립 마사지기</td><td><span class="chk"><svg class="ic" style="width:12px;height:12px" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span></td><td><span class="chk"><svg class="ic" style="width:12px;height:12px" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span></td><td><span class="chk"><svg class="ic" style="width:12px;height:12px" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span></td><td>—</td></tr>
+                  <tr><td><b>홈케어 리뷰 채널 B</b></td><td class="num">07-19</td><td>딥슬립 마사지기</td><td><span class="chk"><svg class="ic" style="width:12px;height:12px" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span></td><td><span class="chk"><svg class="ic" style="width:12px;height:12px" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span></td><td><span class="chk"><svg class="ic" style="width:12px;height:12px" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span></td><td><span class="chk"><svg class="ic" style="width:12px;height:12px" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span></td></tr>
+                  <tr><td><b>운동·러닝 채널 C</b></td><td class="num">06-30</td><td>장갑 손 마사지기</td><td><span class="chk"><svg class="ic" style="width:12px;height:12px" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span></td><td><span class="chk"><svg class="ic" style="width:12px;height:12px" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span></td><td>—</td><td>—</td></tr>
                 </tbody>
               </table>
             </div>
             <div class="g4">
-              <div class="kpi"><small>컨택 단계</small><b style="font-size:13px">컨택 · Gmail</b></div>
-              <div class="kpi"><small>협의 단계</small><b style="font-size:13px">RAW · ROAS</b></div>
-              <div class="kpi"><small>계약 단계</small><b style="font-size:13px">전자계약 · 지결</b></div>
-              <div class="kpi"><small>송출 단계</small><b style="font-size:13px">UTM · 안내멘트</b></div>
+              <div class="kpi"><div class="lbl">1. 컨택</div><div class="val" style="font-size:14px">시트 · Gmail 연동</div></div>
+              <div class="kpi"><div class="lbl">2. 협의</div><div class="val" style="font-size:14px">단가 · 예상 ROAS</div></div>
+              <div class="kpi"><div class="lbl">3. 계약·발송</div><div class="val" style="font-size:14px">전자계약 · 슬랙 요청</div></div>
+              <div class="kpi blue"><div class="lbl">4. 송출·성과</div><div class="val" style="font-size:14px">UTM · 안내멘트 자동</div></div>
             </div>
           </div>
 
-          <!-- 2. 전환율 계산기 -->
-          <div class="pane" data-pane="calc">
-            <div class="pane-hd"><h3>섭외 전 예상 ROAS · 순마진 즉시 계산</h3><span>조회수 · 원가 · 광고비 입력 → 후보 저장</span></div>
-            <div class="eq">
-              <div class="step"><small>예상 매출</small><b>조회수 × 전환율</b></div>
-              <span class="op">−</span>
-              <div class="step"><small>원가 합계</small><b>판매수 × 원가</b></div>
-              <span class="op">−</span>
-              <div class="step"><small>협의 단가</small><b>광고비 (VAT)</b></div>
-              <span class="op">=</span>
-              <div class="step" style="background:var(--acc);color:#fff"><small style="color:rgba(255,255,255,.85)">예상 결과</small><b>ROAS 340% · 흑자</b></div>
+          <!-- AX03 VIEW 2: 전환율 계산기 (Interactive!) -->
+          <div class="view" data-pane="calc">
+            <div class="vw-head">
+              <div>
+                <h2>전환율 계산기 · 섭외 전 손익 시뮬레이션</h2>
+                <div class="sub">채널 규모 프리셋을 눌러 예상 매출·순마진·ROAS를 계산해 보세요 (샘플 단가 기준)</div>
+              </div>
+              <div class="seg-bar" id="ppl-presets">
+                <button type="button" data-views="20000" data-fee="1200000">소형 (2만 뷰)</button>
+                <button type="button" class="on" data-views="50000" data-fee="2500000">중형 (5만 뷰)</button>
+                <button type="button" data-views="120000" data-fee="5500000">대형 (12만 뷰)</button>
+              </div>
             </div>
-            <div class="kpis">
-              <div class="kpi"><small>기준 필터</small><b>ROAS 300% 이상만</b></div>
-              <div class="kpi blue"><small>제안 메일</small><b>Gmail 템플릿 6종</b></div>
-              <div class="kpi ok"><small>비용 절감</small><b>유료 자동화 툴 해지</b></div>
+            <div class="kpi-row k4">
+              <div class="kpi"><div class="lbl">평균 조회수</div><div class="val num" id="c-views">50,000회</div></div>
+              <div class="kpi"><div class="lbl">협의 단가 (VAT)</div><div class="val num" id="c-fee">₩2,500,000</div></div>
+              <div class="kpi blue"><div class="lbl">예상 매출 (CVR 0.4%)</div><div class="val num" id="c-rev">₩9,000,000</div></div>
+              <div class="kpi ok"><div class="lbl">예상 ROAS · 순마진</div><div class="val num" id="c-roas">360%</div><div class="meta" id="c-margin">순마진 +₩3,800,000</div></div>
             </div>
-          </div>
-
-          <!-- 3. 기획안 AI 조합 -->
-          <div class="pane" data-pane="studio">
-            <div class="pane-hd"><h3>과거 고성과 기획안의 훅·전개·CTA를 AI로 조합</h3><span>DOCX·PDF 업로드 → 템플릿 자동 생성</span></div>
-            <div class="g3">
-              <div class="box">
-                <span class="pill ok">☑ 선택됨 · 채널 A</span>
-                <strong style="display:block;font-size:13.5px;margin:7px 0 4px">일상 불편 3초 훅</strong>
-                <span style="font-size:12px;color:var(--sub)">전후 비교 + 고정댓글 특가</span>
-              </div>
-              <div class="box">
-                <span class="pill ok">☑ 선택됨 · 채널 B</span>
-                <strong style="display:block;font-size:13.5px;margin:7px 0 4px">선물 개봉 리액션</strong>
-                <span style="font-size:12px;color:var(--sub)">7일 마감 타이머 강조</span>
-              </div>
-              <div class="kpi blue" style="display:flex;flex-direction:column;justify-content:center;text-align:center">
-                <small>AI 템플릿 빌더</small>
-                <b style="font-size:15px">✦ 장점 조합 생성</b>
-              </div>
+            <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+              <div style="font-size:12.5px;color:var(--sub)"><b>ROAS 300% 이상</b> 충족 채널만 컨택 후보로 저장 → 유료 툴 없이 <b>Gmail 템플릿 6종</b>으로 제안 발송</div>
+              <span class="btn pri">후보 리스트에 저장</span>
             </div>
           </div>
 
-          <!-- 4. 경쟁사 PPL -->
-          <div class="pane" data-pane="comp">
-            <div class="pane-hd"><h3>경쟁사 유튜브 협찬 90일 자동 트래킹</h3><span>어필리에이트 제외 · AI 패턴 분석</span></div>
+          <!-- AX03 VIEW 3: 기획안 AI 조합 -->
+          <div class="view" data-pane="studio">
+            <div class="vw-head">
+              <div>
+                <h2>기획안 스튜디오 · 과거 고성과 장점 AI 조합</h2>
+                <div class="sub">DOCX·PDF 기획안을 카드화해 훅·전개·CTA 장점만 골라 신규 템플릿으로 조합</div>
+              </div>
+            </div>
+            <div class="g2-64">
+              <div class="g2">
+                <div class="card">
+                  <span class="tag ok">담김 · ROAS 상위</span>
+                  <h3 style="font-size:14px;margin:8px 0 6px">채널 A 기획안 (샘플)</h3>
+                  <div style="font-size:12px;color:var(--sub);line-height:1.65">
+                    <b>훅</b> 일상 불편 3초 공감<br><b>전개</b> 사용 전후 즉각 비교<br><b>CTA</b> 고정댓글 7일 단독가
+                  </div>
+                </div>
+                <div class="card">
+                  <span class="tag ok">담김 · 재협업</span>
+                  <h3 style="font-size:14px;margin:8px 0 6px">채널 B 기획안 (샘플)</h3>
+                  <div style="font-size:12px;color:var(--sub);line-height:1.65">
+                    <b>훅</b> 선물 개봉 리액션<br><b>전개</b> 구성품·가격 대비 가치<br><b>CTA</b> 마감 타이머 강조
+                  </div>
+                </div>
+              </div>
+              <div class="card" style="background:var(--acc-soft);border-color:var(--acc-border);display:flex;flex-direction:column;justify-content:space-between">
+                <div>
+                  <span class="tag blue">AI 템플릿 빌더</span>
+                  <h3 style="font-size:14.5px;margin:8px 0 5px">담은 기획안 2개 장점 조합</h3>
+                  <p style="font-size:12px;color:var(--sub)">훅(채널 A) + 구성 비교(채널 B) + 마감 타이머 CTA를 묶어 신규 유튜버 가이드 초안을 10초 만에 생성합니다.</p>
+                </div>
+                <span class="btn pri" style="justify-content:center;margin-top:12px">장점 조합해 템플릿 만들기</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- AX03 VIEW 4: 경쟁사 PPL -->
+          <div class="view" data-pane="comp">
+            <div class="vw-head">
+              <div>
+                <h2>경쟁사 PPL 트래킹 · 유튜브 90일 자동 수집</h2>
+                <div class="sub">어필리에이트·저조회수 제외 필터 및 AI 패턴 분석</div>
+              </div>
+              <span class="tag blue">최근 7일 · 2주 · 30일</span>
+            </div>
+            <div class="card">
+              <table class="tbl">
+                <thead><tr><th>경쟁사 (샘플)</th><th>수집 영상 (30일)</th><th>주요 협업 카테고리</th><th>AI 패턴 요약</th></tr></thead>
+                <tbody>
+                  <tr><td><b>경쟁 브랜드 A</b></td><td class="num">14건</td><td>홈케어 · 브이로그</td><td>반복 협업 채널 4곳 · 선물 패키지 강조</td></tr>
+                  <tr><td><b>경쟁 브랜드 B</b></td><td class="num">9건</td><td>뷰티 · 러닝</td><td>숏츠 중심 · 72시간 타임세일 패턴</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- AX03 VIEW 5: 비밀링크 · 타이머 (Interactive!) -->
+          <div class="view" data-pane="timer">
+            <div class="vw-head">
+              <div>
+                <h2>카페24 비밀링크 생성 · 상세 최상단 특가 타이머</h2>
+                <div class="sub">상태 버튼을 눌러 평소 · 24h 긴박 · 종료 후 자동 해제 화면을 확인해 보세요</div>
+              </div>
+              <div class="seg-bar" id="t-switch">
+                <button type="button" class="on" data-ts="normal">평소 (여유)</button>
+                <button type="button" data-ts="urgent">24h 긴박</button>
+                <button type="button" data-ts="ended">종료 후</button>
+              </div>
+            </div>
+            <div class="timer-box" id="t-box">
+              <small data-tl>유튜버 단독 특가 종료까지 남은 시간 (샘플)</small>
+              <div class="timer-digits num" data-td>03 일 : 08 시간 : 41 분 : 58 초</div>
+              <div class="timer-foot" data-tf>카페24 상세 최상단 자동 삽입 · 마감 도달 시 자동 해제</div>
+            </div>
             <div class="g2">
-              <div class="box">
-                <span class="pill blue">최근 7일 · 2주 · 30일</span>
-                <strong style="display:block;font-size:14.5px;margin:8px 0 4px">경쟁사 브랜드 A (예시)</strong>
-                <span style="font-size:12px;color:var(--sub)">유료광고 추정 영상 자동 수집 · 채널/조회수 정리</span>
-              </div>
-              <div class="box">
-                <span class="pill blue">✦ AI 분석</span>
-                <strong style="display:block;font-size:14.5px;margin:8px 0 4px">경쟁사 브랜드 B (예시)</strong>
-                <span style="font-size:12px;color:var(--sub)">반복 협업 채널 · 핵심 소구 키워드 요약</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- 5. 비밀링크 · 타이머 -->
-          <div class="pane" data-pane="timer">
-            <div class="pane-hd">
-              <h3>카페24 비밀링크 생성 · 상세 최상단 특가 타이머</h3>
-              <div class="tbar" id="timer-tabs">
-                <button type="button" class="on" data-tstate="normal">🔵 평소</button>
-                <button type="button" data-tstate="urgent">🔴 24h 긴박</button>
-                <button type="button" data-tstate="ended">⛔ 종료 후</button>
-              </div>
-            </div>
-            <div class="timer" id="timer-preview">
-              <small data-tlabel>[예시] 유튜버 단독 특가 종료까지</small>
-              <div class="num" data-tdigits>03 일 : 08 시간 : 41 분 : 58 초</div>
-            </div>
-            <div class="g2">
-              <div class="kpi ok"><small>비밀링크 (카페24 API)</small><b style="font-size:14px">기존 상품 영향 0 · 단독 1건 생성</b></div>
-              <div class="kpi blue"><small>상세 최상단 타이머</small><b style="font-size:14px">자동 삽입 · 마감 후 자동 해제</b></div>
+              <div class="kpi ok"><div class="lbl">비밀링크 (카페24 API)</div><div class="val" style="font-size:15px">기존 상품 영향 0 · 단독 1건 생성</div></div>
+              <div class="kpi blue"><div class="lbl">마감 자동화</div><div class="val" style="font-size:15px">수동 삭제 없이 배너 자동 해제</div></div>
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <details class="proof">
-      <summary>실제 사내 운영 화면 캡처 보기 (채널명 블러) <span>열기 ▾</span></summary>
-      <div class="proof-in"><img src="assets/ax/ppl-board.jpg" alt="PPL 통합 관리 대시보드 실제 화면" loading="lazy"></div>
-    </details>
-  </section>
-
-  <div class="foot">
-    <span><b>남귀현 포트폴리오</b> · 슬라이드 10장 덱으로 돌아가기</span>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <a href="index.html">← 슬라이드 덱</a>
-      <a class="g" href="detail.html#ax">상세 페이지</a>
-      <a class="g" href="assets/nam-gwihyeon-portfolio.pdf" download>PDF 받기 ↓</a>
+    <div class="ver-strip">
+      <p><b>실제 사내 검증 기록</b> · 시트 8→1 통합 · 53건 승인~정산 추적 · 유료 메일 자동화 툴 해지 · 마케팅팀 공식 업무툴 채택</p>
+      <button type="button" class="btn" data-open-proof="proof-ax03">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        실제 블러 화면 증빙 보기
+      </button>
     </div>
-  </div>
+  </section>
 </main>
+
+<!-- Proof Modals (real blurred screenshots, 1 click away) -->
+<dialog class="proof-modal" id="proof-ax01" aria-label="AX 01 실제 화면 증빙">
+  <div class="pm-hd"><b>AX 01 · CRM 성과 대시보드 실제 운영 화면 (블러 처리)</b><button type="button" class="btn" data-close>닫기</button></div>
+  <div class="pm-body">
+    <img src="assets/ax/crm-board.jpg" alt="CRM 성과 대시보드 실제 화면, 금액과 솔루션명 가림" loading="lazy">
+    <small>재직 기간 실제 운영한 화면 일부 · NDA 준수를 위해 금액·ROAS·솔루션명 가림</small>
+  </div>
+</dialog>
+
+<dialog class="proof-modal" id="proof-ax02" aria-label="AX 02 실제 화면 증빙">
+  <div class="pm-hd"><b>AX 02 · 프로모션 운영 대시보드 실제 운영 화면 (블러 처리)</b><button type="button" class="btn" data-close>닫기</button></div>
+  <div class="pm-body">
+    <img src="assets/ax/promo-coupon-select.jpg" alt="쿠폰 상품 선정 화면, 기준값 가림" loading="lazy">
+    <img src="assets/ax/promo-coupon-table.jpg" alt="쿠폰 적용 원가율 강조 표, 숫자 가림" loading="lazy">
+    <img src="assets/ax/promo-qa.jpg" alt="랜딩 쿠폰 QA 화면, 쿠폰 번호 가림" loading="lazy">
+    <small>재직 기간 실제 운영한 화면 일부 · NDA 준수를 위해 원가 기준값·금액·쿠폰 번호 가림</small>
+  </div>
+</dialog>
+
+<dialog class="proof-modal" id="proof-ax03" aria-label="AX 03 실제 화면 증빙">
+  <div class="pm-hd"><b>AX 03 · PPL 통합 관리 대시보드 실제 운영 화면 (블러 처리)</b><button type="button" class="btn" data-close>닫기</button></div>
+  <div class="pm-body">
+    <img src="assets/ax/ppl-board.jpg" alt="PPL 통합 관리 대시보드 실제 화면, 채널명 가림" loading="lazy">
+    <small>재직 기간 실제 운영한 화면 일부 · NDA 준수를 위해 채널명 가림</small>
+  </div>
+</dialog>
 
 <script>
 (function(){
-  document.querySelectorAll('.mock[data-app]').forEach(function(app){
-    var btns = app.querySelectorAll('.side button[data-tab]');
-    var panes = app.querySelectorAll('.pane[data-pane]');
-    btns.forEach(function(btn){
-      btn.addEventListener('click', function(){
-        var t = btn.getAttribute('data-tab');
-        btns.forEach(function(b){ b.classList.toggle('on', b === btn); });
-        panes.forEach(function(p){ p.classList.toggle('on', p.getAttribute('data-pane') === t); });
+  // 1. Top Tool Switcher + Deep-Link Sync (#ax-01, #ax-02, #ax-03)
+  var toolBtns = document.querySelectorAll('.tool-switch button[data-tool]');
+  var toolPanels = document.querySelectorAll('.tool-panel[data-tool-panel]');
+  function openTool(id, updateHash){
+    if(!document.querySelector('[data-tool-panel="'+id+'"]')) id = 'ax-01';
+    toolBtns.forEach(function(b){
+      var on = b.getAttribute('data-tool') === id;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    toolPanels.forEach(function(p){ p.classList.toggle('on', p.getAttribute('data-tool-panel') === id); });
+    if(updateHash) history.replaceState(null, '', '#' + id);
+  }
+  toolBtns.forEach(function(b){
+    b.addEventListener('click', function(){ openTool(b.getAttribute('data-tool'), true); });
+  });
+  function syncHash(){
+    var h = location.hash.replace('#','');
+    if(h === 'ax-01' || h === 'ax-02' || h === 'ax-03'){
+      openTool(h, false);
+      requestAnimationFrame(function(){ window.scrollTo(0, 0); });
+    }
+  }
+  window.addEventListener('hashchange', syncHash);
+  syncHash();
+
+  // 2. Per-App Sidebar View Switcher
+  document.querySelectorAll('.app-frame[data-app]').forEach(function(frame){
+    var addr = frame.querySelector('[data-addr]');
+    var btns = frame.querySelectorAll('.sb-btn[data-view]');
+    var panes = frame.querySelectorAll('.view[data-pane]');
+    btns.forEach(function(b){
+      b.addEventListener('click', function(){
+        var v = b.getAttribute('data-view');
+        btns.forEach(function(x){ x.classList.toggle('on', x === b); });
+        panes.forEach(function(p){ p.classList.toggle('on', p.getAttribute('data-pane') === v); });
+        if(addr && b.getAttribute('data-addr-val')) addr.textContent = b.getAttribute('data-addr-val');
       });
     });
   });
 
-  var tabs = document.getElementById('timer-tabs');
-  var box = document.getElementById('timer-preview');
-  if(tabs && box){
-    var st = {
-      normal: { cls:'timer', l:'[예시] 유튜버 단독 특가 종료까지', d:'03 일 : 08 시간 : 41 분 : 58 초' },
-      urgent: { cls:'timer urgent', l:'🔥 마감 임박 · 24시간 이내 종료', d:'00 일 : 05 시간 : 12 분 : 09 초' },
-      ended:  { cls:'timer ended', l:'종료 완료 · 카페24 상세 배너 자동 해제', d:'00 일 : 00 시간 : 00 분 : 00 초' }
+  // 3. AX 01 Period Switcher
+  var crmPeriod = document.getElementById('crm-period');
+  if(crmPeriod){
+    var pData = {
+      m:   { cost:'₩1,840,000', rev:'₩7,620,000', roas:'414%', fill:'78%' },
+      d30: { cost:'₩2,410,000', rev:'₩9,380,000', roas:'389%', fill:'74%' },
+      y:   { cost:'₩21,600,000', rev:'₩88,900,000', roas:'412%', fill:'77%' }
     };
-    tabs.querySelectorAll('button[data-tstate]').forEach(function(b){
+    crmPeriod.querySelectorAll('button').forEach(function(b){
       b.addEventListener('click', function(){
-        var v = st[b.getAttribute('data-tstate')];
-        if(!v) return;
-        tabs.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x === b); });
-        box.className = v.cls;
-        box.querySelector('[data-tlabel]').textContent = v.l;
-        box.querySelector('[data-tdigits]').textContent = v.d;
+        var d = pData[b.getAttribute('data-p')];
+        crmPeriod.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x === b); });
+        document.getElementById('crm-cost').textContent = d.cost;
+        document.getElementById('crm-rev').textContent = d.rev;
+        document.getElementById('crm-roas').textContent = d.roas;
+        document.getElementById('crm-fill').style.width = d.fill;
       });
     });
   }
+
+  // 4. AX 01 Segment Live Simulator
+  var segConds = document.getElementById('seg-conds');
+  if(segConds){
+    function calcSeg(){
+      var aud = 1800, roas = 180;
+      segConds.querySelectorAll('input:checked').forEach(function(c){
+        aud += parseInt(c.getAttribute('data-aud'),10);
+        roas += parseInt(c.getAttribute('data-roas'),10);
+      });
+      aud = Math.max(900, aud);
+      var cost = aud * 22;
+      var rev = Math.round(cost * (roas/100));
+      var rpm = Math.round(rev / (aud/1000));
+      document.getElementById('sim-aud').textContent = aud.toLocaleString() + '명';
+      document.getElementById('sim-cost').textContent = '₩' + cost.toLocaleString();
+      document.getElementById('sim-roas').textContent = roas + '%';
+      document.getElementById('sim-rpm').textContent = '₩' + rpm.toLocaleString();
+    }
+    segConds.addEventListener('change', calcSeg);
+    calcSeg();
+  }
+
+  // 5. AX 01 Margin Guardrail Live Slider
+  var slDisc = document.getElementById('sl-disc');
+  var slCap = document.getElementById('sl-cap');
+  var mgTbody = document.querySelector('#mg-tbl tbody');
+  if(slDisc && slCap && mgTbody){
+    var skus = [
+      { name:'실버 원터치 귀걸이 A', price:34000, cost:8100, stock:420 },
+      { name:'데일리 체인 목걸이 B', price:48000, cost:13200, stock:285 },
+      { name:'볼륨 시그니처 링 C',   price:42000, cost:12900, stock:190 },
+      { name:'기획 세트 이어커프 D', price:29000, cost:10800, stock:140 }
+    ];
+    function renderMargin(){
+      var d = parseInt(slDisc.value,10);
+      var cap = parseInt(slCap.value,10);
+      document.getElementById('lb-disc').textContent = d + '%';
+      document.getElementById('lb-cap').textContent = cap + '%';
+      var pass = 0, idx = 0;
+      mgTbody.innerHTML = skus.map(function(s){
+        var net = Math.round(s.price * (1 - d/100));
+        var rate = (s.cost / net * 100);
+        var ok = rate <= cap;
+        if(ok){ pass++; idx++; }
+        var rk = ok ? '<span class="rank r'+idx+'">'+idx+'</span>' : '<span class="rank">—</span>';
+        var st = ok ? '<span class="tag ok">통과</span>' : '<span class="tag bad">마진 초과 제외</span>';
+        return '<tr class="'+(ok?'':'dim')+'"><td>'+rk+'</td><td><b>'+s.name+'</b></td>'
+          + '<td class="r num">₩'+s.price.toLocaleString()+'</td>'
+          + '<td class="r num">₩'+net.toLocaleString()+'</td>'
+          + '<td class="r num hi-col">'+rate.toFixed(1)+'%</td>'
+          + '<td class="r num">'+s.stock+'개</td><td>'+st+'</td></tr>';
+      }).join('');
+      document.getElementById('mg-pass-count').textContent = skus.length + '개 중 ' + pass + '개 통과';
+    }
+    slDisc.addEventListener('input', renderMargin);
+    slCap.addEventListener('input', renderMargin);
+    renderMargin();
+  }
+
+  // 6. AX 02 QA Filter
+  var qaFilter = document.getElementById('qa-filter');
+  if(qaFilter){
+    qaFilter.querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click', function(){
+        var f = b.getAttribute('data-qf');
+        qaFilter.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x === b); });
+        document.querySelectorAll('#qa-tbl tbody tr').forEach(function(r){
+          r.style.display = (f === 'all' || r.getAttribute('data-qs') === f) ? '' : 'none';
+        });
+      });
+    });
+  }
+
+  // 7. AX 03 PPL ROI Calculator Presets
+  var pplPre = document.getElementById('ppl-presets');
+  if(pplPre){
+    pplPre.querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click', function(){
+        var v = parseInt(b.getAttribute('data-views'),10);
+        var fee = parseInt(b.getAttribute('data-fee'),10);
+        var rev = Math.round(v * 0.004 * 45000);
+        var cogs = Math.round(rev * 0.30);
+        var margin = rev - cogs - fee;
+        var roas = Math.round(rev / fee * 100);
+        pplPre.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x === b); });
+        document.getElementById('c-views').textContent = v.toLocaleString() + '회';
+        document.getElementById('c-fee').textContent = '₩' + fee.toLocaleString();
+        document.getElementById('c-rev').textContent = '₩' + rev.toLocaleString();
+        document.getElementById('c-roas').textContent = roas + '%';
+        document.getElementById('c-margin').textContent = '순마진 ' + (margin>=0?'+':'') + '₩' + margin.toLocaleString();
+      });
+    });
+  }
+
+  // 8. AX 03 Timer State Switcher
+  var tSw = document.getElementById('t-switch');
+  var tBox = document.getElementById('t-box');
+  if(tSw && tBox){
+    var ts = {
+      normal: { c:'timer-box', l:'유튜버 단독 특가 종료까지 남은 시간 (샘플)', d:'03 일 : 08 시간 : 41 분 : 58 초', f:'카페24 상세 최상단 자동 삽입 · 마감 도달 시 자동 해제' },
+      urgent: { c:'timer-box urgent', l:'마감 임박 · 24시간 이내 종료 예정', d:'00 일 : 05 시간 : 12 분 : 09 초', f:'긴박 구간 자동 색상 전환 · 마감 즉시 정상가 복귀' },
+      ended:  { c:'timer-box ended', l:'단독 특가 이벤트가 종료되었습니다', d:'00 일 : 00 시간 : 00 분 : 00 초', f:'카페24 상세 최상단 배너 자동 해제 완료' }
+    };
+    tSw.querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click', function(){
+        var d = ts[b.getAttribute('data-ts')];
+        tSw.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x === b); });
+        tBox.className = d.c;
+        tBox.querySelector('[data-tl]').textContent = d.l;
+        tBox.querySelector('[data-td]').textContent = d.d;
+        tBox.querySelector('[data-tf]').textContent = d.f;
+      });
+    });
+  }
+
+  // 9. Subtle ticking clock (AX 01 UTM timer, respects reduced motion)
+  var clk = document.getElementById('live-clock');
+  if(clk && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var sec = 6*3600 + 14*60 + 22;
+    setInterval(function(){
+      sec = sec > 0 ? sec - 1 : 6*3600;
+      var h = String(Math.floor(sec/3600)).padStart(2,'0');
+      var m = String(Math.floor((sec%3600)/60)).padStart(2,'0');
+      var s = String(sec%60).padStart(2,'0');
+      clk.textContent = '00 : ' + h + ' : ' + m + ' : ' + s;
+    }, 1000);
+  }
+
+  // 10. Proof Modals
+  document.querySelectorAll('[data-open-proof]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var dlg = document.getElementById(b.getAttribute('data-open-proof'));
+      if(dlg && dlg.showModal) dlg.showModal();
+    });
+  });
+  document.querySelectorAll('dialog.proof-modal').forEach(function(d){
+    d.addEventListener('click', function(e){ if(e.target === d) d.close(); });
+    var c = d.querySelector('[data-close]');
+    if(c) c.addEventListener('click', function(){ d.close(); });
+  });
 })();
 </script>
 </body>
