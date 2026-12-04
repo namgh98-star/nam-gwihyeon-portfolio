@@ -646,7 +646,7 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
         <div class="addr"><span class="live-dot"></span><span data-addr>promo-ops / coupon-selector</span></div>
         <span class="chrome-note">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-          3단계 파이프라인 메뉴를 클릭해 보세요
+          4단계 파이프라인 메뉴를 클릭해 보세요
         </span>
       </div>
 
@@ -669,6 +669,11 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
             <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
             <span>3. 오픈 전 QA 17건</span>
             <span class="badge">11건</span>
+          </button>
+          <button type="button" class="sb-btn" data-view="naver" data-addr-val="promo-ops / round-diff-naver-ad">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+            <span>4. Diff · 네이버 검사</span>
+            <span class="badge">규격</span>
           </button>
           <div class="sb-foot">추석 감사제 앵콜 실전 적용 후 사내 통합 에이전트 체계로 편입됐습니다.</div>
         </aside>
@@ -752,15 +757,56 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
               </table>
             </div>
           </div>
+
+          <!-- AX02 VIEW 4: 문구 Diff · 네이버 브랜드검색 기계 검사 -->
+          <div class="view" data-pane="naver">
+            <div class="vw-head">
+              <div>
+                <h2>회차 문구 Diff 감지 · 네이버 브랜드검색 기계 검사</h2>
+                <div class="sub">랜딩↔기획안 문구 불일치·직전 회차 중복 상품 경고 · 모바일 브랜드검색 규격 자동 검증</div>
+              </div>
+              <span class="tag ok">쿠폰 3장 · 누끼 4개 상한 지킴</span>
+            </div>
+
+            <div class="g2-64">
+              <div class="card">
+                <div class="card-hd"><h3>랜딩 편집본 ↔ 기획안 문구 Diff 감지</h3><span class="tag amber">2곳 불일치 탐지</span></div>
+                <table class="tbl">
+                  <thead><tr><th>영역 (샘플)</th><th>기존 기획안</th><th>수정된 랜딩</th><th>조치</th></tr></thead>
+                  <tbody>
+                    <tr><td><b>메인 섹션명</b></td><td style="text-decoration:line-through;color:var(--muted)">14K 골드</td><td><b>14K골드</b></td><td><span class="tag blue">원클릭 동기화</span></td></tr>
+                    <tr><td><b>특가 섹션명</b></td><td style="text-decoration:line-through;color:var(--muted)">특가 주얼리</td><td><b>15% 쿠폰 특가</b></td><td><span class="tag blue">원클릭 동기화</span></td></tr>
+                  </tbody>
+                </table>
+                <div style="margin-top:10px;padding:8px 11px;border-radius:8px;background:var(--amber-soft);border:1px solid var(--amber-border);font-size:12px;color:var(--amber);font-weight:700">
+                  직전 회차와 겹치는 상품 18개 · 동일 명분 6개 사전 경고 표시
+                </div>
+              </div>
+
+              <div class="card" style="display:flex;flex-direction:column;gap:10px">
+                <div class="card-hd" style="margin-bottom:0"><h3>네이버 브랜드검색 MO 규격 검사</h3><span class="tag ok">7 / 8칸 준비</span></div>
+                <div style="background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:12px">
+                  <div style="display:flex;justify-content:space-between;margin-bottom:6px"><b>모바일 브랜드검색 요청서</b><span class="tag ok">기계 검사 통과</span></div>
+                  <div style="height:6px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-bottom:8px"><i style="display:block;width:87.5%;height:100%;background:#10b981"></i></div>
+                  <div style="display:flex;gap:5px;flex-wrap:wrap">
+                    <span class="tag ok">쿠폰 3장 상한 OK</span>
+                    <span class="tag ok">누끼 4개 상한 OK</span>
+                    <span class="tag amber">미정 1칸: 시즌 표기</span>
+                  </div>
+                </div>
+                <div style="font-size:11.5px;color:var(--sub)">하나의 회차 데이터에서 랜딩·노션 기획서·네이버 검색광고 요청서가 동시에 파생됩니다.</div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
 
     <div class="ver-strip">
-      <p><b>실제 사내 검증 기록</b> · 카페24 API 쿠폰 3종 자동 등록 · 랜딩 QA 17건 사전 점검 · 추석 감사제 적용 후 사내 에이전트 편입</p>
+      <p><b>실제 사내 검증 기록</b> · 카페24 API 쿠폰 3종 등록 · 랜딩 QA 17건 · 문구 Diff·네이버 규격 기계 검사 · 사내 에이전트 편입</p>
       <button type="button" class="btn" data-open-proof="proof-ax02">
         <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-        실제 블러 화면 증빙 보기 (3장)
+        실제 고화질 블러 증빙 보기 (3장)
       </button>
     </div>
   </section>
@@ -977,12 +1023,12 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
 </dialog>
 
 <dialog class="proof-modal" id="proof-ax02" aria-label="AX 02 실제 화면 증빙">
-  <div class="pm-hd"><b>AX 02 · 프로모션 운영 대시보드 실제 운영 화면 (블러 처리)</b><button type="button" class="btn" data-close>닫기</button></div>
+  <div class="pm-hd"><b>AX 02 · 프로모션 운영 대시보드 실제 운영 화면 (고화질 NDA 블러)</b><button type="button" class="btn" data-close>닫기</button></div>
   <div class="pm-body">
-    <img src="assets/ax/promo-coupon-select.jpg" alt="쿠폰 상품 선정 화면, 기준값 가림" loading="lazy">
-    <img src="assets/ax/promo-coupon-table.jpg" alt="쿠폰 적용 원가율 강조 표, 숫자 가림" loading="lazy">
-    <img src="assets/ax/promo-qa.jpg" alt="랜딩 쿠폰 QA 화면, 쿠폰 번호 가림" loading="lazy">
-    <small>재직 기간 실제 운영한 화면 일부 · NDA 준수를 위해 원가 기준값·금액·쿠폰 번호 가림</small>
+    <img src="assets/ax/promo-coupon-table-hd.png" alt="쿠폰 적용 원가율 강조 표 고화질 화면, 상품명과 원화 금액 가림" loading="lazy">
+    <img src="assets/ax/promo-naver-ad-hd.png" alt="회차 문구 Diff 감지 및 네이버 브랜드검색 MO 기계 검사 고화질 화면" loading="lazy">
+    <img src="assets/ax/promo-qa.jpg" alt="랜딩 쿠폰 QA 점검 화면, 쿠폰 번호 가림" loading="lazy">
+    <small>재직 기간 실제 운영한 화면 · NDA 준수를 위해 상품명·원가·매출·기준값·쿠폰 번호·사내 도메인 가림</small>
   </div>
 </dialog>
 
