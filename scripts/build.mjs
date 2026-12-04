@@ -87,10 +87,12 @@ function buildGrowthDeck(masterHtml){
   return head+body+tail;
 }
 const growthSlides=buildGrowthDeck(slides);
+const axGuide=await readFile('content/ax-guide.html','utf8');
 await Promise.all([
   writeFile('site/index.html', slides),
   writeFile('site/growth.html', growthSlides),
   writeFile('site/detail.html', home.replace('href="assets/portfolio.css"',`href="assets/portfolio.css?v=${cssVer}"`)),
+  writeFile('site/ax-guide.html', axGuide),
   buildWork()
 ]);
 for(let i=0;i<projects.length;i++){const p=projects[i];const next=projects[(i+1)%projects.length];const body=`<main id="main"><div class="breadcrumb"><a href="../detail.html#projects">프로젝트</a> / ${p.name}</div><header class="case-hero"><h1>${p.title}</h1><p class="lede">${p.intro}</p><dl class="meta"><div><dt>담당 범위</dt><dd>${p.role}</dd></div><div><dt>운영 환경</dt><dd>${p.scope}</dd></div><div><dt>자료 기준</dt><dd>${p.basis||'2026년 9월 기획안'}</dd></div></dl></header><div class="case-layout"><nav class="toc" aria-label="사례 목차"><a href="#problem">발견과 문제 정의</a><a href="#decision">가설·판단과 실행</a><a href="#results">결과</a><a href="#fieldwork">추가 업무</a><a href="#limits">회고와 다음 단계</a></nav><article>${p.sections.map(([id,title,html])=>`<section class="case-section" id="${id}"><h2>${title}</h2>${html}</section>`).join('')}</article></div><nav class="case-bottom" aria-label="다른 프로젝트"><a class="text-link" href="../detail.html#projects">프로젝트 목록</a><a class="text-link" href="${next.id}.html">${next.name} ${arrow}</a></nav></main>`;await writeFile(`site/projects/${p.id}.html`,shell(p.name,body,'../'));}
