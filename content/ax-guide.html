@@ -120,30 +120,24 @@ button:focus-visible,a:focus-visible,input:focus-visible{
 .ctx-m.hi{border-color:var(--acc-border);background:var(--acc-soft)}
 .ctx-m.hi b{color:var(--acc)}
 
-/* Compact 1-Row Explanation Mini-Tabs */
-.brief-bar{
-  background:var(--surface);border:1px solid var(--line);border-radius:12px;
-  padding:8px 14px;margin-bottom:14px;
-  display:flex;align-items:center;gap:14px;
+/* 3-Step Visual Flow Strip (Zero Prose, 0.5s Scan) */
+.flow-strip{
+  display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:8px;
+  margin-bottom:14px;
 }
-.brief-tabs{
-  display:inline-flex;background:#f1f5f9;padding:3px;border-radius:8px;gap:2px;
-  flex:none;border:1px solid var(--line);
+.fstep{
+  background:var(--surface);border:1px solid var(--line);border-radius:11px;
+  padding:10px 14px;display:flex;flex-direction:column;gap:2px;min-width:0;
 }
-.brief-tabs button{
-  border:0;background:transparent;padding:5px 10px;border-radius:6px;
-  font-size:12px;font-weight:700;color:var(--sub);white-space:nowrap;
-  transition:background .12s,color .12s,box-shadow .12s;
+.fstep.hi{border-color:var(--acc-border);background:var(--acc-soft)}
+.fstep small{
+  font-size:10.5px;font-weight:800;color:var(--acc);letter-spacing:.02em;
+  display:flex;align-items:center;gap:5px;
 }
-.brief-tabs button:hover{color:var(--ink)}
-.brief-tabs button.on{
-  background:#fff;color:var(--acc);box-shadow:0 1px 2px rgba(15,23,42,.08);
-}
-.brief-copy{font-size:13px;color:var(--ink);font-weight:500;line-height:1.5;min-width:0}
-.brief-copy p{display:none;margin:0}
-.brief-copy p.on{display:block;animation:fadeUp .15s ease-out}
-.brief-copy b{color:var(--acc);font-weight:800}
-.brief-copy .arr{color:var(--muted);margin:0 6px;font-weight:700}
+.fstep b{font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.3}
+.fstep span{font-size:11.8px;color:var(--sub);line-height:1.35}
+.farr{color:var(--line-strong);display:grid;place-items:center;flex:none}
+.farr svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 
 /* App Window Frame */
 .app-frame{
@@ -366,10 +360,9 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
   .workspace{padding:16px 14px}
   .card{overflow-x:auto}
   .stage{padding:16px 14px 40px}
-  .brief-bar{flex-direction:column;align-items:flex-start;gap:8px;padding:10px 12px}
-  .brief-tabs{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-  .brief-tabs button{padding:6px 4px;font-size:11.5px}
-  .brief-copy{font-size:12.5px}
+  .flow-strip{grid-template-columns:1fr;gap:6px}
+  .farr{display:none}
+  .fstep{padding:9px 12px}
 }
 </style>
 </head>
@@ -414,17 +407,12 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
       </div>
     </header>
 
-    <div class="brief-bar" data-brief>
-      <div class="brief-tabs" role="tablist" aria-label="AX 01 설명 탭">
-        <button type="button" role="tab" aria-selected="true" class="on" data-bt="sum">요약</button>
-        <button type="button" role="tab" aria-selected="false" data-bt="flow">작동 흐름</button>
-        <button type="button" role="tab" aria-selected="false" data-bt="res">실제 성과</button>
-      </div>
-      <div class="brief-copy">
-        <p class="on" data-bp="sum">4개 CRM 솔루션의 성과를 매일 자동 수집해 카페24 UTM(7일) 단일 기준으로 통합하고, 구매 신호 기반 타겟 선별과 상품 마진 검증까지 한 화면에서 운영하는 사내 툴입니다.</p>
-        <p data-bp="flow"><b>1. 자동 수집</b> 4개 솔루션 일별 수집<span class="arr">→</span><b>2. 단일 판정</b> 카페24 UTM(7일) 기준 ROAS 통합 산출<span class="arr">→</span><b>3. 타겟·마진</b> 히어로 세그먼트 · 원가율 필터 · UTM/타이머 원스톱 운영</p>
-        <p data-bp="res"><b>371개 캠페인</b> 단일 기준 통합 판정 · 4개 솔루션 수기 복붙 제거 · 대표·이사 요청 히어로 세그먼트 조건/정렬 반영</p>
-      </div>
+    <div class="flow-strip" aria-label="AX 01 작동 흐름">
+      <div class="fstep"><small>01 자동 수집</small><b>4개 CRM 매일 자동 집계</b><span>솔루션별 수기 복붙 제거</span></div>
+      <div class="farr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+      <div class="fstep"><small>02 단일 판정</small><b>카페24 UTM(7일) ROAS</b><span>371개 캠페인 동일 기준 비교</span></div>
+      <div class="farr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+      <div class="fstep hi"><small>03 타겟 · 마진</small><b>세그먼트 · 원가율 · UTM</b><span>발송 전 ROAS·마진 한 화면 검증</span></div>
     </div>
 
     <div class="app-frame" data-app="ax01">
@@ -559,7 +547,7 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
             <div class="vw-head">
               <div>
                 <h2>히어로 세그먼트 · 발송 전 ROAS 시뮬레이터</h2>
-                <div class="sub">조건을 체크·해제해 예상 모수·발송비·ROAS 변화를 바로 확인해 보세요</div>
+                <div class="sub">조건 클릭 → 예상 모수 · 발송비 · ROAS 실시간 반영</div>
               </div>
               <span class="tag blue">표본 보정 ROAS 순</span>
             </div>
@@ -596,7 +584,7 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
             <div class="vw-head">
               <div>
                 <h2>상품 마진 가드레일 · 원가·재고 실시간 필터</h2>
-                <div class="sub">슬라이더를 움직이면 쿠폰 적용 후 원가율이 상한을 넘는 상품이 즉시 제외됩니다</div>
+                <div class="sub">할인율 · 원가율 상한 조절 → 초과 상품 자동 제외</div>
               </div>
               <span class="tag ok" id="mg-pass-count">4개 중 3개 통과</span>
             </div>
@@ -641,7 +629,7 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
                     <span class="tag ok">cafe_mkt=ue_261204</span>
                   </div>
                 </div>
-                <div style="font-size:12px;color:var(--sub)">작성자·채널·상품번호가 자동 기록되어 팀원 간 태그 누락을 원천 차단합니다.</div>
+                <div style="font-size:12px;color:var(--sub)">작성자 · 채널 · 상품번호 자동 기록 · 태그 누락 차단</div>
               </div>
 
               <div class="card" style="display:flex;flex-direction:column;gap:10px">
@@ -679,17 +667,12 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
       </div>
     </header>
 
-    <div class="brief-bar" data-brief>
-      <div class="brief-tabs" role="tablist" aria-label="AX 02 설명 탭">
-        <button type="button" role="tab" aria-selected="true" class="on" data-bt="sum">요약</button>
-        <button type="button" role="tab" aria-selected="false" data-bt="flow">작동 흐름</button>
-        <button type="button" role="tab" aria-selected="false" data-bt="res">실제 성과</button>
-      </div>
-      <div class="brief-copy">
-        <p class="on" data-bp="sum">물류팀 원가 대시보드와 카페24 API 판매가를 연동해 마진 기준에 맞는 쿠폰 상품을 자동 선별하고, 오픈 전 랜딩 쿠폰번호 오기입까지 사전 차단한 프로모션 운영 툴입니다.</p>
-        <p data-bp="flow"><b>1. 원가×판매가 연동</b> 물류팀 원가 대시보드 · 카페24 API<span class="arr">→</span><b>2. 자동 필터링</b> 마진 기준 충족 쿠폰 상품 리스트업<span class="arr">→</span><b>3. 사전 차단</b> 쿠폰 등록 · 문구 Diff · 네이버 규격 · 오픈 전 랜딩 QA</p>
-        <p data-bp="res"><b>오픈 전 오류 11건 사전 차단</b>(랜딩 QA 17건) · 카페24 API 쿠폰 3종 등록 · 추석 감사제 앵콜 적용 후 사내 통합 에이전트 편입</p>
-      </div>
+    <div class="flow-strip" aria-label="AX 02 작동 흐름">
+      <div class="fstep"><small>01 데이터 연동</small><b>물류 원가 × 카페24 판매가</b><span>원가 대시보드 · API 자동 연동</span></div>
+      <div class="farr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+      <div class="fstep"><small>02 자동 필터링</small><b>마진 충족 상품 리스트업</b><span>원가율 초과 SKU 자동 제외</span></div>
+      <div class="farr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+      <div class="fstep hi"><small>03 사전 차단</small><b>오기입 · 문구 · 네이버 QA</b><span>오픈 전 오류 11건 사전 차단</span></div>
     </div>
 
     <div class="app-frame" data-app="ax02">
@@ -783,7 +766,7 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
             <div class="vw-head">
               <div>
                 <h2>오픈 전 랜딩 쿠폰 QA · 17건 사전 점검</h2>
-                <div class="sub">실제 오픈 전 11건의 설정·기간 오류를 먼저 잡아내어 CS 사고를 예방</div>
+                <div class="sub">오픈 전 기간 · 발급 오류 11건 사전 차단 · CS 사고 예방</div>
               </div>
               <div class="seg-bar" id="qa-filter">
                 <button type="button" class="on" data-qf="all">전체 17</button>
@@ -846,7 +829,7 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
                     <span class="tag amber">미정 1칸: 시즌 표기</span>
                   </div>
                 </div>
-                <div style="font-size:11.5px;color:var(--sub)">하나의 회차 데이터에서 랜딩·노션 기획서·네이버 검색광고 요청서가 동시에 파생됩니다.</div>
+                <div style="font-size:11.5px;color:var(--sub)">단일 회차 데이터 → 랜딩 · 노션 기획안 · 네이버 요청서 동시 생성</div>
               </div>
             </div>
           </div>
@@ -875,17 +858,12 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
       </div>
     </header>
 
-    <div class="brief-bar" data-brief>
-      <div class="brief-tabs" role="tablist" aria-label="AX 03 설명 탭">
-        <button type="button" role="tab" aria-selected="true" class="on" data-bt="sum">요약</button>
-        <button type="button" role="tab" aria-selected="false" data-bt="flow">작동 흐름</button>
-        <button type="button" role="tab" aria-selected="false" data-bt="res">실제 성과</button>
-      </div>
-      <div class="brief-copy">
-        <p class="on" data-bp="sum">8개 시트에 흩어져 있던 유튜버 협찬 업무를 한 화면으로 통합하고, 섭외 전 손익 시뮬레이션과 Gmail 직접 연동으로 유료 메일 자동화 툴을 해지한 팀 공식 운영 툴입니다.</p>
-        <p data-bp="flow"><b>1. 손익 시뮬레이션</b> 섭외 전 예상 ROAS · 순마진 계산<span class="arr">→</span><b>2. 8→1 통합</b> 시트 허브 · Gmail 직접 제안<span class="arr">→</span><b>3. 송출 자동화</b> 계약·발송 추적 · 비밀링크 · 마감 타이머 9모듈</p>
-        <p data-bp="res"><b>승인~정산 53건</b> 단일 화면 추적 · 시트 8→1 통합 · <b>유료 메일 자동화 툴 해지</b> · 마케팅팀 공식 업무툴 채택</p>
-      </div>
+    <div class="flow-strip" aria-label="AX 03 작동 흐름">
+      <div class="fstep"><small>01 8→1 허브</small><b>PPL 시트 8개 단일 통합</b><span>승인~정산 53건 한 화면 추적</span></div>
+      <div class="farr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+      <div class="fstep"><small>02 비용 절감</small><b>Gmail 직접 연동</b><span>유료 자동화 메일 툴 해지</span></div>
+      <div class="farr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+      <div class="fstep hi"><small>03 9모듈 운영</small><b>손익 계산 · 비밀링크 · 타이머</b><span>마케팅팀 공식 업무툴 채택</span></div>
     </div>
 
     <div class="app-frame" data-app="ax03">
@@ -964,7 +942,7 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
             <div class="vw-head">
               <div>
                 <h2>전환율 계산기 · 섭외 전 손익 시뮬레이션</h2>
-                <div class="sub">채널 규모 프리셋을 눌러 예상 매출·순마진·ROAS를 계산해 보세요 (샘플 단가 기준)</div>
+                <div class="sub">채널 규모 클릭 → 예상 매출 · 순마진 · ROAS 즉시 계산 (샘플 단가)</div>
               </div>
               <div class="seg-bar" id="ppl-presets">
                 <button type="button" data-views="20000" data-fee="1200000">소형 (2만 뷰)</button>
@@ -979,7 +957,7 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
               <div class="kpi ok"><div class="lbl">예상 ROAS · 순마진</div><div class="val num" id="c-roas">360%</div><div class="meta" id="c-margin">순마진 +₩3,800,000</div></div>
             </div>
             <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-              <div style="font-size:12.5px;color:var(--sub)"><b>ROAS 300% 이상</b> 충족 채널만 컨택 후보로 저장 → 유료 툴 없이 <b>Gmail 템플릿 6종</b>으로 제안 발송</div>
+              <div style="font-size:12.5px;color:var(--sub)"><b>ROAS 300%+</b> 후보 자동 저장 · 유료 툴 없이 <b>Gmail 6종 템플릿</b> 직접 제안</div>
               <span class="btn pri">후보 리스트에 저장</span>
             </div>
           </div>
@@ -1013,7 +991,7 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
                 <div>
                   <span class="tag blue">AI 템플릿 빌더</span>
                   <h3 style="font-size:14.5px;margin:8px 0 5px">담은 기획안 2개 장점 조합</h3>
-                  <p style="font-size:12px;color:var(--sub)">훅(채널 A) + 구성 비교(채널 B) + 마감 타이머 CTA를 묶어 신규 유튜버 가이드 초안을 10초 만에 생성합니다.</p>
+                  <p style="font-size:12px;color:var(--sub)">고성과 훅(A) + 구성 비교(B) + 마감 CTA → 신규 유튜버 가이드 초안 자동 조합</p>
                 </div>
                 <span class="btn pri" style="justify-content:center;margin-top:12px">장점 조합해 템플릿 만들기</span>
               </div>
@@ -1045,7 +1023,7 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
             <div class="vw-head">
               <div>
                 <h2>카페24 비밀링크 생성 · 상세 최상단 특가 타이머</h2>
-                <div class="sub">상태 버튼을 눌러 평소 · 24h 긴박 · 종료 후 자동 해제 화면을 확인해 보세요</div>
+                <div class="sub">평소 · 24h 긴박 · 종료 후 자동 해제 3단계 전환</div>
               </div>
               <div class="seg-bar" id="t-switch">
                 <button type="button" class="on" data-ts="normal">평소 (여유)</button>
@@ -1131,23 +1109,6 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
   }
   window.addEventListener('hashchange', syncHash);
   syncHash();
-
-  // 1b. Per-Tool Explanation Mini-Tabs (요약 / 작동 흐름 / 실제 성과)
-  document.querySelectorAll('[data-brief]').forEach(function(bar){
-    var bts = bar.querySelectorAll('[data-bt]');
-    var bps = bar.querySelectorAll('[data-bp]');
-    bts.forEach(function(b){
-      b.addEventListener('click', function(){
-        var k = b.getAttribute('data-bt');
-        bts.forEach(function(x){
-          var on = x === b;
-          x.classList.toggle('on', on);
-          x.setAttribute('aria-selected', on ? 'true' : 'false');
-        });
-        bps.forEach(function(p){ p.classList.toggle('on', p.getAttribute('data-bp') === k); });
-      });
-    });
-  });
 
   // 2. Per-App Sidebar View Switcher
   document.querySelectorAll('.app-frame[data-app]').forEach(function(frame){
