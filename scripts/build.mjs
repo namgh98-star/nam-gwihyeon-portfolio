@@ -48,7 +48,7 @@ function buildGrowthDeck(masterHtml){
   const re=/<section class="slide[^"]*" data-sid="([^"]+)">[\s\S]*?<\/section>/g;
   const map={};let firstIdx=-1,lastIdx=-1,m;
   while((m=re.exec(masterHtml))){if(firstIdx<0)firstIdx=m.index;lastIdx=m.index+m[0].length;map[m[1]]=m[0];}
-  const order=['cover','intro','perf','ax','promo','crm','crm-sys','influencer','collab','end'];
+  const order=['cover','intro','perf','ax','promo','crm','crm-sys','collab','influencer','end'];
   for(const k of order){if(!map[k])throw Error('슬라이드 누락: '+k);}
   const head=masterHtml.slice(0,firstIdx)
     .replace('<title>남귀현 포트폴리오</title>','<title>남귀현 포트폴리오 · 그로스·퍼포먼스</title>')
@@ -75,7 +75,6 @@ function buildGrowthDeck(masterHtml){
   map.promo=map.promo.replace('CASE 01 · 자사몰 프로모션','CASE 02 · 자사몰 프로모션');
   map.crm=map.crm.replace('CASE 02 · CRM 마케팅','CASE 03 · CRM 마케팅');
   map['crm-sys']=map['crm-sys'].replace('CASE 02 · CRM 소재 표준화','CASE 03 · CRM 소재 표준화');
-  map.collab=map.collab.replace('CASE 01 · 5개 부서 협업','CASE 02 · 5개 부서 협업');
   map.end=map.end
     .replace('남귀현 · 이커머스·CRM 마케터','남귀현 · 그로스·퍼포먼스 마케터')
     .replaceAll('assets/nam-gwihyeon-portfolio.pdf','assets/nam-gwihyeon-portfolio-growth.pdf');
