@@ -68,7 +68,7 @@ function buildGrowthDeck(masterHtml){
       <li><i class="b">AX</i>업무 자동화 도구 3종 직접 개발<em>만들고</em></li>
       <li><i>02</i>고마진 상품 프로모션 · 5개 부서 협업<em>고르고 · 챙기고</em></li>
       <li><i>03</i>행동 세그먼트 CRM 전환 · 소재 표준화<em>고르고</em></li>
-      <li><i>04</i>인플루언서 60명 섭외 · 시딩 운영<em>챙기고</em></li>
+      <li><i>04</i>대외 커뮤니케이션 · 솔루션 고정비 면제 · 시딩 완주<em>챙기고</em></li>
     </ol>`)
     .replace('namgh98-star.github.io/nam-gwihyeon-portfolio','namgh98-star.github.io/nam-gwihyeon-portfolio/growth.html');
   map.perf=map.perf.replace('CASE 03 · 퍼포먼스','CASE 01 · 퍼포먼스');

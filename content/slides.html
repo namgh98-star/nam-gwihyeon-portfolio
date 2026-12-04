@@ -92,6 +92,19 @@ if(window.matchMedia&&matchMedia('(max-width: 899px)').matches&&!/[?&]deck\b/.te
 .bars span{font-size:13.5px;color:var(--muted)}
 .hb{display:grid;gap:10px;margin-top:14px}.hb div{display:grid;grid-template-columns:86px 1fr 60px;align-items:center;gap:12px;font-size:13.5px;color:var(--sub)}
 .hb i{height:24px;background:#cfd3d9}.hb .a i{background:var(--acc)}.hb b{font-size:17px;text-align:right}
+.hb.sm{gap:6px;margin-top:8px}.hb.sm div{grid-template-columns:72px 1fr 48px;gap:10px;font-size:12.5px}.hb.sm i{height:16px}.hb.sm b{font-size:14.5px}
+.nego{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.nego-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.nego-hd b{font-size:13px;font-weight:800;color:var(--ink)}.nego-hd span{font-size:11px;color:var(--muted)}
+.nego-steps{display:grid;grid-template-columns:1fr auto 1fr auto 1.15fr;align-items:center;gap:6px}
+.nego-steps div{background:var(--soft);border-radius:9px;padding:7px 8px;text-align:center}
+.nego-steps div small{display:block;font-size:10.5px;color:var(--muted);font-weight:700}
+.nego-steps div b{display:block;font-size:13px;font-weight:800;color:var(--ink);margin-top:1px}
+.nego-steps div.mid{background:var(--acc-soft)}.nego-steps div.mid b{color:var(--acc)}
+.nego-steps div.end-s{background:var(--acc)}.nego-steps div.end-s small{color:rgba(255,255,255,.82)}.nego-steps div.end-s b{color:#fff}
+.nego-steps .na{font-size:13px;font-weight:800;color:var(--muted)}
+.nego-q{margin:9px 0 0;padding:8px 10px;border-left:3px solid var(--acc);background:#f8faff;border-radius:0 8px 8px 0;font-size:11.8px;line-height:1.48;color:var(--sub)}
+.nego-q b{color:var(--ink)}
 .shot{margin-top:14px;width:100%;border:1px solid var(--line);display:block}
 .cr{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.cr figure{margin:0}.cr img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
 .cr figcaption{margin-top:6px;font-size:12.5px;color:var(--sub)}.cr figcaption b{color:var(--acc);font-size:15px;margin-right:6px}
@@ -214,7 +227,7 @@ if(window.matchMedia&&matchMedia('(max-width: 899px)').matches&&!/[?&]deck\b/.te
       <li><i class="b">AX</i>업무 자동화 도구 3종 직접 개발<em>만들고</em></li>
       <li><i>02</i>행동 세그먼트 CRM 전환 · 소재 표준화<em>고르고</em></li>
       <li><i>03</i>숏폼 6종 제작 · Meta 라스트클릭 검증<em>만들고</em></li>
-      <li><i>04</i>인플루언서 60명 섭외 · 시딩 운영<em>챙기고</em></li>
+      <li><i>04</i>대외 커뮤니케이션 · 솔루션 고정비 면제 · 시딩 완주<em>챙기고</em></li>
     </ol>
     <p class="web">웹 포트폴리오 <b>namgh98-star.github.io/nam-gwihyeon-portfolio</b></p>
   </div>
@@ -406,7 +419,7 @@ if(window.matchMedia&&matchMedia('(max-width: 899px)').matches&&!/[?&]deck\b/.te
     <div class="row"><dt>기준</dt><dd>카페24 SERA에서 <b>클릭당 주문금액이 높은 상품</b>을 먼저 고르고,<br>이지어드민 최소 재고 기준을 넘는 SKU만 광고했습니다.</dd></div>
     <div class="row"><dt>실행</dt><dd><ul><li>첫 장면과 후킹 카피를 짜서 9:16 숏폼 6종 직접 편집(CapCut)</li><li>클릭률 1위(CTR 5.1%)보다 전환 효율 1위(ROAS 488.2%)를 남기고,<br>매체 과대계상을 확인하려 라스트클릭을 따로 봤습니다</li></ul></dd></div>
   </dl>
-  <div class="res"><div><b>327.8%</b><span>Meta ROAS · 숏폼 6종 합계</span></div><div><b>488.2%</b><span>최고 소재 ROAS · CTR 3.8%</span></div><div><b>165.8%</b><span>동기간 라스트클릭 기준</span></div></div></div>
+  <div class="res"><div><b>327.8%</b><span>Meta ROAS · 라스트클릭 165.8%</span></div><div><b>488.2%</b><span>최고 소재 ROAS · CTR 3.8%</span></div><div><b>5.1%</b><span>최고 소재 CTR · 숏폼 6종</span></div></div></div>
   <div class="panel"><h3>숏폼 소재 6종 중 3종 · CTR vs ROAS</h3><small>직접 편집한 첫 장면 · Meta 전환과 라스트클릭 분리 확인</small>
     <div class="cr">
       <figure><img src="assets/ax/creative-1.jpg" alt="귀걸이 착용 숏폼 소재"><figcaption><b>488.2%</b>CTR 3.8%</figcaption></figure>
@@ -420,20 +433,32 @@ if(window.matchMedia&&matchMedia('(max-width: 899px)').matches&&!/[?&]deck\b/.te
 </section>
 
 <section class="slide cs" data-sid="influencer">
-  <div class="hd"><span class="tag">CASE 04 · 인플루언서 · UGC</span><a class="more web-only" href="detail.html#case-ugc">자세히 보기 →</a><span class="pr">닥터스텍 · 더블유아일랜드 · 2025–2026 · 기여도 <b>80%</b> · <b>100%</b></span></div>
-  <h2>인플루언서 60명 직접 섭외 · 시딩 운영,<br><em>릴스 18건 · 누적 조회 18.2만 회</em></h2>
-  <div><p class="lead">협업 영상 Meta 광고 소재 채택 · 유튜브 13채널 무상 협찬 · 올영 세일 47분 재승인</p><dl class="rows">
-    <div class="row"><dt>문제</dt><dd>무상 협찬은 제품만 보내면 업로드가 밀리기 쉬워,<br>섭외부터 발송·업로드까지 끝까지 챙겨야 했습니다.</dd></div>
-    <div class="row"><dt>기준</dt><dd>업로드를 의무로 강요하지 않고,<br><b>응답 연동 시트와 주간 리마인드</b>로 참여와 완주를 챙겼습니다.</dd></div>
-    <div class="row"><dt>실행</dt><dd><ul><li>DM 60명 제안 → 19명 확정 · 릴스 18건, 스포츠 유튜브 13채널 무상 협찬</li><li>더블유아일랜드에서 협업 영상 Meta 광고 채택 ·<br>올영 세일 가이드 당일 수정(47분 재승인) · 13인 사전검수</li></ul></dd></div>
+  <div class="hd"><span class="tag">CASE 04 · 대외 커뮤니케이션</span><a class="more web-only" href="detail.html#case-ugc">자세히 보기 →</a><span class="pr">더블유아일랜드 · 닥터스텍 · 2025–2026 · 기여도 <b>100%</b> · <b>80%</b></span></div>
+  <h2>신뢰 기반 커뮤니케이션,<br><em>CRM 솔루션 고정비 전액 면제 · 무상 시딩 완주율 94.7%</em></h2>
+  <div><p class="lead">외부 CRM 솔루션사 2단계 비용 협상(50% 인하 → 전액 면제) · 유튜브 13채널 무상 · 협업 영상 Meta 채택</p><dl class="rows">
+    <div class="row"><dt>문제</dt><dd>외부 파트너(솔루션사 · 인플루언서)는 비용 협의나 무상 협찬 완주가 어렵고,<br>단발성 요청만으로는 조건 합의를 끌어내기 어렵습니다.</dd></div>
+    <div class="row"><dt>기준</dt><dd>일방적 압박 대신 <b>평소 빠른 피드백과 배려로 신뢰를 먼저 쌓고</b>,<br>예산 · 일정 제약은 근거와 대안으로 협의했습니다.</dd></div>
+    <div class="row"><dt>실행</dt><dd><ul><li><b>외부 CRM 솔루션사 비용 협상</b> · 8개월 실무 신뢰 구축 → 1차 미팅 노티로 50% 인하 →<br>재계약 직전 예산 근거 협의 하루 만에 <b>월 고정비 전액 면제</b>(실 발송비만 과금)</li><li><b>무상 시딩 · 유튜브</b> · 의무 강요 없는 1:1 소통 · 주간 리마인드로 <b>19명 중 18건 완주(94.7%)</b> ·<br>유튜브 13채널 전원 무상 협찬 · 협업 영상 Meta 광고 채택</li></ul></dd></div>
   </dl>
-  <div class="res"><div><b>18.2만 회</b><span>릴스 18건 · DM 60→19명</span></div><div><b>13채널</b><span>스포츠 유튜브 무상 협찬</span></div><div><b>Meta 채택</b><span>협업 영상 광고 소재 2차 활용</span></div></div></div>
-  <div class="panel"><h3>인스타그램 시딩 · 뷰티 디바이스</h3><small>팔로워 5K–50K · 막대 길이는 실제 비율</small>
-    <div class="hb"><div><span>DM 제안</span><i style="width:100%"></i><b>60명</b></div><div><span>참여 확정</span><i style="width:32%"></i><b>19명</b></div><div class="a"><span>릴스 업로드</span><i style="width:30%"></i><b>18건</b></div></div>
-    <img class="shot" src="assets/deck/influencer-feedback.png" alt="많이 협업해봤지만 담당자가 제일 친절했다며 다음에도 제안해달라는 인플루언서 메시지">
-    <small style="margin-top:6px">재협업 요청 피드백 · "협업해본 담당자 중 제일 친절" · 유튜브 13채널 전원 무상 협찬</small>
+  <div class="res"><div><b>100% 감면</b><span>CRM 솔루션 월 고정비 · 50%→면제</span></div><div><b>94.7%</b><span>무상 시딩 완주율 · 19명 중 18건</span></div><div><b>13채널</b><span>유튜브 전원 무상 협찬 성사</span></div></div></div>
+  <div class="panel">
+    <div class="nego">
+      <div class="nego-hd"><b>외부 CRM 솔루션사 고정비 2단계 협상</b><span>2026.08–10 · 금액 비공개</span></div>
+      <div class="nego-steps">
+        <div><small>기존</small><b>월 고정비 100%</b></div>
+        <span class="na">→</span>
+        <div class="mid"><small>1차 (08.21)</small><b>50% 인하</b></div>
+        <span class="na">→</span>
+        <div class="end-s"><small>2차 (10.15)</small><b>전액 면제 (0원)</b></div>
+      </div>
+      <p class="nego-q">“바쁘신 와중에 운영을 늘 신경 써주신 점을 잘 알고 있어, <b>장기 협력을 위해 월 고정비 무상 지원을 이어가기로</b> 결정했습니다.” — 파트너사 회신</p>
+    </div>
+    <h3>인스타그램 무상 시딩 · 19명 중 18건 완주</h3><small>팔로워 5K–50K · 누적 조회 18.2만 회 · 막대 길이는 실제 비율</small>
+    <div class="hb sm"><div><span>DM 제안</span><i style="width:100%"></i><b>60명</b></div><div><span>참여 확정</span><i style="width:32%"></i><b>19명</b></div><div class="a"><span>릴스 업로드</span><i style="width:30%"></i><b>18건</b></div></div>
+    <img class="shot" style="margin-top:10px" src="assets/deck/influencer-feedback.png" alt="많이 협업해봤지만 담당자가 제일 친절했다며 다음에도 제안해달라는 인플루언서 메시지">
+    <small style="margin-top:5px">재협업 요청 피드백 · "협업해본 담당자 중 제일 친절" · 유튜브 13채널 전원 무상 협찬</small>
   </div>
-  <p class="src">시딩 · 유튜브 · 닥터스텍 마케팅팀 인턴(2025.04–, 기여도 80%) · 올영 세일 · UGC 메타 채택 · 더블유아일랜드(기여도 100%)</p>
+  <p class="src">고정비 협상 · 더블유아일랜드 외부 CRM 솔루션사(2026.08–10, 업체명·실금액 비공개) · 시딩/유튜브 · 닥터스텍 인턴(2025.04–, 기여도 80%)</p>
   <div class="foot"><span></span><span>9</span></div>
 </section>
 
