@@ -59,9 +59,9 @@ function buildGrowthDeck(masterHtml){
     .replace('이커머스 · 자사몰 마케터 포트폴리오 · 2025 – 2026','D2C 그로스 · 퍼포먼스 마케터 포트폴리오 · 2025 – 2026')
     .replace('이커머스 · 자사몰 CRM 마케터','D2C 그로스 · 퍼포먼스 마케터')
     .replace(/<div class="ckpi">[\s\S]*?<ol class="cidx">[\s\S]*?<\/ol>/,`<div class="ckpi">
-      <div><b><em>327.8%</em></b><span>Meta 숏폼 ROAS (6종)<br>라스트클릭 165.8% · 최고 488.2%</span></div>
+      <div><b><em>327.8%</em></b><span>Meta 숏폼 ROAS (6종)<br>라스트클릭 165.8% · 최고 CTR 5.1%</span></div>
       <div><b><em>AX 3종</em></b><span>업무 자동화 직접 개발<br>371개 캠페인 통합 · 유료 툴 해지</span></div>
-      <div><b><em>13.8%</em> · <em>4.7%</em></b><span>자사몰 온사이트 전환<br>기획전 쿠폰 13.8% · 친구톡 4.7%</span></div>
+      <div><b><em>13.8%</em></b><span>기획전 쿠폰 사용률<br>기존 5.7% 대비 2.4배 · 친구톡 4.7%</span></div>
     </div>
     <ol class="cidx">
       <li><i>01</i>숏폼 6종 제작 · Meta 라스트클릭 검증<em>만들고</em></li>
