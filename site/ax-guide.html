@@ -139,11 +139,16 @@ button:focus-visible,a:focus-visible,input:focus-visible{
 .brief-tabs button.on{
   background:#fff;color:var(--acc);box-shadow:0 1px 2px rgba(15,23,42,.08);
 }
-.brief-copy{font-size:13px;color:var(--ink);font-weight:500;line-height:1.5;min-width:0}
-.brief-copy p{display:none;margin:0}
-.brief-copy p.on{display:block;animation:fadeUp .15s ease-out}
+.brief-copy{font-size:13px;color:var(--ink);font-weight:500;line-height:1.55;min-width:0}
+.brief-copy [data-bp]{display:none;margin:0}
+.brief-copy [data-bp].on{display:block;animation:fadeUp .15s ease-out}
 .brief-copy b{color:var(--acc);font-weight:800}
-.brief-copy .arr{color:var(--muted);margin:0 6px;font-weight:700}
+.brief-flow{list-style:none;padding:0;line-height:1.68}
+.brief-flow li+li{margin-top:2px}
+.brief-flow b{display:inline-block;margin-right:6px}
+.brief-list{padding-left:17px;line-height:1.68}
+.brief-list li+li{margin-top:2px}
+.brief-list li::marker{color:var(--acc)}
 
 /* App Window Frame */
 .app-frame{
@@ -423,8 +428,16 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
       </div>
       <div class="brief-copy">
         <p class="on" data-bp="sum">4개 CRM 솔루션의 성과를 매일 자동 수집해 카페24 UTM(7일) 단일 기준으로 통합하고,<br>구매 신호 기반 타겟 선별과 상품 마진 검증까지 한 화면에서 운영하는 사내 툴입니다.</p>
-        <p data-bp="flow"><b>1. 자동 수집</b> 4개 솔루션 일별 수집<span class="arr">→</span><b>2. 단일 판정</b> 카페24 UTM(7일) 기준 ROAS 통합 산출<span class="arr">→</span><b>3. 타겟·마진</b> 히어로 세그먼트 · 원가율 필터 · UTM/타이머 원스톱 운영</p>
-        <p data-bp="res"><b>371개 캠페인</b> 단일 기준 통합 판정 · 4개 솔루션 수기 복붙 제거 · 대표·이사 요청 히어로 세그먼트 조건/정렬 반영</p>
+        <ol class="brief-flow" data-bp="flow">
+          <li><b>1. 자동 수집</b>4개 솔루션 일별 수집</li>
+          <li><b>2. 단일 판정</b>카페24 UTM(7일) 기준 ROAS 통합 산출</li>
+          <li><b>3. 타겟·마진</b>히어로 세그먼트 · 원가율 필터 · UTM/타이머 원스톱 운영</li>
+        </ol>
+        <ul class="brief-list" data-bp="res">
+          <li><b>371개 캠페인</b> 단일 기준 통합 판정</li>
+          <li>4개 솔루션 수기 복붙 제거</li>
+          <li>대표·이사 요청 히어로 세그먼트 조건/정렬 반영</li>
+        </ul>
       </div>
     </div>
 
@@ -688,8 +701,16 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
       </div>
       <div class="brief-copy">
         <p class="on" data-bp="sum">물류팀 원가 대시보드와 카페24 API 판매가를 연동해 마진 기준에 맞는 쿠폰 상품을 자동 선별하고,<br>오픈 전 랜딩 쿠폰번호 오기입까지 사전 차단한 프로모션 운영 툴입니다.</p>
-        <p data-bp="flow"><b>1. 원가×판매가 연동</b> 물류팀 원가 대시보드 · 카페24 API<span class="arr">→</span><b>2. 자동 필터링</b> 마진 기준 충족 쿠폰 상품 리스트업<span class="arr">→</span><b>3. 사전 차단</b> 쿠폰 등록 · 문구 Diff · 네이버 규격 · 오픈 전 랜딩 QA</p>
-        <p data-bp="res"><b>오픈 전 오류 11건 사전 차단</b>(랜딩 QA 17건) · 카페24 API 쿠폰 3종 등록 · 추석 감사제 앵콜 적용 후 사내 통합 에이전트 편입</p>
+        <ol class="brief-flow" data-bp="flow">
+          <li><b>1. 원가×판매가 연동</b>물류팀 원가 대시보드 · 카페24 API</li>
+          <li><b>2. 자동 필터링</b>마진 기준 충족 쿠폰 상품 리스트업</li>
+          <li><b>3. 사전 차단</b>쿠폰 등록 · 문구 Diff · 네이버 규격 · 오픈 전 랜딩 QA</li>
+        </ol>
+        <ul class="brief-list" data-bp="res">
+          <li><b>오픈 전 오류 11건 사전 차단</b> (랜딩 QA 17건)</li>
+          <li>카페24 API 쿠폰 3종 등록</li>
+          <li>추석 감사제 앵콜 적용 후 사내 통합 에이전트 편입</li>
+        </ul>
       </div>
     </div>
 
@@ -884,8 +905,16 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
       </div>
       <div class="brief-copy">
         <p class="on" data-bp="sum">8개 시트에 흩어져 있던 유튜버 협찬 업무를 한 화면으로 통합하고,<br>섭외 전 손익 시뮬레이션과 Gmail 직접 연동으로 유료 메일 자동화 툴을 해지한 팀 공식 운영 툴입니다.</p>
-        <p data-bp="flow"><b>1. 손익 시뮬레이션</b> 섭외 전 예상 ROAS · 순마진 계산<span class="arr">→</span><b>2. 8→1 통합</b> 시트 허브 · Gmail 직접 제안<span class="arr">→</span><b>3. 송출 자동화</b> 계약·발송 추적 · 비밀링크 · 마감 타이머 9모듈</p>
-        <p data-bp="res"><b>승인~정산 53건</b> 단일 화면 추적 · 시트 8→1 통합 · <b>유료 메일 자동화 툴 해지</b> · 마케팅팀 공식 업무툴 채택</p>
+        <ol class="brief-flow" data-bp="flow">
+          <li><b>1. 손익 시뮬레이션</b>섭외 전 예상 ROAS · 순마진 계산</li>
+          <li><b>2. 8→1 통합</b>시트 허브 · Gmail 직접 제안</li>
+          <li><b>3. 송출 자동화</b>계약·발송 추적 · 비밀링크 · 마감 타이머 9모듈</li>
+        </ol>
+        <ul class="brief-list" data-bp="res">
+          <li><b>승인~정산 53건</b> 단일 화면 추적 · 시트 8→1 통합</li>
+          <li><b>유료 메일 자동화 툴 해지</b></li>
+          <li>마케팅팀 공식 업무툴 채택</li>
+        </ul>
       </div>
     </div>
 
