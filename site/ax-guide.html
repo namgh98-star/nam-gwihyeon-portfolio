@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="남귀현이 직접 개발·운영한 사내 마케팅 도구 3종(CRM 성과 대시보드, 프로모션 운영 대시보드, PPL 통합 관리 v2.0)의 인터랙티브 UI 쇼케이스.">
+<meta name="description" content="남귀현이 구축·운영한 사내 마케팅 도구 3종(CRM 성과 대시보드, 프로모션 운영 대시보드, PPL 통합 관리 v2.0)의 인터랙티브 UI 쇼케이스.">
 <title>AX 업무 자동화 3종 쇼케이스 | 남귀현 포트폴리오</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
 <style>
@@ -437,16 +437,16 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
         <button type="button" role="tab" aria-selected="false" data-bt="res">실제 성과</button>
       </div>
       <div class="brief-copy">
-        <p class="on" data-bp="sum">4개 CRM 솔루션의 성과를 매일 자동 수집해 카페24 UTM(7일) 단일 기준으로 통합하고,<br>구매 신호 기반 타겟 선별과 상품 마진 검증까지 한 화면에서 운영하는 사내 툴입니다.</p>
+        <p class="on" data-bp="sum">CRM 솔루션사 API 연동 협의 및 사내 대시보드 개발에 참여해 4개 솔루션 성과를 카페24 UTM(7일) 단일 기준으로 통합하고,<br>반복 발송·ROAS 기준 고효율 세그먼트 선별(매출−발송비 순 정렬)과 마진 검증까지 한 화면에서 운영하는 사내 툴입니다.</p>
         <ol class="brief-flow" data-bp="flow">
-          <li><b>1. 자동 수집</b>4개 솔루션 일별 수집</li>
+          <li><b>1. API · 자동 수집</b>4개 솔루션 일별 수집</li>
           <li><b>2. 단일 판정</b>카페24 UTM(7일) 기준 ROAS 통합 산출</li>
-          <li><b>3. 타겟·마진</b>히어로 세그먼트 · 원가율 필터 · UTM/타이머 원스톱 운영</li>
+          <li><b>3. 우선순위 선별</b>반복 발송·ROAS 기준 세그먼트 정렬(매출−발송비) · 원가율 필터</li>
         </ol>
         <ul class="brief-list" data-bp="res">
           <li><b>371개 캠페인</b> 단일 기준 통합 판정</li>
-          <li>4개 솔루션 수기 복붙 제거</li>
-          <li>대표·이사 요청 히어로 세그먼트 조건/정렬 반영</li>
+          <li>4개 솔루션 수기 복붙 제거 · API 연동 협의</li>
+          <li>고효율 세그먼트 자동 선별(매출−발송비 순 정렬) 기능 구축</li>
         </ul>
       </div>
     </div>
@@ -697,11 +697,11 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
       <div>
         <span class="ctx-badge">AX 02</span>
         <h1>프로모션 운영 대시보드</h1>
-        <p class="ctx-sub">- 물류 원가 연동 · 쿠폰 자동 필터 · 오픈 전 QA 17건</p>
+        <p class="ctx-sub">- 물류 원가 연동 · 쿠폰 자동 필터 · 링크·쿠폰 오기입 QA</p>
       </div>
       <div class="ctx-metrics">
         <div class="ctx-m hi"><b class="num">3종</b><span>API 쿠폰 자동 등록</span></div>
-        <div class="ctx-m"><b class="num">17건</b><span>오픈 전 사전 QA</span></div>
+        <div class="ctx-m"><b class="num">11 / 17건</b><span>사전 QA 수정 필요 식별</span></div>
       </div>
     </header>
 
@@ -712,15 +712,15 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
         <button type="button" role="tab" aria-selected="false" data-bt="res">실제 성과</button>
       </div>
       <div class="brief-copy">
-        <p class="on" data-bp="sum">물류팀 원가 대시보드와 카페24 API 판매가를 연동해 마진 기준에 맞는 쿠폰 상품을 자동 선별하고,<br>오픈 전 랜딩 쿠폰번호 오기입까지 사전 차단한 프로모션 운영 툴입니다.</p>
+        <p class="on" data-bp="sum">물류팀 원가 대시보드와 카페24 API 판매가를 연동해 마진 기준에 맞는 쿠폰 상품을 자동 선별하고,<br>오픈 전 랜딩 링크·쿠폰번호 오기입까지 점검해 경영진 포함 실무에 적용한 프로모션 운영 툴입니다.</p>
         <ol class="brief-flow" data-bp="flow">
           <li><b>1. 원가×판매가 연동</b>물류팀 원가 대시보드 · 카페24 API</li>
           <li><b>2. 자동 필터링</b>마진 기준 충족 쿠폰 상품 리스트업</li>
-          <li><b>3. 사전 차단</b>쿠폰 등록 · 문구 Diff · 네이버 규격 · 오픈 전 랜딩 QA</li>
+          <li><b>3. 사전 QA</b>쿠폰 등록 · 문구 Diff · 네이버 규격 · 링크 오기입 점검</li>
         </ol>
         <ul class="brief-list" data-bp="res">
-          <li><b>오픈 전 오류 11건 사전 차단</b> (랜딩 QA 17건)</li>
-          <li>카페24 API 쿠폰 3종 등록</li>
+          <li><b>사전 QA 수정 필요 11건 식별</b> (랜딩 QA 17건 점검)</li>
+          <li>카페24 API 쿠폰 3종 등록 · 경영진 포함 최소 3명 실사용</li>
           <li>추석 감사제 앵콜 적용 후 사내 통합 에이전트 편입</li>
         </ul>
       </div>
@@ -907,7 +907,7 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
       </div>
       <div class="ctx-metrics">
         <div class="ctx-m hi"><b class="num">53건</b><span>승인~정산 추적</span></div>
-        <div class="ctx-m"><b class="num">9개 모듈</b><span>유료 메일 툴 해지</span></div>
+        <div class="ctx-m"><b class="num">8 → 1</b><span>일원화 · 자동메일 툴 해지</span></div>
       </div>
     </header>
 
@@ -926,7 +926,7 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
         </ol>
         <ul class="brief-list" data-bp="res">
           <li><b>스프레드시트 8개 → 대시보드 일원화</b> · 승인~정산 53건 추적</li>
-          <li><b>유료 메일 자동화 툴 해지</b></li>
+          <li><b>자동메일 툴 해지</b> (Gmail 직접 연동)</li>
           <li>마케팅팀 공식 업무툴 채택</li>
         </ul>
       </div>
