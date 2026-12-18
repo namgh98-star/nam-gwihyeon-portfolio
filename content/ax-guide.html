@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="남귀현이 제작·운영한 사내 마케팅 도구 3종(CRM 성과 대시보드, 프로모션 운영 대시보드, PPL 통합 관리 v2.0)의 인터랙티브 UI 쇼케이스.">
-<title>직접 만든 운영 도구 3종 쇼케이스 | 남귀현 포트폴리오</title>
+<title>AI 활용 운영 도구 3종 쇼케이스 | 남귀현 포트폴리오</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
 <style>
 :root{
@@ -293,7 +293,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 
-/* Interactive Condition Checkboxes (AX 01 Segment) */
+/* Interactive Condition Checkboxes (도구 01 Segment) */
 .cond-list{display:flex;flex-direction:column;gap:7px}
 .cond{
   display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;
@@ -304,7 +304,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{
 .cond b{display:block;font-size:12.5px;color:var(--ink)}
 .cond small{display:block;font-size:11px;color:var(--sub)}
 
-/* Interactive Range Sliders (AX 01 Margin / AX 02 Select) */
+/* Interactive Range Sliders (도구 01 Margin / 도구 02 Select) */
 .ctrl-strip{
   display:grid;grid-template-columns:1fr 1fr auto;gap:14px;align-items:center;
   background:#fff;border:1px solid var(--line);border-radius:var(--r-card);padding:13px 16px;
@@ -386,14 +386,14 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
   .brief-copy br{display:none}
 }
 </style>
-</head>
+<style>.ctx-m.hi span,.kpi .lbl span:first-child{color:#4e5968}</style></head>
 <body>
 
 <nav class="topbar" aria-label="운영 도구 전환">
   <div class="topbar-in">
     <a class="brand" href="index.html">
       <span class="brand-mark">03</span>
-      <span>직접 만든 운영 도구 3종</span>
+      <span>AI 활용 운영 도구 3종</span>
     </a>
 
     <div class="tool-switch" role="tablist" aria-label="도구 선택">
@@ -403,14 +403,14 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
     </div>
 
     <div class="top-right">
-      <span class="sample-tag"><i></i>NDA 준수 · 화면 수치는 샘플</span>
+      <span class="sample-tag"><i></i>체험용 예시 데이터</span>
       <a class="nav-btn" href="detail.html#ax">상세 설명</a>
-      <a class="nav-btn dark" href="index.html">← 슬라이드 덱</a>
+      <a class="nav-btn dark" href="deck.html">10장 슬라이드</a>
     </div>
   </div>
 </nav>
 
-<main class="stage">
+<main class="stage"><p style="font-size:14px;color:#4e5968;padding:12px 0">체험용 예시 데이터입니다. CRM 비용과 매출은 기준 발송비를 100으로 둔 지수로 표시합니다.</p>
   <!-- Deep-link anchors verified by check.mjs -->
   <span id="ax-01" class="anchor-sp" aria-hidden="true"></span>
   <span id="ax-02" class="anchor-sp" aria-hidden="true"></span>
@@ -491,7 +491,7 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
         </aside>
 
         <div class="workspace">
-          <!-- AX01 VIEW 1: 성과 통합 -->
+          <!-- 도구01 VIEW 1: 성과 통합 -->
           <div class="view on" data-pane="perf">
             <div class="vw-head">
               <div>
@@ -507,13 +507,13 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
 
             <div class="kpi-row">
               <div class="kpi">
-                <div class="lbl"><span>총 발송비 (VAT 포함)</span><span class="tag">SAMPLE</span></div>
-                <div class="val num" id="crm-cost">₩1,840,000</div>
+                <div class="lbl"><span>발송비 지수</span><span class="tag">예시</span></div>
+                <div class="val num" id="crm-cost">100</div>
                 <div class="meta">4개 솔루션 자동 합산</div>
               </div>
               <div class="kpi">
-                <div class="lbl"><span>귀속 매출 (UTM 7일)</span><span class="tag ok">+18.4%</span></div>
-                <div class="val num" id="crm-rev">₩7,620,000</div>
+                <div class="lbl"><span>매출 지수 (UTM 7일)</span><span class="tag ok">+18.4%</span></div>
+                <div class="val num" id="crm-rev">414</div>
                 <div class="meta"><span>데일리 77%</span> · <span>스팟 23%</span></div>
               </div>
               <div class="kpi blue">
@@ -578,12 +578,12 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
             </div>
           </div>
 
-          <!-- AX01 VIEW 2: 히어로 세그먼트 (Interactive!) -->
+          <!-- 도구01 VIEW 2: 히어로 세그먼트 (Interactive!) -->
           <div class="view" data-pane="seg">
             <div class="vw-head">
               <div>
                 <h2>히어로 세그먼트 · 발송 전 ROAS 시뮬레이터</h2>
-                <div class="sub">조건을 체크·해제해 예상 모수·발송비·ROAS 변화를 바로 확인해 보세요</div>
+                <div class="sub">조건을 체크·해제해 발송 대상·비용 지수·ROAS 변화를 바로 확인해 보세요</div>
               </div>
               <span class="tag blue">표본 보정 ROAS 순</span>
             </div>
@@ -603,9 +603,9 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
                 <div class="card-hd" style="margin-bottom:0"><h3>과거 이력 시뮬레이션</h3><span class="tag ok">히어로 기준 충족</span></div>
                 <div class="kpi-row" style="grid-template-columns:1fr 1fr;gap:8px">
                   <div class="kpi"><div class="lbl">예상 발송 모수</div><div class="val num" id="sim-aud" style="font-size:19px">4,500명</div></div>
-                  <div class="kpi"><div class="lbl">예상 발송비</div><div class="val num" id="sim-cost" style="font-size:19px">₩99,000</div></div>
+                  <div class="kpi"><div class="lbl">발송비 지수</div><div class="val num" id="sim-cost" style="font-size:19px">100</div></div>
                   <div class="kpi blue"><div class="lbl">예상 ROAS</div><div class="val num" id="sim-roas" style="font-size:19px">420%</div></div>
-                  <div class="kpi ok"><div class="lbl">1천건당 매출</div><div class="val num" id="sim-rpm" style="font-size:19px">₩92,400</div></div>
+                  <div class="kpi ok"><div class="lbl">매출 지수</div><div class="val num" id="sim-rpm" style="font-size:19px">420</div></div>
                 </div>
                 <div style="margin-top:auto;padding-top:10px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px">
                   <span style="font-size:11.5px;color:var(--sub)">외부 콘솔 <b>발송 OFF 폴더</b>로 안전 생성</span>
@@ -615,7 +615,7 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
             </div>
           </div>
 
-          <!-- AX01 VIEW 3: 상품 마진 선별 (Interactive!) -->
+          <!-- 도구01 VIEW 3: 상품 마진 선별 (Interactive!) -->
           <div class="view" data-pane="margin">
             <div class="vw-head">
               <div>
@@ -645,7 +645,7 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
             </div>
           </div>
 
-          <!-- AX01 VIEW 4: UTM · 상세 타이머 -->
+          <!-- 도구01 VIEW 4: UTM · 상세 타이머 -->
           <div class="view" data-pane="utm">
             <div class="vw-head">
               <div>
@@ -765,7 +765,7 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
         </aside>
 
         <div class="workspace">
-          <!-- AX02 VIEW 1 -->
+          <!-- 도구02 VIEW 1 -->
           <div class="view on" data-pane="sel">
             <div class="vw-head">
               <div>
@@ -792,7 +792,7 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
             </div>
           </div>
 
-          <!-- AX02 VIEW 2 -->
+          <!-- 도구02 VIEW 2 -->
           <div class="view" data-pane="api">
             <div class="vw-head">
               <div>
@@ -812,7 +812,7 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
             </div>
           </div>
 
-          <!-- AX02 VIEW 3: QA (Interactive Filter!) -->
+          <!-- 도구02 VIEW 3: QA (Interactive Filter!) -->
           <div class="view" data-pane="qa">
             <div class="vw-head">
               <div>
@@ -844,7 +844,7 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
             </div>
           </div>
 
-          <!-- AX02 VIEW 4: 문구 Diff · 네이버 브랜드검색 기계 검사 -->
+          <!-- 도구02 VIEW 4: 문구 Diff · 네이버 브랜드검색 기계 검사 -->
           <div class="view" data-pane="naver">
             <div class="vw-head">
               <div>
@@ -975,7 +975,7 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
         </aside>
 
         <div class="workspace">
-          <!-- AX03 VIEW 1: 홈 -->
+          <!-- 도구03 VIEW 1: 홈 -->
           <div class="view on" data-pane="home">
             <div class="vw-head">
               <div>
@@ -1003,7 +1003,7 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
             </div>
           </div>
 
-          <!-- AX03 VIEW 2: 전환율 계산기 (Interactive!) -->
+          <!-- 도구03 VIEW 2: 전환율 계산기 (Interactive!) -->
           <div class="view" data-pane="calc">
             <div class="vw-head">
               <div>
@@ -1028,7 +1028,7 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
             </div>
           </div>
 
-          <!-- AX03 VIEW 3: 기획안 AI 조합 -->
+          <!-- 도구03 VIEW 3: 기획안 AI 조합 -->
           <div class="view" data-pane="studio">
             <div class="vw-head">
               <div>
@@ -1064,7 +1064,7 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
             </div>
           </div>
 
-          <!-- AX03 VIEW 4: 경쟁사 PPL -->
+          <!-- 도구03 VIEW 4: 경쟁사 PPL -->
           <div class="view" data-pane="comp">
             <div class="vw-head">
               <div>
@@ -1084,7 +1084,7 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
             </div>
           </div>
 
-          <!-- AX03 VIEW 5: 비밀링크 · 타이머 (Interactive!) -->
+          <!-- 도구03 VIEW 5: 비밀링크 · 타이머 (Interactive!) -->
           <div class="view" data-pane="timer">
             <div class="vw-head">
               <div>
@@ -1208,13 +1208,13 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
     });
   });
 
-  // 3. AX 01 Period Switcher
+  // 3. 도구 01 Period Switcher
   var crmPeriod = document.getElementById('crm-period');
   if(crmPeriod){
     var pData = {
-      m:   { cost:'₩1,840,000', rev:'₩7,620,000', roas:'414%', fill:'78%' },
-      d30: { cost:'₩2,410,000', rev:'₩9,380,000', roas:'389%', fill:'74%' },
-      y:   { cost:'₩21,600,000', rev:'₩88,900,000', roas:'412%', fill:'77%' }
+      m:   { cost:'100', rev:'414', roas:'414%', fill:'78%' },
+      d30: { cost:'131', rev:'510', roas:'389%', fill:'74%' },
+      y:   { cost:'1,174', rev:'4,832', roas:'412%', fill:'77%' }
     };
     crmPeriod.querySelectorAll('button').forEach(function(b){
       b.addEventListener('click', function(){
@@ -1228,7 +1228,7 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
     });
   }
 
-  // 4. AX 01 Segment Live Simulator
+  // 4. 도구 01 Segment Live Simulator
   var segConds = document.getElementById('seg-conds');
   if(segConds){
     function calcSeg(){
@@ -1238,19 +1238,19 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
         roas += parseInt(c.getAttribute('data-roas'),10);
       });
       aud = Math.max(900, aud);
-      var cost = aud * 22;
+      var cost = Math.round(aud / 45);
       var rev = Math.round(cost * (roas/100));
-      var rpm = Math.round(rev / (aud/1000));
+      var rpm = rev;
       document.getElementById('sim-aud').textContent = aud.toLocaleString() + '명';
-      document.getElementById('sim-cost').textContent = '₩' + cost.toLocaleString();
+      document.getElementById('sim-cost').textContent = cost.toLocaleString();
       document.getElementById('sim-roas').textContent = roas + '%';
-      document.getElementById('sim-rpm').textContent = '₩' + rpm.toLocaleString();
+      document.getElementById('sim-rpm').textContent = rpm.toLocaleString();
     }
     segConds.addEventListener('change', calcSeg);
     calcSeg();
   }
 
-  // 5. AX 01 Margin Guardrail Live Slider
+  // 5. 도구 01 Margin Guardrail Live Slider
   var slDisc = document.getElementById('sl-disc');
   var slCap = document.getElementById('sl-cap');
   var mgTbody = document.querySelector('#mg-tbl tbody');
@@ -1287,7 +1287,7 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
     renderMargin();
   }
 
-  // 6. AX 02 QA Filter
+  // 6. 도구 02 QA Filter
   var qaFilter = document.getElementById('qa-filter');
   if(qaFilter){
     qaFilter.querySelectorAll('button').forEach(function(b){
@@ -1301,7 +1301,7 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
     });
   }
 
-  // 7. AX 03 PPL ROI Calculator Presets
+  // 7. 도구 03 PPL ROI Calculator Presets
   var pplPre = document.getElementById('ppl-presets');
   if(pplPre){
     pplPre.querySelectorAll('button').forEach(function(b){
@@ -1322,7 +1322,7 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
     });
   }
 
-  // 8. AX 03 Timer State Switcher
+  // 8. 도구 03 Timer State Switcher
   var tSw = document.getElementById('t-switch');
   var tBox = document.getElementById('t-box');
   if(tSw && tBox){
@@ -1343,7 +1343,7 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
     });
   }
 
-  // 9. Subtle ticking clock (AX 01 UTM timer, respects reduced motion)
+  // 9. Subtle ticking clock (도구 01 UTM timer, respects reduced motion)
   var clk = document.getElementById('live-clock');
   if(clk && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
     var sec = 6*3600 + 14*60 + 22;
@@ -1372,3 +1372,7 @@ dialog.proof-modal::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(
 </script>
 </body>
 </html>
+
+
+
+

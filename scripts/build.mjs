@@ -39,13 +39,14 @@ const expandedWorkHtml=`<section class="section expanded-section" id="expanded-w
 function flow(items){return '<div class="flow">'+items.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')+'</div>';}
 function table(head,rows){return `<div class="table-wrap"><table><thead><tr>${head.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((x,i)=>i?`<td>${x}</td>`:`<th scope="row">${x}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;}
 function shell(title,body,depth=''){return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="상품과 프로모션, 콘텐츠와 CRM, 크리에이터 협업과 운영 개선을 연결하는 남귀현의 포트폴리오."><meta name="theme-color" content="#183b50"><title>${title} | 남귀현 포트폴리오</title><link rel="stylesheet" href="${depth}assets/style.css"><link rel="stylesheet" href="${depth}assets/impact.css"><script defer src="${depth}assets/app.js"></script></head><body><a class="skip" href="#main">본문으로 건너뛰기</a><div class="wrap"><header class="header"><a class="brand" href="${depth}index.html">남귀현<span>경력 포트폴리오</span></a><nav class="nav" aria-label="주 메뉴"><a href="${depth}detail.html#projects">프로젝트</a><a href="${depth}detail.html#about">소개</a></nav></header>${body}<footer class="footer"><span>남귀현 · 상품·프로모션, 콘텐츠·CRM과 운영 개선</span><span>2026년 9월 기준 · <button class="print" data-print>이 페이지 인쇄</button></span><a href="#main">맨 위로</a></footer></div></body></html>`;}
+const landing=await readFile('content/landing.html','utf8');
 const home=await readFile('content/home.html','utf8');
 await mkdir('site/projects',{recursive:true});
 // CSS 주소에 내용 해시를 붙여, 배포 직후 브라우저가 예전 CSS를 캐시로 쓰지 않게 함
 const cssVer=createHash('md5').update(await readFile('site/assets/portfolio.css')).digest('hex').slice(0,8);
 const slides=await readFile('content/slides.html','utf8');
 function buildGrowthDeck(masterHtml){
-  const re=/<section class="slide[^"]*" data-sid="([^"]+)">[\s\S]*?<\/section>/g;
+  const re=/<section class="slide[^"]*" data-sid="([^"]+)"[^>]*>[\s\S]*?<\/section>/g;
   const map={};let firstIdx=-1,lastIdx=-1,m;
   while((m=re.exec(masterHtml))){if(firstIdx<0)firstIdx=m.index;lastIdx=m.index+m[0].length;map[m[1]]=m[0];}
   const order=['cover','intro','perf','ax','promo','crm','crm-sys','collab','influencer','end'];
@@ -56,28 +57,30 @@ function buildGrowthDeck(masterHtml){
   const tail=masterHtml.slice(lastIdx)
     .replaceAll('assets/nam-gwihyeon-portfolio.pdf','assets/nam-gwihyeon-portfolio-growth.pdf');
   map.cover=map.cover
-    .replace('이커머스 · 자사몰 마케터 포트폴리오 · 2025 – 2026','D2C 그로스 · 퍼포먼스 마케터 포트폴리오 · 2025 – 2026')
+    .replaceAll('assets/nam-gwihyeon-portfolio.pdf','assets/nam-gwihyeon-portfolio-growth.pdf')
+    .replace('<a href="index.html">웹 홈</a>','<a class="on" href="#s-cover" data-jump="0">표지</a>')
     .replace('이커머스 · 자사몰 CRM 마케터','D2C 그로스 · 퍼포먼스 마케터')
-    .replace('자사몰 프로모션 · 행동 세그먼트 CRM · Meta 숏폼 · 사내 도구 3종','Meta 숏폼 광고 · 자사몰 프로모션 · 행동 세그먼트 CRM · 사내 도구 3종')
-    .replace(/<div class="ckpi">[\s\S]*?<ol class="cidx">[\s\S]*?<\/ol>/,`<div class="ckpi">
-      <div><b><em>327.8%</em></b><span>Meta 숏폼 ROAS (6종)<br>라스트클릭 165.8% · 최고 CTR 5.1%</span></div>
-      <div><b><em>도구 3종</em></b><span>사내 운영 자동화 제작 · 실사용<br>371개 통합 · 세그먼트 선별 · 툴 해지</span></div>
-      <div><b><em>13.8%</em></b><span>기획전 쿠폰 사용률<br>기존 5.7% 대비 2.4배 · 친구톡 312%</span></div>
-    </div>
-    <ol class="cidx">
-      <li><i>01</i>숏폼 6종 제작 · Meta 라스트클릭 검증</li>
-      <li><i class="b">도구</i>마케팅 Ops 자동화 도구 3종 제작</li>
-      <li><i>02</i>고마진 상품 프로모션 · 5개 부서 협업</li>
-      <li><i>03</i>행동 세그먼트 CRM 전환 · 친구톡 레이아웃</li>
-      <li><i>04</i>대외 커뮤니케이션 · 솔루션 고정비 면제 · 시딩 완주</li>
-    </ol>`)
-    .replace('namgh98-star.github.io/nam-gwihyeon-portfolio','namgh98-star.github.io/nam-gwihyeon-portfolio/growth.html');
-  map.perf=map.perf.replace('CASE 03 · 퍼포먼스','CASE 01 · 퍼포먼스');
-  map.promo=map.promo.replace('CASE 01 · 자사몰 프로모션','CASE 02 · 자사몰 프로모션');
-  map.crm=map.crm.replace('CASE 02 · CRM 마케팅','CASE 03 · CRM 마케팅');
-  map['crm-sys']=map['crm-sys'].replace('CASE 02 · 친구톡 레이아웃','CASE 03 · 친구톡 레이아웃');
+    .replace('정기 프로모션, 행동 세그먼트 CRM, Meta 숏폼 광고를 카페24 실주문 기준으로 운영했습니다.','Meta 숏폼 소재 실험, 자사몰 프로모션, 행동 세그먼트 CRM을 카페24 실주문 기준으로 운영했습니다.')
+    .replace(/<dl class="ckpi">[\s\S]*?<\/dl>/,`<dl class="ckpi">
+        <div><dt>Meta 숏폼 ROAS</dt><dd class="n"><em>327.8%</em></dd><dd class="s">라스트클릭 165.8% · CTR 5.1%</dd></div>
+        <div><dt>사내 운영 도구</dt><dd class="n"><em>3종</em> 실사용</dd><dd class="s">371개 통합 · QA 11/17건</dd></div>
+        <div><dt>기획전 쿠폰 사용률</dt><dd class="n">5.7% → <em>13.8%</em></dd><dd class="s">초반 3건 → 후반 3건 · 2.4배</dd></div>
+        <div><dt>세그먼트 친구톡 ROAS</dt><dd class="n">164% → <em>312%</em></dd><dd class="s">모수 -73% · 1.9배 개선</dd></div>
+      </dl>`)
+    .replace(/<ol class="cidx">[\s\S]*?<\/ol>/,`<ol class="cidx">
+        <li><a href="#s-perf" data-jump="2"><i>01</i><b>Meta 숏폼 소재 6종 기획·운영</b><small>Meta · CapCut · 카페24 UTM</small><span>평균 ROAS 327.8%</span></a></li>
+        <li><a href="#s-ax" data-jump="3"><i class="b">도구</i><b>AI 활용 마케팅 업무 자동화 3종</b><small>Claude Code · 카페24 API</small><span>시트 8→1 · 툴 해지</span></a></li>
+        <li><a href="#s-promo" data-jump="4"><i>02</i><b>자사몰 프로모션 · 5개 부서 협업</b><small>카페24 · 이지어드민 · Figma</small><span>쿠폰 사용률 2.4배</span></a></li>
+        <li><a href="#s-crm" data-jump="5"><i>03</i><b>행동 세그먼트 CRM · 친구톡 템플릿</b><small>데이터라이즈 · 스냅푸시 · 카카오</small><span>친구톡 ROAS 1.9배</span></a></li>
+        <li><a href="#s-influencer" data-jump="8"><i>04</i><b>외부 파트너 협상 · 인플루언서 협업</b><small>외부 CRM 솔루션사 · 인플루언서</small><span>고정비 면제 · 18/19건</span></a></li>
+      </ol>`)
+    .replaceAll('namgh98-star.github.io/nam-gwihyeon-portfolio','namgh98-star.github.io/nam-gwihyeon-portfolio/growth.html');
+  map.perf=map.perf.replace('<b>CASE 03</b> 퍼포먼스 · Meta 광고','<b>CASE 01</b> 퍼포먼스 · Meta 광고');
+  map.promo=map.promo.replace('<b>CASE 01</b> 자사몰 프로모션','<b>CASE 02</b> 자사몰 프로모션');
+  map.crm=map.crm.replace('<b>CASE 02</b> CRM 마케팅','<b>CASE 03</b> CRM 마케팅');
+  map['crm-sys']=map['crm-sys'].replace('<b>CASE 02</b> 친구톡 레이아웃 개선','<b>CASE 03</b> 친구톡 레이아웃 개선');
   map.end=map.end
-    .replace('남귀현 · 이커머스·CRM 마케터','남귀현 · 그로스·퍼포먼스 마케터')
+    .replace('이커머스 · 자사몰 CRM 마케터','D2C 그로스 · 퍼포먼스 마케터')
     .replaceAll('assets/nam-gwihyeon-portfolio.pdf','assets/nam-gwihyeon-portfolio-growth.pdf');
   const body=order.map((k,i)=>{
     let s=map[k];
@@ -202,8 +205,9 @@ body.mode-raw .raw{display:block}
   var ref=document.referrer||'';
   var back=document.getElementById('back-link');
   if(ref.indexOf('growth.html')>-1){back.href='growth.html';back.textContent='← 슬라이드로';}
+  else if(ref.indexOf('deck.html')>-1){back.href='deck.html';back.textContent='← 슬라이드로';}
   else if(ref.indexOf('detail.html')>-1){back.href='detail.html';back.textContent='← 상세 페이지로';}
-  else if(ref.indexOf('index.html')>-1){back.href='index.html';back.textContent='← 슬라이드로';}
+  else{back.href='index.html';back.textContent='← 웹 홈으로';}
   var tDoc=document.getElementById('tab-doc'),tRaw=document.getElementById('tab-raw');
   function setMode(raw){document.body.classList.toggle('mode-raw',raw);tDoc.classList.toggle('on',!raw);tRaw.classList.toggle('on',raw);tDoc.setAttribute('aria-selected',String(!raw));tRaw.setAttribute('aria-selected',String(raw));}
   tDoc.onclick=function(){setMode(false);};tRaw.onclick=function(){setMode(true);};
@@ -219,7 +223,8 @@ body.mode-raw .raw{display:block}
 }
 const aiPage=buildAiPage(portfolioMd);
 await Promise.all([
-  writeFile('site/index.html', slides),
+  writeFile('site/index.html', landing),
+  writeFile('site/deck.html', slides),
   writeFile('site/growth.html', growthSlides),
   writeFile('site/detail.html', home.replace('href="assets/portfolio.css"',`href="assets/portfolio.css?v=${cssVer}"`)),
   writeFile('site/ax-guide.html', axGuide),
