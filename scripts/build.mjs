@@ -16,10 +16,10 @@ const projects=[
 ['decision','고객이 이해할 혜택부터, 실제 출시 조건까지.','<p>WBL Summer Silver Holiday와 추석감사제에서는 다단 쿠폰, 사은품, 랜딩, CRM 사이의 정합성을 관리했습니다. VIVOIR 추석 선물전에서는 제품을 명절의 사용 상황에 맞춰 재분류하고, 세트 구성과 가격·예상 마진을 함께 검토했습니다.</p>'+flow([['사업 조건','재고 · 원가율 · 채널 제약'],['혜택 설계','세트 · 가격 · 쿠폰 · 사은품'],['실행 연결','Cafe24 · 랜딩 · CRM'],['출시 검증','기간 · 옵션가 · 재고 · 물류']])+'<p class="flow-caption">프로모션 실행 범위를 정리한 개념도입니다.</p><p>페이지 카피에서 쿠폰과 금액별 사은품의 오해를 줄이고, 콘텐츠 블록과 JSON을 실제 페이지에 연결했습니다. 오픈 전에는 URL·중복·기간·옵션가·재고·물류를 확인했습니다.</p>'],
 ['results','기획부터 성과까지 같은 정보로 이어지게 했습니다.',table(['업무','시스템에서 연결한 흐름'],[['회차 기획','결정문과 선례를 바탕으로 기획안 생성'],['쿠폰 실행','자동 생성 후 재조회 검증'],['페이지 제작','페이지 JSON 내보내기와 에디터 불러오기'],['사전 QA','마진과 쿠폰 조건 검사'],['성과 분석','쿠폰명 태그로 캠페인 성과 그룹화']])+'<p>WBL과 VIVOIR 두 브랜드를 대상으로 20일 동안 22개 화면과 82개 API 경로를 구축했습니다. 기획안 기준 Railway 프로덕션에서 운영 중입니다.</p>'+source+'<p class="note">모든 이상을 작업 중단 조건으로 두면 예외가 많은 실무를 막을 수 있습니다. 되돌리기 어려운 외부 쓰기는 차단하고, 나머지는 기본값·자동 보정·경고로 처리하는 기준을 설계했습니다. 검증하지 못한 항목은 미검증 상태로 남깁니다.</p>'],
 ['limits','도입과 효과 측정은 구분합니다.','<p>현재 확인된 서술은 프로덕션 운영 상태입니다. 회차 세팅 시간, 오픈 후 수정 건수, 쿠폰 오설정 건수의 개선 폭은 실측 후 추가할 항목입니다.</p><p>사은품 배선, 겹치는 상품 대체 추천, 레거시 콘솔 퇴역은 다음 단계입니다. 완료 성과로 표현하지 않습니다.</p>']]},
-{id:'workbench',category:'PPL · 업무 도구',name:'PPL Workbench 구축과 도입',summary:'크리에이터 검토부터 성과 회고까지, 흩어진 정보를 연결했습니다.',outcome:'마케팅팀 공식 도구 채택',foot:'현업 흐름을 제품으로',title:'흩어진 PPL 업무를<br>팀이 쓰는 하나의 흐름으로.',intro:'크리에이터 검토, 제안, 실행, 추적과 회고를 같은 정보 구조로 연결하는 업무 도구를 만들었습니다.',role:'업무 정의 · 웹앱 구현 · 운영 피드백 반영',scope:'Google Apps Script · Claude Code',sections:[
+{id:'workbench',category:'PPL · 업무 도구',name:'PPL Workbench 제작과 도입',summary:'크리에이터 검토부터 성과 회고까지, 흩어진 정보를 연결했습니다.',outcome:'마케팅팀 공식 도구 사용',foot:'현업 흐름을 제품으로',title:'흩어진 PPL 업무를<br>팀이 쓰는 하나의 흐름으로.',intro:'크리에이터 검토, 제안, 실행, 추적과 회고를 같은 정보 구조로 연결하는 업무 도구를 만들었습니다.',role:'업무 정의 · 웹앱 구현 · 운영 피드백 반영',scope:'Google Apps Script · Claude Code',sections:[
 ['problem','진행 상태보다 정보를 찾는 일이 먼저였습니다.','<p>크리에이터 검토, 단가, 일정, 메일, UTM, 랜딩과 성과 정보가 여러 시트와 대화방에 흩어져 있었습니다. 제안부터 발행과 ROAS 회고까지 같은 정보를 반복 입력했고, 누락 여부를 한눈에 보기 어려웠습니다.</p>'],
 ['decision','기능 목록보다 실무의 판단 순서를 먼저 정했습니다.',flow([['검토 · 제안','채널 적합도 · 조건 · 일정'],['실행','가이드 · 계약 · 배송 · QA'],['추적','랜딩 · 쿠폰 · UTM'],['회고','브랜드별 성과와 히스토리']])+'<p class="flow-caption">기획안에 제시된 업무 흐름을 재구성한 개념도입니다.</p><p>현업의 판단 단계와 필수 필드를 직접 정의했습니다. 크리에이터 비교와 검토 기록, 메일 템플릿과 제안 상태, 실행 체크리스트를 같은 흐름 안에 배치했습니다.</p><p>Claude Code와 Google Apps Script를 활용해 웹앱으로 구현하고 운영 피드백을 반영했습니다. 기능 수를 늘리기보다 실제 비브아 캠페인 한 사이클을 끝까지 운영할 수 있는 흐름을 우선했습니다.</p>'],
-['results','마케팅팀의 공식 업무 도구로 채택됐습니다.','<p>크리에이터 검토부터 성과 회고까지 같은 정보 구조를 재사용할 수 있게 됐습니다. 기획안은 마케팅팀 공식 업무 도구 채택을 결과로 기록하고 있습니다.</p>'+source+'<p class="note">이 사례의 핵심 결과는 도구의 실제 채택입니다. 시간 절감률이나 매출 증가율은 측정 자료가 없어 제시하지 않습니다.</p>'],
+['results','마케팅팀의 공식 업무 도구로 쓰이고 있습니다.','<p>크리에이터 검토부터 성과 회고까지 같은 정보 구조를 재사용할 수 있게 됐습니다. 기획안은 마케팅팀 공식 업무 도구 적용을 결과로 기록하고 있습니다.</p>'+source+'<p class="note">이 사례의 핵심 결과는 팀에서 실제로 쓰게 된 점입니다. 시간 절감률이나 매출 증가율은 측정 자료가 없어 제시하지 않습니다.</p>'],
 ['limits','완료 기능과 다음 단계를 나눕니다.','<p>모두싸인 API 계약 연동은 미완료 로드맵입니다. 실제 운영 화면과 도입 확인 자료를 보완하고, 반복 입력 감소와 누락 방지 효과는 별도로 측정할 계획입니다.</p>']]},
 {id:'campaigns',category:'CRM · 행동 자동화',name:'행동 기반 CRM 자동화',summary:'구매 의도가 높은 순간에 맞춰 고객을 다시 연결했습니다.',outcome:'최대 ROAS 3,347%',foot:'주문서 이탈 시나리오',title:'구매 의도가 사라지기 전에,<br>행동 데이터로 다시 연결하다.',intro:'주문서 이탈, 쿠폰 만료, 신규 가입과 장바구니 행동을 각각의 전환 시나리오로 운영하고 성과를 비교했습니다.',role:'CRM 시나리오 운영 · 소재 제작 · 발송 · 성과 분석',scope:'Cafe24 · Datarize · SnapPush · Figma',basis:'2026년 8–9월 CRM 자료',sections:[
 ['problem','같은 CRM이라도, 고객 상태에 따라 성과가 달랐습니다.','<p>외부 파트너와의 운영 리뷰에서 고관심 고객군은 ROAS 2,209%, 신규 가입 미구매 고객군은 882%, 멤버십 안내는 941%, 기존 구매 고객군은 289%로 차이가 컸습니다. 캠페인을 많이 운영하는 것보다 고객이 현재 어떤 상태인지 먼저 구분해야 한다는 신호였습니다.</p>'+meetingSource+'<p>프로모션 일정 중심의 일괄 발송만으로는 고객이 구매를 망설이는 순간과 메시지를 연결하기 어려웠습니다. 발송량보다 어떤 행동을 한 고객에게 언제 다시 방문할 이유를 줄 것인지가 핵심 문제였습니다.</p>'],
@@ -58,23 +58,24 @@ function buildGrowthDeck(masterHtml){
   map.cover=map.cover
     .replace('이커머스 · 자사몰 마케터 포트폴리오 · 2025 – 2026','D2C 그로스 · 퍼포먼스 마케터 포트폴리오 · 2025 – 2026')
     .replace('이커머스 · 자사몰 CRM 마케터','D2C 그로스 · 퍼포먼스 마케터')
+    .replace('자사몰 프로모션 · 행동 세그먼트 CRM · Meta 숏폼 · 사내 도구 3종','Meta 숏폼 광고 · 자사몰 프로모션 · 행동 세그먼트 CRM · 사내 도구 3종')
     .replace(/<div class="ckpi">[\s\S]*?<ol class="cidx">[\s\S]*?<\/ol>/,`<div class="ckpi">
       <div><b><em>327.8%</em></b><span>Meta 숏폼 ROAS (6종)<br>라스트클릭 165.8% · 최고 CTR 5.1%</span></div>
-      <div><b><em>AX 3종</em></b><span>마케팅 Ops 자동화 구축<br>371개 통합 · 세그먼트 선별 · 툴 해지</span></div>
+      <div><b><em>도구 3종</em></b><span>사내 운영 자동화 제작 · 실사용<br>371개 통합 · 세그먼트 선별 · 툴 해지</span></div>
       <div><b><em>13.8%</em></b><span>기획전 쿠폰 사용률<br>기존 5.7% 대비 2.4배 · 친구톡 312%</span></div>
     </div>
     <ol class="cidx">
-      <li><i>01</i>숏폼 6종 제작 · Meta 라스트클릭 검증<em>만들고</em></li>
-      <li><i class="b">AX</i>마케팅 Ops 자동화 도구 3종 구축<em>만들고</em></li>
-      <li><i>02</i>고마진 상품 프로모션 · 5개 부서 협업<em>고르고 · 챙기고</em></li>
-      <li><i>03</i>행동 세그먼트 CRM 전환 · 소재 표준화<em>고르고</em></li>
-      <li><i>04</i>대외 커뮤니케이션 · 솔루션 고정비 면제 · 시딩 완주<em>챙기고</em></li>
+      <li><i>01</i>숏폼 6종 제작 · Meta 라스트클릭 검증</li>
+      <li><i class="b">도구</i>마케팅 Ops 자동화 도구 3종 제작</li>
+      <li><i>02</i>고마진 상품 프로모션 · 5개 부서 협업</li>
+      <li><i>03</i>행동 세그먼트 CRM 전환 · 친구톡 레이아웃</li>
+      <li><i>04</i>대외 커뮤니케이션 · 솔루션 고정비 면제 · 시딩 완주</li>
     </ol>`)
     .replace('namgh98-star.github.io/nam-gwihyeon-portfolio','namgh98-star.github.io/nam-gwihyeon-portfolio/growth.html');
   map.perf=map.perf.replace('CASE 03 · 퍼포먼스','CASE 01 · 퍼포먼스');
   map.promo=map.promo.replace('CASE 01 · 자사몰 프로모션','CASE 02 · 자사몰 프로모션');
   map.crm=map.crm.replace('CASE 02 · CRM 마케팅','CASE 03 · CRM 마케팅');
-  map['crm-sys']=map['crm-sys'].replace('CASE 02 · CRM 소재 표준화','CASE 03 · CRM 소재 표준화');
+  map['crm-sys']=map['crm-sys'].replace('CASE 02 · 친구톡 레이아웃','CASE 03 · 친구톡 레이아웃');
   map.end=map.end
     .replace('남귀현 · 이커머스·CRM 마케터','남귀현 · 그로스·퍼포먼스 마케터')
     .replaceAll('assets/nam-gwihyeon-portfolio.pdf','assets/nam-gwihyeon-portfolio-growth.pdf');
@@ -135,7 +136,7 @@ function renderMd(md){
 function buildAiPage(md){
   const rendered=renderMd(md);
   const rawEsc=escHtml(md);
-  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>남귀현 포트폴리오 · AI 검토용 텍스트판</title><meta name="description" content="채용 담당자·실무자·AI 스크리닝을 위한 남귀현 포트폴리오 텍스트판(Markdown). 원클릭 복사 및 .md 다운로드 지원."><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><style>
+  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>남귀현 포트폴리오 · 텍스트 요약본</title><meta name="description" content="빠른 검토와 복사를 위한 남귀현 포트폴리오 텍스트 요약본(Markdown). 원클릭 복사 및 .md 다운로드 지원."><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><style>
 :root{--ink:#14171c;--sub:#4b5563;--muted:#6b7280;--line:#e5e7eb;--soft:#f4f6f9;--acc:#1a56db;--acc-soft:#eef4ff}
 *{box-sizing:border-box}
 body{margin:0;background:var(--soft);color:var(--ink);font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
@@ -183,13 +184,13 @@ body.mode-raw .raw{display:block}
       <button type="button" id="tab-doc" class="on" role="tab" aria-selected="true">읽기 모드</button>
       <button type="button" id="tab-raw" role="tab" aria-selected="false">원본 Markdown</button>
     </div>
-    <button type="button" class="btn" id="copy-btn">전체 복사 (AI 붙여넣기용)</button>
+    <button type="button" class="btn" id="copy-btn">전체 복사 (Markdown)</button>
     <a class="btn g" href="portfolio.md" download="nam-gwihyeon-portfolio.md">.md 다운로드 ↓</a>
   </div>
 </header>
 <main class="wrap">
   <div class="notice">
-    <span><b>AI 채용 검토 · 실무자 빠른 스크리닝용 텍스트판</b> — 우측 <b>전체 복사</b>를 눌러 ChatGPT · Claude 등에 바로 붙여넣으실 수 있습니다.</span>
+    <span><b>빠른 검토 · 복사용 텍스트 요약본</b> — 우측 <b>전체 복사</b>를 눌러 바로 복사하거나 .md 파일로 내려받을 수 있습니다.</span>
   </div>
   <article class="card">
     <div class="doc">${rendered}</div>
@@ -208,7 +209,7 @@ body.mode-raw .raw{display:block}
   tDoc.onclick=function(){setMode(false);};tRaw.onclick=function(){setMode(true);};
   var copyBtn=document.getElementById('copy-btn'),rawText=document.getElementById('raw-text').textContent;
   copyBtn.onclick=function(){
-    var done=function(){copyBtn.textContent='복사 완료 ✓';setTimeout(function(){copyBtn.textContent='전체 복사 (AI 붙여넣기용)';},2000);};
+    var done=function(){copyBtn.textContent='복사 완료 ✓';setTimeout(function(){copyBtn.textContent='전체 복사 (Markdown)';},2000);};
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(rawText).then(done);}
     else{var ta=document.createElement('textarea');ta.value=rawText;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();done();}
   };
