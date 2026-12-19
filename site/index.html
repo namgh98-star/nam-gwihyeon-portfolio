@@ -772,18 +772,174 @@ body.in-dark .nav a.nav-pdf{background:var(--dark-float);color:var(--dark-ink-90
 @media(max-width:1100px){.wins{gap:12px}.wins article,.win-tool{padding-inline:20px}.wins h3 strong{font-size:30px}}
 @media(max-width:940px){.wins{grid-template-columns:1fr}.wins article{padding-top:22px}.wins h3 span{margin-bottom:8px}.wins .change{margin:16px 0}.wins ul{margin-bottom:16px}.win-tool{display:block;margin-top:12px;padding-bottom:14px}.win-tool a{margin-top:16px;border-top:1px solid var(--line);justify-content:space-between;padding-top:8px}#results .wrap{max-width:650px;padding-inline:18px}#results .sec-hd{margin-bottom:22px}}
 @media(max-width:360px){.wins article,.win-tool{padding-inline:15px}.wins .change{font-size:13px}.wins h3 strong{font-size:28px}}
-.win-ads{display:grid;grid-template-columns:1fr 48%;gap:4px 28px}
-.win-ads table{grid-area:1/2/3/3;border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums}
-.win-ads :is(td,th){padding:9px 6px;text-align:center;color:var(--muted);font-weight:500}
-.win-ads thead th{font-size:14px}
-.win-ads tbody tr{border-top:1px solid var(--line)}
-.win-ads tbody th{white-space:nowrap;color:var(--ink-900)}
-.win-ads img{display:inline-block;vertical-align:middle;margin-right:10px;border-radius:8px}
-.win-ads a{justify-self:start}
-@media(max-width:940px){.win-ads{display:block}.win-ads table{margin-top:14px}}
-@media(max-width:480px){.win-ads :is(td,th){padding:8px 2px}.win-ads img{width:34px;height:34px;margin-right:5px}.win-ads thead th{font-size:13px}}
+.ad-work{margin-top:18px;padding:28px;background:white;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-1);word-break:keep-all;color:#191f28;line-height:1.55;font-variant-numeric:tabular-nums;container-type:inline-size}
+.ad-work .ad-head,.ad-work .ad-foot{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.ad-work h3{font-size:clamp(21px,2vw,26px);font-weight:720;line-height:1.36;letter-spacing:-.035em;margin:6px 0}
+.ad-work p,.ad-work figure,.ad-work dl,.ad-work dd{margin:0}
+.ad-work p{font-size:16px;color:#425269;letter-spacing:-.02em}
+.ad-work .ad-meta,.ad-work dt{font-size:14px;font-weight:550;color:var(--muted)}
+.ad-work .ad-total{flex:none;text-align:right}
+.ad-total dd{font-size:36px;letter-spacing:-.04em;line-height:1.25}
+.ad-samples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:25px 0;margin:23px 0 15px;border-block:1px solid #e4e9ef}
+.ad-samples figure{display:grid;grid-template-columns:minmax(0,1fr) 42%;align-items:center;gap:16px}
+@container (min-width:901px){
+ .ad-samples{gap:48px}
+ .ad-samples figure{position:relative}
+ .ad-samples figure+figure:before{content:"";position:absolute;left:-24px;top:0;bottom:0;width:1px;background:#e4e9ef}
+}
+.ad-samples img{display:block;width:100%;height:auto;max-width:182px;border-radius:12px}
+.ad-samples h4{color:#191f28;font-size:16px;font-weight:700;letter-spacing:-.035em;margin:0 0 10px}
+.ad-samples dd{font-size:24px;font-weight:700;line-height:1.25;letter-spacing:-.03em}
+.ad-samples dl div+div{display:flex;align-items:center;gap:8px;margin-top:9px}
+.ad-samples dl div+div dd{font-size:16px;font-weight:600}
+.ad-work .ad-foot p{font-size:15px}
+.ad-work .ad-foot a{flex:none}
+@container (max-width:900px){
+ .ad-samples{gap:16px}
+ .ad-samples figure,.ad-samples figure+figure,.ad-samples figure:first-child{display:block;border:0;padding:0}
+ .ad-samples img{margin:0 auto 12px}
+ .ad-samples figcaption{text-align:center}
+ .ad-samples dl div+div{justify-content:center}
+ .ad-samples h4{margin-bottom:5px}
+ .ad-work .ad-foot{display:block}
+ .ad-work .ad-foot a{margin-top:8px;justify-content:space-between}
+}
+@container (max-width:660px){
+ .ad-work .ad-head{display:block}
+ .ad-work .ad-total{display:flex;align-items:center;justify-content:space-between;margin-top:16px}
+ .ad-work .ad-total dd{font-size:28px}
+ .ad-work .ad-total dt{font-size:15px}
+ .ad-work .ad-meta{font-size:13px}
+ .ad-samples{margin-top:12px;padding:18px 0;grid-template-columns:1fr}
+ .ad-samples figure,.ad-samples figure+figure,.ad-samples figure:first-child{display:grid;grid-template-columns:min(43%,150px) 1fr;gap:clamp(14px,6cqw,26px)}
+ .ad-samples img{margin:0}
+ .ad-samples figcaption{text-align:left}
+ .ad-samples dl div+div{justify-content:start;margin-top:6px}
+ .ad-work .ad-foot p{line-height:1.65}
+}
+@media(max-width:940px){.ad-work{margin-top:12px;padding:22px 20px 14px}}
+@media(max-width:360px){.ad-work{padding-inline:15px}.ad-samples h4{font-size:15px}.ad-work h3{font-size:20px}}
 </style>
-</head>
+<style>.cw{--accent:#115dcc;--sub:#526176;--rule:#dfe5ec;color:#172843;word-break:keep-all;line-height:1.5}
+.cw [hidden]{display:none!important}
+.cw :is(button,a){font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;text-decoration:none;letter-spacing:inherit}
+.cw :is(a,button):focus-visible{outline:3px solid #266dee;outline-offset:3px}
+.cw h2{margin:0;font-size:clamp(28px,3.1vw,40px);line-height:1.25;letter-spacing:-.04em}
+.cw-main{display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:stretch}
+.cw-side,.cw-panel{min-width:0}
+.cw .sec-kicker{margin:0 0 10px;color:var(--sub)}
+.cw-list{margin-top:26px;border-top:1px solid #526176}
+.cw-list button{display:grid;width:100%;grid-template-columns:36px 1fr auto 8px;gap:12px;align-items:center;padding:16px 14px;border-bottom:1px solid var(--rule);text-align:left;min-height:84px}
+.cw-list button:after{content:"";width:7px;height:7px;border-top:1.6px solid;border-right:1.6px solid;transform:rotate(45deg)}
+.cw-list svg{width:36px;height:36px;padding:7px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;background:#f1f4f8;border-radius:10px}
+.cw-list b{display:block;font-size:17px;font-weight:680}
+.cw-list small{display:block;color:var(--sub);font-size:13px;margin-top:3px}
+.cw-list em{font-style:normal;font-weight:600;font-size:15px;text-align:right}
+.cw-list i,.cw-mobile{display:none}
+.cw-list button[aria-selected=true]{background:#edf4ff;color:var(--accent)}
+.cw-list [aria-selected=true] svg{background:white}
+.cw-list [aria-selected=true] small{color:#355d92}
+.cw .cw-jump{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;font-size:15px;color:var(--accent);font-weight:600}
+.cw-panel{display:flex;flex-direction:column;align-items:flex-start;padding:34px 34px 28px;border-radius:24px;background:#f7e9dc;overflow:hidden}
+.cw-label{display:flex;justify-content:space-between;align-items:center;width:100%;font-size:15px;font-weight:650}
+.cw-label span{font-size:13px;color:#485871;font-variant-numeric:tabular-nums}
+.cw-panel h3{margin:12px 0 0;font-size:clamp(23px,2.1vw,29px);line-height:1.35;letter-spacing:-.04em}
+.cw-art{width:100%;position:relative;display:flex;align-items:center;justify-content:center;flex:1;min-height:290px}
+.cw-art img,.sample-chart{position:absolute;box-shadow:0 12px 25px #12213a1c;border-radius:14px}
+.cw-art .poster{width:56%;right:4%;transform:rotate(5deg) translateY(-6%)}
+.sample-chart{z-index:1;bottom:14%;left:1%;background:white;padding:18px;width:62%;font-size:16px}
+.sample-chart div{display:grid;align-items:center;grid-template-columns:auto 1fr 46px;gap:7px;font-size:13px;margin-top:11px;text-align:right;color:#445777;font-weight:550}
+.sample-chart i{height:8px;width:41%;background:#becbdc;border-radius:8px}
+.sample-chart div+div i{width:100%;background:#2479ff}
+.sample-chart strong{color:var(--accent)}
+.cw-panel a{display:inline-flex;gap:15px;align-items:center;justify-content:center;padding:0 21px;min-height:48px;border-radius:12px;align-self:center;font-size:15px;background:#142b4b;color:white;font-weight:600}
+.cw .cw-all{font-size:14px;color:#35567c;font-weight:600;display:flex;align-items:center;min-height:44px}.cw .cw-all:hover{text-decoration:underline}.cw-panel a:hover{background:#074fae}
+.cw-p2{background:#f8e5e4}.cw-p3{background:#edeafa}.cw-p4{background:#e2effe}.cw-p5{background:#dff2f0}
+.cw-p2 img{width:49%;left:4%;transform:rotate(-6deg)}
+.cw-p2 img+img{left:46%;transform:rotate(6deg)}
+.cw-p3 img{width:40%;left:4%;transform:rotate(-8deg)}
+.cw-p3 img:nth-child(2){left:28%;z-index:1;transform:translateY(-8%);width:45%}
+.cw-p3 img:last-child{left:56%;transform:rotate(8deg)}
+.terms{display:flex;gap:10px;align-items:center;width:100%;justify-content:center}
+.terms div{flex:1;background:white;border-radius:15px;font-size:14px;padding:24px 8px;text-align:center}
+.terms b{display:block;font-size:18px;margin-top:8px}
+.terms div:last-child b{color:var(--accent)}
+.cw-p5 img{width:88%;height:80%;object-fit:cover;object-position:top}
+#artifacts{margin-top:84px;padding-top:64px;border-top:1px solid var(--rule)}
+.cw-head,.cw-controls{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cw-head>span{color:var(--sub);font-size:15px;white-space:nowrap}
+.cw-filter{display:flex;gap:26px;margin:20px 0 26px;border-bottom:1px solid var(--rule)}
+.cw-filter button{min-height:48px;font-size:16px;color:var(--sub);font-weight:550;border-bottom:3px solid transparent}
+.cw-filter [aria-pressed=true]{color:var(--accent);border-color:currentColor;font-weight:700}
+.cw-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px 20px}
+.cw-grid button{text-align:left}
+.cw-grid span{position:relative;display:flex;justify-content:center;align-items:center;aspect-ratio:1.35;border-radius:16px;background:#eff3f8;overflow:hidden}
+.cw-grid [data-group=CRM] span{background:#f8eae6}
+.cw-grid [data-group=광고] span{background:#f5eee4}
+.cw-grid [data-group=자동화] span{background:#e7f3f2}
+.cw-grid img{width:auto;height:auto;max-height:84%;max-width:87%;box-shadow:0 5px 12px #20294417;border-radius:6px}
+.cw-grid span:after{content:'↗';position:absolute;right:10px;bottom:10px;background:white;border-radius:50%;width:29px;text-align:center;line-height:29px;color:#203455}
+.cw-grid small{display:block;font-size:14px;color:var(--sub);margin:12px 0 3px}
+.cw-grid b{font-size:17px;letter-spacing:-.025em;display:block}
+.cw-grid button:hover b,.cw-filter button:hover,.cw-jump:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+#cw-more{display:block;margin:32px auto 0;min-height:46px;font-size:15px;padding:0 22px;border:1px solid #cad3df;border-radius:12px;font-weight:600}
+#cw-view{width:min(800px,94vw);max-height:92dvh;border:0;padding:24px;border-radius:20px;color:#172843;background:white;margin:auto}
+#cw-view::backdrop{background:#08142ab5}
+body:has(#cw-view[open]){overflow:hidden}
+#cw-view button{width:44px;height:44px;border-radius:10px;background:#eff4fa;font-size:23px}
+#cw-view h3{margin:0;font-size:21px}
+.cw-image{display:grid;place-items:center;background:#f2f4f7;border-radius:12px;margin-top:15px;padding:12px}
+.cw-image img{max-height:55dvh;max-width:100%;width:auto;object-fit:contain}.cw-image img[src*="creative-"]{width:min(360px,100%)}
+#cw-view p{font-size:15px;color:var(--sub);line-height:1.6}
+.cw-controls a{margin-right:auto;color:var(--accent);font-weight:600;font-size:15px}
+.cw-controls span{min-width:50px;text-align:center;font-size:14px}
+@media(max-width:1100px){.cw-main{gap:24px}.cw-panel{padding:26px 22px}.cw-list button{padding:12px 9px;gap:8px}.cw-list em{font-size:14px}.cw-list b{font-size:16px}.cw-grid{gap:24px 14px}}
+@media(max-width:930px){.cw-main{display:block;position:relative;padding-bottom:55px}.cw-list{display:flex;justify-content:space-between;border:0;gap:4px;margin:20px 0 14px}.cw-list button{display:block;text-align:center;border:none;min-height:44px;padding:0 7px;border-radius:9px;width:auto;flex:auto}.cw-list :is(svg,span,em),.cw-list button:after{display:none}.cw-list i{display:block;font-size:15px;font-weight:650;font-style:normal}.cw .cw-jump{position:absolute;bottom:0}.cw-mobile{display:block;font-size:16px;color:#114ea3;margin-top:10px}.cw-art{max-width:430px;align-self:center;min-height:295px}.cw-panel h3{font-size:26px}.cw-grid{grid-template-columns:repeat(3,1fr)}#artifacts{margin-top:44px;padding-top:44px}}
+@media(max-width:650px){.cw-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.cw-grid b{font-size:15px}.cw-grid button{align-self:start}.cw-grid small{font-size:13px;margin-top:8px}.cw-filter{gap:0;justify-content:space-between;margin:14px 0 20px}.cw-filter button{font-size:14px}.cw-panel h3{font-size:clamp(19px,5.4vw,25px);min-height:2.7em}.cw-panel{padding:22px 18px;border-radius:17px}.cw-art{min-height:min(67vw,295px)}.cw-list button{padding:0 4px}.cw-list i{font-size:14px}.sample-chart{padding:13px;font-size:14px;width:69%}.sample-chart div{font-size:12px;grid-template-columns:auto 1fr 38px;gap:4px}.terms{gap:5px}.terms div{font-size:13px}.terms b{font-size:15px}.cw h2{font-size:26px}.cw-head>span{font-size:13px}.cw-grid span:after{bottom:5px;right:5px;width:24px;line-height:24px}#cw-view{padding:15px}.cw-controls{gap:5px}.cw-controls a{font-size:14px}#cw-view h3{font-size:18px}.cw-art img{border-radius:9px}}
+@media(max-width:380px){.cw-list i{font-size:13px}.cw-panel h3{font-size:17px}.cw h2{font-size:22px}.cw-list{gap:1px}.cw-filter button{font-size:13px}.cw-controls span{min-width:37px}.cw-panel{padding:16px 12px}.cw-controls a{font-size:13px}.sample-chart{padding:10px}}
+</style><style>
+#tools .sec-hd span{color:#506077;font-size:14px}
+.axlayout{display:grid;grid-template-columns:28% minmax(0,1fr);gap:32px;align-items:start;word-break:keep-all}
+.axlayout .tool-tab{position:relative;font:inherit;cursor:pointer;padding:21px 18px}
+.axlayout .tool-tab strong{font-size:19px;display:block}
+.axlayout .tool-tab span{display:block;color:#53647a;font-size:15px;margin-top:6px}
+.axlayout .tool-tab.on{color:#125dc5;border-color:#bed7fd}
+.axlayout .tool-tab.on:after{content:'→';position:absolute;right:18px;top:21px;font-size:20px}
+.axshot{background:white;border:1px solid #dae2ee;box-shadow:0 6px 22px #1230500a;width:100%;display:block;overflow:hidden;border-radius:16px;cursor:zoom-in;text-align:left;padding:0}
+.axshot span,#axlarge form{display:flex;justify-content:space-between;align-items:center;padding:0 18px;height:46px;font-size:14px;color:#495970}
+.axshot b,.axfacts b,.axgo a,#axlarge button{color:#105ac0}
+.axshot img,#axlarge img{width:100%;display:block}
+.axfacts{margin:22px 0;display:grid;gap:10px;font-size:16px;line-height:1.6}
+.axfacts div{display:grid;grid-template-columns:86px 1fr}
+.axfacts dt{font-weight:700}
+.axfacts dd{margin:0;color:#374960}
+.axgo{display:flex;align-items:center;gap:24px;font-size:15px;font-weight:700}
+.axgo a{display:flex;align-items:center;min-height:46px}
+.axgo a:first-child{background:#1260cc;color:white;border-radius:12px;padding:0 18px}
+.axgo a:hover{text-decoration:underline}
+#axlarge{margin:auto;padding:0;width:min(96vw,1340px);max-height:94vh;border:0;border-radius:14px}
+#axlarge::backdrop{background:#0b193bbb}
+#axlarge form{position:sticky;top:0;background:white}
+#axlarge button{height:44px;cursor:pointer}
+#axlarge img{min-width:900px}
+#tools :focus-visible{outline:3px solid #125ac4;outline-offset:3px}
+@media(max-width:940px){
+.axlayout{grid-template-columns:100%;gap:18px}
+.axlayout .tool-tabs{grid-template-columns:repeat(3,1fr);gap:4px}
+.axlayout .tool-tab{padding:10px 2px;text-align:center;min-height:48px;border-radius:10px}
+.axlayout .tool-tab strong{font-size:clamp(13px,3.5vw,17px);line-height:1.4}
+.axlayout .tool-tab span,.axlayout .tool-tab.on:after{display:none}
+#tools .sec-hd{display:grid;gap:8px;margin-bottom:24px}
+}
+@media(max-width:580px){
+.axfacts{font-size:15px;gap:14px}
+.axfacts div{grid-template-columns:70px 1fr}
+.axshot span{padding:0 10px;font-size:12px}
+.axgo{gap:14px;font-size:14px}
+.axgo a:first-child{padding:0 12px}
+#tools .sec-hd h2{font-size:clamp(23px,6.3vw,30px)}
+}
+</style></head>
 <body>
 
 <header class="topbar" aria-label="상단 탐색">
@@ -808,7 +964,7 @@ body.in-dark .nav a.nav-pdf{background:var(--dark-float);color:var(--dark-ink-90
 <div class="byline"><img src="assets/profile.jpg" alt="남귀현" width="48" height="60"><div><strong>남귀현</strong><br>자사몰 프로모션 · CRM 마케터</div></div>
 <h1>숫자로 꼼꼼히 확인하고,<br>팀의 반복 업무까지 줄이는<br>마케터입니다.</h1>
 <p>주얼리 브랜드 두 곳의 프로모션과 CRM, 광고를 운영했습니다. <br>동료들이 매번 손으로 하던 성과 집계와 쿠폰 점검도 자동화했습니다.</p>
-<div class="hero-acts"><a class="btn-primary" href="#cases">대표 사례 보기</a><a class="btn-secondary" href="#career">경력 보기</a></div>
+<div class="hero-acts"><a class="btn-primary" href="#cases">대표 사례 보기</a><a class="btn-secondary" href="#career">경력 보기</a><a class="jump-skills" href="#skills">실무 역량 ↓</a></div>
 </div>
 <aside class="map" aria-label="업무 흐름과 성과"><header><h2>마케팅 업무 흐름</h2><span>버튼을 눌러 성과 보기</span></header>
 <div class="net"><svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M29 20H32Q36 20 37 30L40 44H60L63 30Q64 20 68 20H71"/><path d="M29 50H71"/><path d="M29 80H32Q36 80 37 70L40 56H60L63 70Q64 80 68 80H71"/></svg><div class="lane" style="--i:0"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18l-1 13H4L3 8M8 10V6a4 4 0 0 1 8 0v4"/></svg>상품·원가</span><button type="button">쿠폰 상품 선정</button></div><div class="lane" style="--i:1"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M3 21a8 8 0 0 1 16 0M18 5q5 3 0 6M20 15l2 4"/></svg>고객 행동</span><button type="button">발송 대상 선별</button></div><div class="lane" style="--i:2"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 20h18M6 16v-5M12 16V4M18 16V8"/></svg>광고 반응</span><button type="button">주력 소재 선택</button></div><button type="button" class="core" aria-label="데이터 확인과 반복 업무 자동화 사례"><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>데이터<br>확인</button></div>
@@ -818,9 +974,9 @@ body.in-dark .nav a.nav-pdf{background:var(--dark-float);color:var(--dark-ink-90
 (()=>{
  const data=[
  ['프로모션 · 쿠폰 사용률','5.7%에서 13.8%로, 약 2.4배','클릭당 주문금액이 높고 할인 후에도 원가율 기준을 지키는 상품을 골랐습니다. 초반과 후반 각 3건의 평균입니다.','case-promo'],
- ['친구톡 · 발송비 대비 매출','발송 대상은 73% 줄고 효율은 1.9배','장바구니에 담거나 재방문한 고객 중 최근 구매자를 뺐습니다. 대량 발송은 164.2%, 행동 기반 발송은 312.2%였습니다.','case-crm'],
- ['Meta 광고 · 광고비 대비 매출','광고비의 약 3.28배에 해당하는 매출','숏폼 6편의 Meta 집계 기준입니다. 클릭률은 소재 3이 가장 높았지만, 매출 효율이 높은 소재 1을 주력으로 골랐습니다.','case-perf'],
- ['업무 자동화 · 사내 도구 3종','성과 집계와 쿠폰 점검, 협업 관리','캠페인 371개를 한 기준으로 비교하고 쿠폰 17건 중 수정할 11건을 찾았습니다. 협업 시트 8개도 한 화면으로 모았습니다.','ax-01']
+ ['친구톡 · 발송비 대비 매출','행동 기반 발송 ROAS, 대량 발송의 1.9배','최근 구매자를 제외하고 장바구니 이용자와 재방문 고객에게 발송했습니다. 발송비 대비 매출은 대량 발송 164.2%, 행동 기반 발송 312.2%였습니다.','case-crm'],
+ ['Meta 광고 · 광고비 대비 매출','숏폼 광고 6편 합산 ROAS 327.8%','Meta 집계 기준으로 클릭률이 가장 높은 광고의 ROAS는 232.1%였습니다. ROAS 488.2%를 기록한 광고를 주력으로 유지했습니다.','case-perf'],
+ ['업무 자동화 · 사내 도구 3종','성과 집계와 쿠폰 점검, 협업 관리','발송 후 7일간의 주문 매출로 재발송 고객군을 선별했습니다. 기획전 쿠폰 검수를 자동화하고 협업 관리 시트 8개를 통합했습니다.','ax-01']
  ];
  const map=document.querySelector('.map'),keys=map.querySelectorAll('button'),out=map.querySelector('.answer');
  function select(i){
@@ -834,9 +990,23 @@ body.in-dark .nav a.nav-pdf{background:var(--dark-float);color:var(--dark-ink-90
 </script>
 <div class="numbers">
 <a href="detail.html#case-promo">쿠폰 사용률<strong>2.4배</strong><small>초반 5.7%에서 후반 13.8%로</small></a>
-<a href="detail.html#case-crm">친구톡 ROAS<strong>1.9배</strong><small>발송 대상 73% 감소</small></a>
+<a href="detail.html#case-crm">친구톡 ROAS<strong>1.9배</strong><small>대량 발송 대비 행동 기반 발송</small></a>
 <a href="detail.html#case-perf">Meta 광고 ROAS<strong>327.8%</strong><small>숏폼 소재 6종 합산</small></a>
-<a href="detail.html#ax-01">사내 운영 도구<strong>3종</strong><small>CRM · 프로모션 · PPL</small></a></div></div></section>
+<a href="detail.html#ax-01">사내 운영 도구<strong>3종</strong><small>CRM · 프로모션 · PPL</small></a></div>
+<section class="expertise" id="skills" aria-labelledby="skills-title">
+  <h2 id="skills-title">실무 역량과 사용 도구</h2>
+  <div class="skill-grid">
+    <div><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l1 13H3L4 8ZM8 10V6a4 4 0 0 1 8 0v4"/></svg>자사몰 · CRM</h3>
+      <p>원가율 검토와 고객군별 메시지 발송</p>
+      <small>카페24 · 데이터라이즈 · 스냅푸시<br>카카오 비즈니스 · 이지어드민</small></div>
+    <div><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 16v-4m5 4V6m5 10V9"/></svg>광고 · 콘텐츠</h3>
+      <p>숏폼 기획·편집과 소재별 매출 분석</p>
+      <small>Meta 광고 관리자 · 네이버 검색광고<br>Figma · CapCut · Photoshop</small></div>
+    <div><h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><path d="M10 6h5q3 0 3 3v5M14 18H9q-3 0-3-3v-5"/></svg>업무 자동화</h3>
+      <p>캠페인 매출 집계와 쿠폰 검수 자동화</p>
+      <small>Antigravity · Codex · Claude Code</small></div>
+  </div>
+</section></div></section>
 
 <!-- ===== 2. 다크 매니페스토 + CRM 실측 시뮬레이터 ===== -->
 <section class="dark-band" id="criteria" data-theme="dark">
@@ -846,7 +1016,7 @@ body.in-dark .nav a.nav-pdf{background:var(--dark-float);color:var(--dark-ink-90
       <h2 class="mf-h2">고객의 클릭이<br><em>구매까지 이어졌는지</em><br>확인합니다.</h2>
       <p class="mf-p">
         행동 기준 없이 전체 회원에게 보내던 발송을 장바구니·반복 방문 고객으로 좁히고 최근 동일 카테고리 구매자를 제외했습니다.
-        발송 모수는 73% 줄었지만, 카페24 실주문 기준 친구톡 ROAS는 1.9배로 올라갔습니다.
+        카페24 주문 기준으로 행동 기반 발송의 ROAS는 대량 발송의 1.9배였습니다.
       </p>
       <ul class="mf-rules">
         <li><b>원칙 01</b><div><span>클릭률보다 실제 주문과 원가율</span><small>Meta 광고도 라스트클릭 주문까지 나눠 검증합니다.</small></div></li>
@@ -862,14 +1032,14 @@ body.in-dark .nav a.nav-pdf{background:var(--dark-float);color:var(--dark-ink-90
       </div>
 
       <div class="sim-switch" role="tablist" aria-label="발송 방식 선택">
-        <button type="button" role="tab" aria-selected="false" data-sim="before">변경 전 · 전체 대량 발송</button>
-        <button type="button" role="tab" aria-selected="true" class="on" data-sim="after">변경 후 · 행동 세그먼트</button>
+        <button type="button" role="tab" aria-selected="false" data-sim="before">대량 발송</button>
+        <button type="button" role="tab" aria-selected="true" class="on" data-sim="after">행동 기반 발송</button>
       </div>
 
       <div class="sim-bars">
         <div class="sim-bar-row">
-          <div class="sim-bar-hd"><span>발송 모수 비중 (비용)</span><b class="tnum" id="sim-vol-txt">27% (모수 -73%)</b></div>
-          <div class="sim-track"><div class="sim-fill" id="sim-vol-bar" style="width:27%"></div></div>
+          <div class="sim-bar-hd"><span>메시지 클릭률</span><b class="tnum" id="sim-vol-txt">4.15%</b></div>
+          <div class="sim-track"><div class="sim-fill" id="sim-vol-bar" style="width:83%"></div></div>
         </div>
         <div class="sim-bar-row">
           <div class="sim-bar-hd"><span>친구톡 ROAS (카페24 실주문)</span><b class="tnum" id="sim-roas-txt">312.2% (1.9배)</b></div>
@@ -882,13 +1052,13 @@ body.in-dark .nav a.nav-pdf{background:var(--dark-float);color:var(--dark-ink-90
       </div>
 
       <dl class="sim-kpis">
-        <div><dt>친구톡 ROAS</dt><dd class="tnum hi" id="sim-k1">312.2%<small>단일 최고 844.2%</small></dd></div>
-        <div><dt>발송 모수</dt><dd class="tnum" id="sim-k2">-73%<small>타깃 정교화</small></dd></div>
+        <div><dt>친구톡 ROAS</dt><dd class="tnum hi" id="sim-k1">312.2%<small>대량 발송 대비 1.9배</small></dd></div>
+        <div><dt>클릭률</dt><dd class="tnum" id="sim-k2">4.15%<small>행동 기반 발송</small></dd></div>
         <div><dt>클릭→구매</dt><dd class="tnum hi" id="sim-k3">2.27%<small>기존 대비 1.7배</small></dd></div>
       </dl>
 
       <p class="sim-desc" id="sim-desc">
-        <b>장바구니·반복 방문 고객만 남기고 최근 기구매자를 제외</b>해, 발송 비용을 줄이면서 실제 주문 효율을 끌어올렸습니다.
+        <b>장바구니 이용자와 재방문 고객</b> 중 최근 동일 카테고리 구매자를 제외했습니다.
       </p>
     </div>
   </div>
@@ -931,19 +1101,42 @@ body.in-dark .nav a.nav-pdf{background:var(--dark-float);color:var(--dark-ink-90
         <a href="detail.html#case-ugc">계약 조건과 협상 과정 보기</a>
       </article>
     </div>
-    <article class="win-tool win-ads" id="ad-comparison" style="scroll-margin-top:90px">
-      <div>
-        <h3><span>Meta 숏폼 광고 · 소재 비교</span>클릭률 1위는 소재 3, <strong>매출 효율 1위는 소재 1</strong></h3>
-        <p>Meta 집계 기준으로 소재 1의 광고비 대비 매출은 소재 3의 <strong>2.1배</strong>였습니다. 구매가 목표였기 때문에 소재 1을 주력으로 유지했습니다.</p>
+    <article class="ad-work" id="ad-comparison" aria-labelledby="ads-title">
+      <div class="ad-head">
+        <div>
+          <p class="ad-meta">Meta 광고　·　2026.08 – 11　·　대표 소재 3편</p>
+          <h3 id="ads-title">주얼리 숏폼 광고 6편 <span style="white-space:nowrap">직접 기획·제작·집행</span></h3>
+          <p>광고 상품을 선정하고 CapCut으로 세로형 영상을 편집해 소재별로 광고 세트를 운영했습니다.</p>
+        </div>
+        <dl class="ad-total"><dt>6편 합산 ROAS</dt><dd><strong>327.8%</strong></dd></dl>
       </div>
-      <table aria-label="Meta 기준 숏폼 광고 두 편의 클릭률과 광고비 대비 매출 비교">
-        <thead><tr><th scope="col">광고 소재</th><th scope="col">클릭률</th><th scope="col">광고비 대비 매출<br>(ROAS)</th></tr></thead>
-        <tbody>
-          <tr><th scope="row"><img src="assets/ax/creative-3.jpg" width="50" height="50" alt="">소재 3</th><td><strong>5.1%</strong></td><td>232.1%</td></tr>
-          <tr><th scope="row"><img src="assets/ax/creative-1.jpg" width="50" height="50" alt="">소재 1</th><td>3.8%</td><td><strong>488.2%</strong></td></tr>
-        </tbody>
-      </table>
-      <a href="detail.html#case-perf">광고 소재와 집행 결과 보기</a>
+      <div class="ad-samples" role="group" aria-label="대표 소재 3편의 Meta 집계 성과">
+        <figure>
+          <img src="assets/ax/creative-1.jpg" width="182" height="182" alt="귀걸이 디테일을 확대한 착용 장면">
+          <figcaption>
+            <h4>착용 클로즈업</h4>
+            <dl><div><dt>ROAS</dt><dd><strong>488.2%</strong></dd></div><div><dt>클릭률</dt><dd>3.8%</dd></div></dl>
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="assets/ax/creative-2.jpg" width="182" height="182" alt="골드 귀걸이 한 쌍을 배치한 제품 장면">
+          <figcaption>
+            <h4>제품 단독 컷</h4>
+            <dl><div><dt>ROAS</dt><dd>287.4%</dd></div><div><dt>클릭률</dt><dd>3.3%</dd></div></dl>
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="assets/ax/creative-3.jpg" width="182" height="182" alt="모델의 옆모습과 링 귀걸이가 함께 보이는 장면">
+          <figcaption>
+            <h4>모델 착용 컷</h4>
+            <dl><div><dt>ROAS</dt><dd>232.1%</dd></div><div><dt>클릭률</dt><dd><strong>5.1%</strong></dd></div></dl>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="ad-foot">
+        <p>착용 클로즈업의 ROAS가 모델 착용 컷의 <strong>2.1배</strong>로 나타나 클로즈업 영상을 주력 광고로 유지했습니다.</p>
+        <a href="detail.html#case-perf">광고 집행 내역 보기</a>
+      </div>
     </article>
     <aside class="win-tool">
       <div><h3><span>팀 업무 자동화</span>Gmail 연동으로 <strong>유료 자동메일 서비스 해지</strong></h3>
@@ -956,153 +1149,63 @@ body.in-dark .nav a.nav-pdf{background:var(--dark-float);color:var(--dark-ink-90
 <!-- ===== 4. 대표 사례 4건 비주얼 쇼케이스 ===== -->
 <section class="cases-sec" id="cases" data-theme="light">
   <div class="wrap">
-    <p class="sec-kicker">03 · 대표 사례</p>
-    <div class="sec-hd">
-      <div>
-        <h2>대표 사례</h2>
-        <p class="sec-hd-sub">실제 운영 화면과 소재, 그리고 결과 비교표까지 상세 페이지에서 이어서 볼 수 있습니다.</p>
-      </div>
-      <a href="detail.html#projects">상세 페이지 전체 보기 →</a>
-    </div>
-
-    <div class="case-grid">
-      <a class="case-card reveal" id="case-01" href="detail.html#case-promo">
-        <div class="cc-media promo-vis">
-          <div class="pv-bars tnum">
-            <div class="pv-row"><span>초반 3건</span><div class="pv-track"><div class="pv-fill" style="width:41%"></div></div><b>5.7%</b></div>
-            <div class="pv-row hi"><span>후반 3건</span><div class="pv-track"><div class="pv-fill" style="width:100%"></div></div><b>13.8%</b></div>
-          </div>
-          <div class="pv-shot"><img src="assets/ax/promo-qa.jpg" alt="프로모션 오픈 전 랜딩 QA 점검 도구 화면"></div>
-        </div>
-        <div class="cc-body">
-          <div class="cc-meta"><span class="cc-num">01　더블유아일랜드</span><span class="cc-stack">2026.01 – 08</span></div>
-          <h3 class="cc-title">고마진 상품 중심 쿠폰 개편,<br>쿠폰 사용률 2.4배 개선</h3>
-          <p class="cc-desc">전환율과 쿠폰 적용 후 원가율 기준으로 대상 상품을 다시 추리고, 카테고리 상단 '쿠폰 모두받기' 동선과 5개 부서 협업을 챙겼습니다.</p>
-          <div class="cc-foot"><span class="cc-kpi tnum">5.7% → 13.8% · 오픈 3일 만에 80%</span><span class="cc-go">사례 보기 →</span></div>
-        </div>
-      </a>
-
-      <a class="case-card reveal" id="case-02" href="detail.html#case-crm">
-        <div class="cc-media crm-vis">
-          <img src="assets/crm/holiday-week.jpg" alt="홀리데이 위크 마감 카운트 친구톡 소재">
-          <img src="assets/crm/auto-1.jpg" alt="기본 템플릿으로 적용된 자동 생성 친구톡 소재">
-        </div>
-        <div class="cc-body">
-          <div class="cc-meta"><span class="cc-num">02　더블유아일랜드</span><span class="cc-stack">2025.12 – 2026.12</span></div>
-          <h3 class="cc-title">행동 세그먼트 CRM 전환,<br>친구톡 ROAS 1.9배 개선</h3>
-          <p class="cc-desc">장바구니·반복 방문 기준 세그먼트 설계와 '마감 시각 → 할인율 → 행동 버튼' 3단 레이아웃 재구성이 사내 기본 템플릿으로 적용됐습니다.</p>
-          <div class="cc-foot"><span class="cc-kpi tnum">164.2% → 312.2% · 모수 -73%</span><span class="cc-go">사례 보기 →</span></div>
-        </div>
-      </a>
-
-      <a class="case-card reveal" id="case-03" href="detail.html#case-perf">
-        <div class="cc-media perf-vis">
-          <div class="perf-col best"><img src="assets/ax/creative-1.jpg" alt="최고 효율 숏폼 소재"><span class="tnum"><b>488.2%</b><i>CTR 3.8%</i></span></div>
-          <div class="perf-col"><img src="assets/ax/creative-2.jpg" alt="제품 숏폼 소재"><span class="tnum"><b>287.4%</b><i>CTR 3.3%</i></span></div>
-          <div class="perf-col"><img src="assets/ax/creative-3.jpg" alt="최고 클릭률 숏폼 소재"><span class="tnum"><b>232.1%</b><i>CTR 5.1%</i></span></div>
-        </div>
-        <div class="cc-body">
-          <div class="cc-meta"><span class="cc-num">03　더블유아일랜드</span><span class="cc-stack">2026.08 – 11</span></div>
-          <h3 class="cc-title">Meta 숏폼 소재 6종 기획·운영,<br>합산 ROAS 327.8%</h3>
-          <p class="cc-desc">SERA 클릭당 주문금액과 재고 기준으로 SKU를 선별하고 9:16 숏폼 6종을 운영해, 카페24 라스트클릭까지 분리 검증했습니다.</p>
-          <div class="cc-foot"><span class="cc-kpi tnum">최고 488.2% · 라스트클릭 165.8%</span><span class="cc-go">사례 보기 →</span></div>
-        </div>
-      </a>
-
-      <a class="case-card reveal" id="case-04" href="detail.html#case-ugc">
-        <div class="cc-media ugc-vis">
-          <div class="neg-steps tnum">
-            <div class="neg-box"><small>기존</small><b>월 고정비 100%</b></div>
-            <span class="neg-arr">→</span>
-            <div class="neg-box"><small>1차 협의</small><b>50% 인하</b></div>
-            <span class="neg-arr">→</span>
-            <div class="neg-box hi"><small>2차 협의</small><b>전액 면제 (0원)</b></div>
-          </div>
-          <div class="ugc-dm"><img src="assets/deck/influencer-feedback.png" alt="인플루언서 협업 피드백 캡처"></div>
-        </div>
-        <div class="cc-body">
-          <div class="cc-meta"><span class="cc-num">04　더블유아일랜드 · 닥터스텍</span><span class="cc-stack">2025 – 2026</span></div>
-          <h3 class="cc-title">외부 파트너 커뮤니케이션,<br>CRM 고정비 면제 · 인플루언서 무상 협업</h3>
-          <p class="cc-desc">8개월 실무 신뢰를 바탕으로 외부 CRM 솔루션 고정비를 2단계에 걸쳐 전액 면제받았고, 인플루언서 19명 중 18건 업로드·유튜브 13채널 무상 협찬을 끌어냈습니다.</p>
-          <div class="cc-foot"><span class="cc-kpi tnum">고정비 0원 · 18/19건 업로드</span><span class="cc-go">사례 보기 →</span></div>
-        </div>
-      </a>
-    </div>
-  <div class="records"><div><h3>추가 실무 경험</h3><div class="filters" role="group" aria-label="업무 유형"><button aria-pressed="true">전체</button><button aria-pressed="false">협업</button><button aria-pressed="false">운영</button><button aria-pressed="false">검색</button></div></div><details data-kind="협업"><summary><span>협업</span><strong>인스타그램 무상 협업</strong><span>19명 중 릴스 18건 게시</span></summary><p>닥터스텍　·　뷰티 인플루언서 60명에게 개별 제안하고 배송과 게시 일정을 관리했습니다. 릴스 누적 조회수는 18.2만 회였습니다.</p></details><details data-kind="협업"><summary><span>협업</span><strong>스포츠 유튜브 협찬</strong><span>13개 채널 무상 협업</span></summary><p>닥터스텍　·　러닝·축구·바이크 채널을 찾아 개별 제안했습니다. 조회수를 확인한 영상 6편은 합계 4.9만 회를 기록했습니다.</p></details><details data-kind="운영"><summary><span>운영</span><strong>올리브영 세일 가이드 수정</strong><span>47분 만에 재승인</span></summary><p>더블유아일랜드　·　방문 지점을 지정하는 방식이 반려돼 거주지 근처 매장을 자율 방문하는 방식으로 수정했습니다.</p></details><details data-kind="운영"><summary><span>운영</span><strong>비브아 상품 페이지 정비</strong><span>287건에서 65건으로</span></summary><p>더블유아일랜드　·　공동구매와 협찬 종료 상품, 테스트 페이지, 중복 상품을 정리했습니다.</p></details><details data-kind="검색"><summary><span>검색</span><strong>네이버 플레이스 키워드 재편</strong><span>월 유입 223회에서 622회로</span></summary><p>닥터스텍　·　검색 키워드를 다시 구성한 뒤 2개월 동안 월 유입 변화를 확인했습니다.</p></details></div></div>
+    <div class="cw">
+      <div class="cw-main">
+        <div class="cw-side">
+          <p class="sec-kicker">03 · 프로젝트</p>
+          <div class="cw-head"><h2>대표 사례</h2><a class="cw-all" href="detail.html#projects">상세 전체 보기 →</a></div>
+          <div class="cw-list" role="tablist" aria-label="대표 사례 선택" aria-orientation="vertical"><button type="button" role="tab" id="case-01" aria-controls="preview-1" aria-selected="true" tabindex="0"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8h16l1 13H3L4 8M8 10V6a4 4 0 0 1 8 0v4"/></svg><span><b>자사몰 기획전</b><small>쿠폰 대상 상품과 발급 동선 개편</small></span><em>쿠폰 사용률 2.4배</em><i>프로모션</i></button><button type="button" role="tab" id="case-02" aria-controls="preview-2" aria-selected="false" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 11a9 8 0 0 1-12 7l-6 2 1-5A9 8 0 1 1 21 11ZM8 10h8m-8 4h5"/></svg><span><b>친구톡 캠페인</b><small>고객 행동에 따른 발송 조건 설계</small></span><em>ROAS 1.9배</em><i>CRM</i></button><button type="button" role="tab" id="case-03" aria-controls="preview-3" aria-selected="false" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM10 9l5 3-5 3z"/></svg><span><b>Meta 숏폼 광고</b><small>제품 선정부터 영상 제작·집행까지</small></span><em>합산 ROAS 327.8%</em><i>광고</i></button><button type="button" role="tab" id="case-04" aria-controls="preview-4" aria-selected="false" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h5"/></svg><span><b>CRM 솔루션 재계약</b><small>예산 조정에 따른 과금 조건 협상</small></span><em>월 고정비 전액 면제</em><i>협상</i></button><button type="button" role="tab" id="case-05" aria-controls="preview-5" aria-selected="false" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 9h18M10 9v11"/></svg><span><b>협업 관리 자동화</b><small>승인부터 정산까지 진행 현황 통합</small></span><em>유료 메일 서비스 해지</em><i>자동화</i></button></div><a class="cw-jump" href="#artifacts">실무 산출물 모아보기 ↓</a></div><div class="cw-panel cw-p1" id="preview-1" role="tabpanel" aria-labelledby="case-01" >
+ <div class="cw-label">자사몰 기획전<span>01 / 05</span></div>
+ <h3>할인 후 원가율을 검토하고<br>쿠폰 발급 단계를 줄였습니다</h3><b class="cw-mobile">쿠폰 사용률 2.4배</b>
+ <div class="cw-art"><div class="sample-chart"><b>기획전 쿠폰 사용률</b><div>초반 3건<i></i>5.7%</div><div>후반 3건<i></i><strong>13.8%</strong></div></div><img class="poster" src="assets/crm/black-friday.jpg" alt="블랙 프라이데이 행사 안내 소재"></div>
+ <a href="detail.html#case-promo">기획전 운영 과정 보기 <span aria-hidden="true">→</span></a></div><div class="cw-panel cw-p2" id="preview-2" role="tabpanel" aria-labelledby="case-02" hidden>
+ <div class="cw-label">친구톡 캠페인<span>02 / 05</span></div>
+ <h3>장바구니 이용자와 재방문 고객에게<br>구매 혜택을 안내했습니다</h3><b class="cw-mobile">ROAS 1.9배</b>
+ <div class="cw-art"><img src="assets/crm/auto-1.jpg" alt="연말 사전 안내"><img src="assets/crm/holiday-week.jpg" alt="마감일 메시지"></div>
+ <a href="detail.html#case-crm">발송 방식별 성과 보기 <span aria-hidden="true">→</span></a></div><div class="cw-panel cw-p3" id="preview-3" role="tabpanel" aria-labelledby="case-03" hidden>
+ <div class="cw-label">Meta 숏폼 광고<span>03 / 05</span></div>
+ <h3>귀걸이 착용 장면과 제품 컷으로<br>숏폼 광고 6편을 제작했습니다</h3><b class="cw-mobile">합산 ROAS 327.8%</b>
+ <div class="cw-art"><img src="assets/ax/creative-2.jpg" alt="귀걸이 제품 단독 컷"><img src="assets/ax/creative-1.jpg" alt="귀걸이 착용 클로즈업"><img src="assets/ax/creative-3.jpg" alt="모델 착용 컷"></div>
+ <a href="detail.html#case-perf">소재별 매출 효율 보기 <span aria-hidden="true">→</span></a></div><div class="cw-panel cw-p4" id="preview-4" role="tabpanel" aria-labelledby="case-04" hidden>
+ <div class="cw-label">CRM 솔루션 재계약<span>04 / 05</span></div>
+ <h3>월 고정비를 없애고<br>발송량에 따라 비용을 지불합니다</h3><b class="cw-mobile">월 고정비 전액 면제</b>
+ <div class="cw-art"><div class="terms"><div>8월 · 1차 협상<b>월 고정비 50% 인하</b></div><span>→</span><div>10월 · 재협상<b>월 고정비 0원</b></div></div></div>
+ <a href="detail.html#case-ugc">계약 조건 변경 과정 보기 <span aria-hidden="true">→</span></a></div><div class="cw-panel cw-p5" id="preview-5" role="tabpanel" aria-labelledby="case-05" hidden>
+ <div class="cw-label">협업 관리 자동화<span>05 / 05</span></div>
+ <h3>협업 시트 8개를 통합하고<br>Gmail 발송을 연결했습니다</h3><b class="cw-mobile">유료 메일 서비스 해지</b>
+ <div class="cw-art"><img src="assets/ax/ppl-board.jpg" alt="협업 진행 단계별 관리 화면"></div>
+ <a href="detail.html#ax-03">협업 관리 도구 보기 <span aria-hidden="true">→</span></a></div></div>
+<section id="artifacts" aria-labelledby="art-title">
+<div class="cw-head"><h2 id="art-title">실무 산출물 모아보기</h2><span aria-live="polite" id="cw-count">전체 12건</span></div>
+<div class="cw-filter" role="group" aria-label="산출물 유형"><button type="button" aria-pressed="true">전체</button><button type="button" aria-pressed="false">프로모션</button><button type="button" aria-pressed="false">CRM</button><button type="button" aria-pressed="false">광고</button><button type="button" aria-pressed="false">자동화</button></div><div class="cw-grid"><button type="button" data-group="CRM" data-description="쿠폰 할인율과 마감 시각을 강조한 친구톡 메시지" data-link="detail.html#case-crm" aria-haspopup="dialog" aria-label="홀리데이 위크 확대 보기" ><span><img loading="lazy" src="assets/crm/holiday-week.jpg" alt="홀리데이 위크"></span><small>CRM</small><b>홀리데이 위크</b></button><button type="button" data-group="프로모션" data-description="상품별 할인 조건과 원가율을 검토하는 화면" data-link="detail.html#case-promo" aria-haspopup="dialog" aria-label="쿠폰 대상 상품 선정 확대 보기" ><span><img loading="lazy" src="assets/ax/promo-coupon-select.jpg" alt="쿠폰 대상 상품 선정"></span><small>프로모션</small><b>쿠폰 대상 상품 선정</b></button><button type="button" data-group="광고" data-description="직접 제작한 숏폼 첫 장면 · Meta ROAS 488.2% · 클릭률 3.8%" data-link="detail.html#case-perf" aria-haspopup="dialog" aria-label="귀걸이 착용 클로즈업 확대 보기" ><span><img loading="lazy" src="assets/ax/creative-1.jpg" alt="귀걸이 착용 클로즈업"></span><small>광고 · 숏폼 썸네일</small><b>귀걸이 착용 클로즈업</b></button><button type="button" data-group="자동화" data-description="발송 데이터와 카페24 주문을 비교하는 사내 화면" data-link="detail.html#ax-01" aria-haspopup="dialog" aria-label="CRM 성과 대시보드 확대 보기" ><span><img loading="lazy" src="assets/ax/crm-board.jpg" alt="CRM 성과 대시보드"></span><small>자동화</small><b>CRM 성과 대시보드</b></button><button type="button" data-group="CRM" data-description="행사 기간과 할인 혜택을 안내한 친구톡 메시지" data-link="detail.html#case-crm" aria-haspopup="dialog" aria-label="블랙 프라이데이 확대 보기" ><span><img loading="lazy" src="assets/crm/black-friday.jpg" alt="블랙 프라이데이"></span><small>CRM</small><b>블랙 프라이데이</b></button><button type="button" data-group="프로모션" data-description="카페24에서 쿠폰별 사용률을 대조한 화면" data-link="detail.html#case-promo" aria-haspopup="dialog" aria-label="쿠폰 발급·사용 내역 확대 보기" ><span><img loading="lazy" src="assets/ax/promo-coupon-table-crop.png" alt="쿠폰 발급·사용 내역"></span><small>프로모션</small><b>쿠폰 발급·사용 내역</b></button><button type="button" data-group="광고" data-description="직접 제작한 숏폼 첫 장면 · Meta ROAS 287.4% · 클릭률 3.3%" data-link="detail.html#case-perf" aria-haspopup="dialog" aria-label="귀걸이 제품 단독 컷 확대 보기" ><span><img loading="lazy" src="assets/ax/creative-2.jpg" alt="귀걸이 제품 단독 컷"></span><small>광고 · 숏폼 썸네일</small><b>귀걸이 제품 단독 컷</b></button><button type="button" data-group="자동화" data-description="브랜드별 협업 현황을 통합한 사내 화면" data-link="detail.html#ax-03" aria-haspopup="dialog" aria-label="협업 관리 대시보드 확대 보기" ><span><img loading="lazy" src="assets/ax/ppl-board.jpg" alt="협업 관리 대시보드"></span><small>자동화</small><b>협업 관리 대시보드</b></button><button type="button" data-group="CRM" data-description="행사 종료까지 남은 기간과 쿠폰 혜택을 안내한 메시지" data-link="detail.html#case-crm" aria-haspopup="dialog" aria-label="연말 기획전 사전 안내 확대 보기" hidden><span><img loading="lazy" src="assets/crm/auto-1.jpg" alt="연말 기획전 사전 안내"></span><small>CRM</small><b>연말 기획전 사전 안내</b></button><button type="button" data-group="프로모션" data-description="기획전의 링크와 쿠폰 설정을 확인하는 검수 도구" data-link="detail.html#ax-02" aria-haspopup="dialog" aria-label="기획전 오픈 전 검수 확대 보기" hidden><span><img loading="lazy" src="assets/ax/promo-qa.jpg" alt="기획전 오픈 전 검수"></span><small>프로모션</small><b>기획전 오픈 전 검수</b></button><button type="button" data-group="광고" data-description="직접 제작한 숏폼 첫 장면 · Meta ROAS 232.1% · 클릭률 5.1%" data-link="detail.html#case-perf" aria-haspopup="dialog" aria-label="모델 착용 컷 확대 보기" hidden><span><img loading="lazy" src="assets/ax/creative-3.jpg" alt="모델 착용 컷"></span><small>광고 · 숏폼 썸네일</small><b>모델 착용 컷</b></button><button type="button" data-group="자동화" data-description="발송 캠페인의 효율과 재발송 우선순위를 확인하는 화면" data-link="detail.html#ax-01" aria-haspopup="dialog" aria-label="캠페인별 성과 판정 확대 보기" hidden><span><img loading="lazy" src="assets/deck/crm-judgement-detail.png" alt="캠페인별 성과 판정"></span><small>자동화</small><b>캠페인별 성과 판정</b></button></div><button type="button" id="cw-more">나머지 산출물 4건 보기 ＋</button>
+<dialog id="cw-view" aria-labelledby="cw-title"><div class="cw-head"><h3 id="cw-title"></h3><button type="button" aria-label="닫기" autofocus>×</button></div>
+<div class="cw-image"><img alt=""></div><p></p><div class="cw-controls"><a href="">관련 사례 보기 →</a><button type="button" aria-label="이전 자료">←</button><span aria-live="polite"></span><button type="button" aria-label="다음 자료">→</button></div></dialog>
+</section></div>
+<div class="records"><div><h3>추가 실무 경험</h3><div class="filters" role="group" aria-label="업무 유형"><button aria-pressed="true">전체</button><button aria-pressed="false">협업</button><button aria-pressed="false">운영</button><button aria-pressed="false">검색</button></div></div><details data-kind="협업"><summary><span>협업</span><strong>인스타그램 무상 협업</strong><span>19명 중 릴스 18건 게시</span></summary><p>닥터스텍　·　뷰티 인플루언서 60명에게 개별 제안하고 배송과 게시 일정을 관리했습니다. 릴스 누적 조회수는 18.2만 회였습니다.</p></details><details data-kind="협업"><summary><span>협업</span><strong>스포츠 유튜브 협찬</strong><span>13개 채널 무상 협업</span></summary><p>닥터스텍　·　러닝·축구·바이크 채널을 찾아 개별 제안했습니다. 조회수를 확인한 영상 6편은 합계 4.9만 회를 기록했습니다.</p></details><details data-kind="운영"><summary><span>운영</span><strong>올리브영 세일 가이드 수정</strong><span>47분 만에 재승인</span></summary><p>더블유아일랜드　·　방문 지점을 지정하는 방식이 반려돼 거주지 근처 매장을 자율 방문하는 방식으로 수정했습니다.</p></details><details data-kind="운영"><summary><span>운영</span><strong>비브아 상품 페이지 정비</strong><span>287건에서 65건으로</span></summary><p>더블유아일랜드　·　공동구매와 협찬 종료 상품, 테스트 페이지, 중복 상품을 정리했습니다.</p></details><details data-kind="검색"><summary><span>검색</span><strong>네이버 플레이스 키워드 재편</strong><span>월 유입 223회에서 622회로</span></summary><p>닥터스텍　·　검색 키워드를 다시 구성한 뒤 2개월 동안 월 유입 변화를 확인했습니다.</p></details></div></div>
 </section>
 
 <!-- ===== 5. AI 활용 업무 자동화 3종 ===== -->
-<section class="tools-sec" id="tools" data-theme="light">
-  <div class="wrap">
-    <p class="sec-kicker">04 · AI 활용 업무 자동화</p>
-    <div class="sec-hd">
-      <div>
-        <h2>AI를 활용해 수기 집계와<br>반복 운영 업무를 자동화했습니다</h2>
-        <p class="sec-hd-sub">반복되는 집계와 검산은 자동화하고, 마케터는 판단이 필요한 일에 시간을 쓸 수 있게 정리했습니다.</p>
-      </div>
-      <a href="ax-guide.html">예시 데이터로 체험하기 →</a>
-    </div>
-
-    <div class="tools-shell reveal">
-      <div class="tool-tabs" role="tablist" aria-label="운영 도구 3종 선택">
-        <button class="tool-tab on" type="button" role="tab" aria-selected="true" data-tool="0">
-          <span class="tt-k">도구 01 · CRM 성과 대시보드</span>
-          <span class="tt-t">4개 매체 통합 · 세그먼트 선별</span>
-          <span class="tt-s">데이터라이즈·스냅푸시·카카오·앱푸시 집계 통합</span>
-        </button>
-        <button class="tool-tab" type="button" role="tab" aria-selected="false" data-tool="1">
-          <span class="tt-k">도구 02 · 프로모션 운영 대시보드</span>
-          <span class="tt-t">원가 검산 · 쿠폰 API 등록 · 오픈 QA</span>
-          <span class="tt-s">기획전 오픈 전 깨진 링크·쿠폰번호 누락 사전 검출</span>
-        </button>
-        <button class="tool-tab" type="button" role="tab" aria-selected="false" data-tool="2">
-          <span class="tt-k">도구 03 · PPL 관리 대시보드</span>
-          <span class="tt-t">흩어진 시트 8개를 한 화면으로 정리</span>
-          <span class="tt-s">Apps Script + Gmail 연동 · 유료 자동메일 툴 해지</span>
-        </button>
-      </div>
-
-      <div class="tool-stage">
-        <div class="tool-panel on" data-panel="0"><div class="workflow" aria-label="업무 순서"><span>솔루션 4곳</span><span>카페24 주문 대조</span><span>재발송 후보 선별</span></div>
-          <div class="tp-head"><h3>CRM 성과 통합 대시보드</h3><span>솔루션 API 연동 협의 · 사내 실사용</span></div>
-          <div class="tp-shot"><img src="assets/ax/crm-board.jpg" alt="CRM 성과 통합 대시보드 실제 화면"></div>
-          <div class="tp-grid">
-            <div class="tp-ba"><small>개선 전</small><p>4개 관리자 화면을 매번 따로 열어 수기 집계</p></div>
-            <div class="tp-ba after"><small>개선 후</small><p>한 화면에서 371개 캠페인·고효율 세그먼트 우선순위 선별</p></div>
-            <div class="tp-metric"><b class="tnum">371개</b><span>4개 매체 성과 통합</span></div>
-          </div><a class="try-flow" href="ax-guide.html#ax-01">예시 데이터로 체험하기 ↗</a>
-        </div>
-
-        <div class="tool-panel" data-panel="1"><div class="workflow" aria-label="업무 순서"><span>상품 원가 확인</span><span>쿠폰 3종 등록</span><span>랜딩 오류 점검</span></div>
-          <div class="tp-head"><h3>프로모션 운영 대시보드</h3><span>카페24 API 연동 · 경영진 포함 실사용</span></div>
-          <div class="tp-shot"><img src="assets/ax/promo-qa.jpg" alt="프로모션 오픈 전 랜딩 QA 도구 실제 화면"></div>
-          <div class="tp-grid">
-            <div class="tp-ba"><small>개선 전</small><p>엑셀 수기 원가 검산 · 쿠폰 수동 등록 · 오픈 후 오류 발견</p></div>
-            <div class="tp-ba after"><small>개선 후</small><p>원가 필터·쿠폰 3종 API 등록 · 오픈 전 17건 중 수정 필요 11건 식별</p></div>
-            <div class="tp-metric"><b class="tnum">11 / 17건</b><span>오픈 전 오류 식별</span></div>
-          </div><a class="try-flow" href="ax-guide.html#ax-02">예시 데이터로 체험하기 ↗</a>
-        </div>
-
-        <div class="tool-panel" data-panel="2"><div class="workflow" aria-label="업무 순서"><span>협업 시트 8개</span><span>진행 단계 통합</span><span>Gmail 안내 발송</span></div>
-          <div class="tp-head"><h3>PPL 관리 대시보드</h3><span>Apps Script · Gmail API · 팀 실사용</span></div>
-          <div class="tp-shot"><img src="assets/ax/ppl-board.jpg" alt="PPL 관리 대시보드 실제 화면"></div>
-          <div class="tp-grid">
-            <div class="tp-ba"><small>개선 전</small><p>브랜드·채널별로 흩어진 스프레드시트 8개와 유료 자동메일 툴 병행</p></div>
-            <div class="tp-ba after"><small>개선 후</small><p>단일 대시보드로 53건 추적 · Gmail 직접 연동으로 유료 툴 해지</p></div>
-            <div class="tp-metric"><b class="tnum">8 → 1</b><span>시트 통합 · 툴 해지</span></div>
-          </div><a class="try-flow" href="ax-guide.html#ax-03">예시 데이터로 체험하기 ↗</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+<section class="tools-sec" id="tools" data-theme="light"><div class="wrap">
+<p class="sec-kicker">04 · 업무 자동화</p><div class="sec-hd"><h2>마케팅 업무 자동화 도구 3종</h2><span>Antigravity · Codex · Claude Code</span></div>
+<div class="axlayout"><div class="tool-tabs" role="tablist" aria-label="업무 자동화 도구"><button class="tool-tab on" role="tab" id="at1" aria-controls="ap1" aria-selected="true" tabindex="0" data-tool="0"><strong>CRM 성과 분석</strong><span>발송 방식별 매출 비교</span></button><button class="tool-tab" role="tab" id="at2" aria-controls="ap2" aria-selected="false" tabindex="-1" data-tool="1"><strong>프로모션 검수</strong><span>원가율과 쿠폰 오류 점검</span></button><button class="tool-tab" role="tab" id="at3" aria-controls="ap3" aria-selected="false" tabindex="-1" data-tool="2"><strong>PPL 협업 관리</strong><span>승인부터 정산까지 진행 관리</span></button></div><div><div class="tool-panel on" role="tabpanel" id="ap1" aria-labelledby="at1" data-panel="0">
+ <button class="axshot" aria-haspopup="dialog"><span>예시 데이터 · CRM 성과 분석<b>화면 확대 ＋</b></span><img src="assets/ax/demo-v3-1.png" alt="발송 방식별 매출 비교 화면"></button>
+ <dl class="axfacts"><div><dt>업무 과제</dt><dd>채널마다 매출 집계 기준이 달라 발송 효율을 비교하기 어려웠습니다.</dd></div><div><dt>구현 방식</dt><dd>발송 후 7일 이내 카페24 주문을 기준으로 4개 채널의 캠페인 <b>371건</b>을 통합했습니다.</dd></div><div><dt>실무 적용</dt><dd>주문 매출에서 발송비를 뺀 금액을 기준으로 재발송할 고객군을 선정했습니다.</dd></div></dl>
+ <div class="axgo"><a href="ax-guide.html#ax-01">직접 체험하기 →</a><a href="detail.html#ax-01">상세 사례 보기 →</a></div></div><div class="tool-panel" role="tabpanel" id="ap2" aria-labelledby="at2" data-panel="1">
+ <button class="axshot" aria-haspopup="dialog"><span>예시 데이터 · 프로모션 검수<b>화면 확대 ＋</b></span><img src="assets/ax/demo-v3-2.png" alt="원가율과 쿠폰 오류 점검 화면"></button>
+ <dl class="axfacts"><div><dt>업무 과제</dt><dd>기획전마다 할인가를 기준으로 원가율을 계산하고 쿠폰 번호와 링크를 대조했습니다.</dd></div><div><dt>구현 방식</dt><dd>상품 원가와 판매가를 연동해 할인 후 원가율을 계산하고 쿠폰 번호와 연결 주소를 자동 점검했습니다.</dd></div><div><dt>실무 적용</dt><dd>기획전 공개 전 검수한 17건 중 <b>수정이 필요한 11건</b>을 확인했습니다.</dd></div></dl>
+ <div class="axgo"><a href="ax-guide.html#ax-02">직접 체험하기 →</a><a href="detail.html#ax-02">상세 사례 보기 →</a></div></div><div class="tool-panel" role="tabpanel" id="ap3" aria-labelledby="at3" data-panel="2">
+ <button class="axshot" aria-haspopup="dialog"><span>예시 데이터 · PPL 협업 관리<b>화면 확대 ＋</b></span><img src="assets/ax/demo-v3-3.png" alt="승인부터 정산까지 진행 관리 화면"></button>
+ <dl class="axfacts"><div><dt>업무 과제</dt><dd>브랜드별 시트 8개와 이메일 회신을 대조해야 협업 진행 상황을 알 수 있었습니다.</dd></div><div><dt>구현 방식</dt><dd>승인부터 정산까지 한 화면에서 관리하고 Gmail을 연동해 안내 메일을 자동 발송했습니다.</dd></div><div><dt>실무 적용</dt><dd>협업 53건을 관리하고 기존 <b>유료 메일 발송 서비스 구독을 해지</b>했습니다.</dd></div></dl>
+ <div class="axgo"><a href="ax-guide.html#ax-03">직접 체험하기 →</a><a href="detail.html#ax-03">상세 사례 보기 →</a></div></div></div></div>
+<dialog id="axlarge" aria-label="체험 화면 확대"><form method="dialog"><strong>예시 데이터</strong><button>닫기 ×</button></form><img alt=""></dialog>
+</div></section>
 
 <!-- ===== 6. 경력 · 실무 역량 ===== -->
 <section class="career-sec" id="career" data-theme="light">
   <div class="wrap">
     <p class="sec-kicker">05 · 경력 · 실무 역량</p>
     <div class="sec-hd">
-      <h2>경력 및 실무 역량</h2>
+      <h2>경력 사항</h2>
       <a href="detail.html#profile">상세 경력·자격 보기 →</a>
     </div>
 
@@ -1111,7 +1214,7 @@ body.in-dark .nav a.nav-pdf{background:var(--dark-float);color:var(--dark-ink-90
  <summary><span class="job-title"><strong>더블유아일랜드</strong><small>최근 경력</small><time>2025.12 – 2026.12　글로벌커머스팀 · 마케터</time></span>
  <span class="job-tools"><span>카페24</span><span>CRM</span><span>Meta</span></span><i aria-hidden="true"></i></summary>
  <div class="job-body"><div><b>업무 개요</b><p>주얼리 자사몰 두 곳의 프로모션과 고객 관리</p></div><div><b>운영 범위</b><p>회당 매출 1억 원대 정기 프로모션</p></div>
- <div><b>주요 역할</b><ul><li>상품 선정과 할인 후 원가율 검산, 쿠폰 설정</li><li>친구톡 발송 조건 설계와 메시지 작성</li><li>숏폼 광고 기획·편집과 사내 운영 도구 개발</li></ul></div><div><b>주요 성과</b><ul><li>기획전 쿠폰 사용률 5.7%에서 13.8%로 상승</li><li>친구톡 ROAS 대량 발송 대비 1.9배</li><li>CRM 솔루션 4곳의 캠페인 371개 통합 비교</li></ul></div></div>
+ <div><b>주요 역할</b><ul><li>상품 선정과 할인 후 원가율 검산, 쿠폰 설정</li><li>친구톡 발송 조건 설계와 메시지 작성</li><li>숏폼 광고 기획·편집과 사내 운영 도구 개발</li></ul></div><div><b>주요 성과</b><ul><li>기획전 쿠폰 사용률 5.7%에서 13.8%로 상승</li><li>친구톡 ROAS 대량 발송 대비 1.9배</li><li>CRM 솔루션 월 고정비 전액 면제</li></ul></div></div>
  </details>
  <details class="job" name="employment" id="job-2" >
  <summary><span class="job-title"><strong>닥터스텍</strong><time>2025.04 – 2025.07　마케팅팀 · 인턴</time></span>
@@ -1132,23 +1235,6 @@ body.in-dark .nav a.nav-pdf{background:var(--dark-float);color:var(--dark-ink-90
  <div><b>주요 역할</b><ul><li>인스타그램 콘텐츠 기획</li><li>브랜드 공식 계정 운영</li></ul></div><div><b>체험단 운영</b><ul><li>체험단 참여자 모집</li><li>참여 일정 관리</li></ul></div></div>
  </details></div>
 
-    <div class="stack-strip reveal">
-      <div class="stack-col">
-        <h3>자사몰 · CRM</h3>
-        <p>카페24 · 데이터라이즈 · 스냅푸시 · 카카오 비즈니스 · 이지어드민</p>
-        <small>SERA 분석, 행동 세그먼트, 쿠폰 API, 원가·재고 검산</small>
-      </div>
-      <div class="stack-col">
-        <h3>퍼포먼스 · 콘텐츠</h3>
-        <p>Meta 광고 관리자 · 네이버 검색광고 · Figma · CapCut · Photoshop</p>
-        <small>9:16 숏폼 기획·편집, UTM 라스트클릭 검증, 친구톡 템플릿 재구성</small>
-      </div>
-      <div class="stack-col">
-        <h3>업무 자동화 · QA</h3>
-        <p>Claude Code · Codex · 카페24 API · Google Apps Script</p>
-        <small>CRM 집계 대시보드, 프로모션 QA 도구, PPL 관리 대시보드 구현</small>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -1221,22 +1307,22 @@ body.in-dark .nav a.nav-pdf{background:var(--dark-float);color:var(--dark-ink-90
 
   var simData = {
     before: {
-      volTxt: '100% (전체 회원 일괄)', volW: '100%', volMuted: true,
+      volTxt: '2.75%', volW: '55%', volMuted: true,
       roasTxt: '164.2% (기준선)', roasW: '48%', roasMuted: true,
       cvrTxt: '1.32% (기준선)', cvrW: '49%', cvrMuted: true,
       k1: '164.2%<small>전체 발송 평균</small>', k1Hi: false,
-      k2: '100%<small>비구매자·기구매자 혼재</small>',
+      k2: '2.75%<small>대량 발송</small>',
       k3: '1.32%<small>클릭 후 이탈 높음</small>', k3Hi: false,
-      desc: '행동 기준 없이 전체 회원에게 일괄 발송해 <b>구매 가능성이 낮은 고객에게도 발송비가 계속 나갔습니다.</b>'
+      desc: '장바구니 이용이나 재방문 여부와 관계없이 <b>전체 회원에게 발송</b>했습니다.'
     },
     after: {
-      volTxt: '27% (모수 -73%)', volW: '27%', volMuted: false,
+      volTxt: '4.15%', volW: '83%', volMuted: false,
       roasTxt: '312.2% (1.9배)', roasW: '92%', roasMuted: false,
       cvrTxt: '2.27% (1.7배)', cvrW: '84%', cvrMuted: false,
-      k1: '312.2%<small>단일 최고 844.2%</small>', k1Hi: true,
-      k2: '-73%<small>타깃 정교화</small>',
+      k1: '312.2%<small>대량 발송 대비 1.9배</small>', k1Hi: true,
+      k2: '4.15%<small>행동 기반 발송</small>',
       k3: '2.27%<small>기존 대비 1.7배</small>', k3Hi: true,
-      desc: '<b>장바구니·반복 방문 고객만 남기고 최근 기구매자를 제외</b>해, 발송 비용을 줄이면서 실제 주문 효율을 끌어올렸습니다.'
+      desc: '<b>장바구니 이용자와 재방문 고객</b> 중 최근 동일 카테고리 구매자를 제외했습니다.'
     }
   };
   var simBtns = [].slice.call(document.querySelectorAll('[data-sim]'));
@@ -1295,6 +1381,68 @@ function updateNav(){
  navItems.forEach(a=>a===active?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
 }
 addEventListener('scroll',updateNav,{passive:true});updateNav();
-</script><script src="assets/jobs.js"></script></body>
+</script><script src="assets/jobs.js"></script><script>(()=>{
+ const root=document.querySelector('.cw'),all=q=>Array.from(root.querySelectorAll(q)),get=q=>root.querySelector(q)
+ const tabs=all('[role=tab]'),panels=all('[role=tabpanel]'),wide=matchMedia('(min-width:931px)')
+ const orient=()=>get('.cw-list').setAttribute('aria-orientation',wide.matches?'vertical':'horizontal')
+ orient();wide.addEventListener('change',orient)
+ function activate(i){
+  tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i===j);t.tabIndex=i===j?0:-1;panels[j].hidden=i!==j})
+ }
+ tabs.forEach((t,i)=>{
+  t.onclick=()=>activate(i)
+  t.onkeydown=e=>{
+   let to={ArrowUp:i-1,ArrowLeft:i-1,ArrowRight:i+1,ArrowDown:i+1,Home:0,End:tabs.length-1}[e.key]
+   if(to===undefined)return
+   e.preventDefault();to=(to+tabs.length)%tabs.length;activate(to);tabs[to].focus()
+  }
+ })
+ function hash(){let i=tabs.findIndex(t=>'#'+t.id===location.hash);if(i>=0)activate(i)}
+ hash();window.addEventListener('hashchange',hash)
+ const filters=all('.cw-filter button'),cards=all('.cw-grid button'),more=get('#cw-more'),dlg=get('#cw-view')
+ let list=cards,idx=0
+ function filter(i,expanded=false){
+  filters.forEach((t,k)=>t.setAttribute('aria-pressed',i===k))
+  list=cards.filter(c=>!i||c.dataset.group===filters[i].textContent)
+  cards.forEach(c=>c.hidden=!list.includes(c)||(!expanded&&list.indexOf(c)>=8))
+  get('#cw-count').textContent=filters[i].textContent+' '+list.length+'건'
+  more.hidden=list.length<=8||expanded
+ }
+ filters.forEach((t,i)=>t.onclick=()=>filter(i))
+ more.onclick=()=>{filter(0,true);cards[8].focus()}
+ function show(n){
+  idx=(n+list.length)%list.length
+  const card=list[idx],img=get('.cw-image img')
+  img.src=card.querySelector('img').src;img.alt=card.querySelector('b').textContent
+  get('#cw-title').textContent=img.alt
+  get('#cw-view p').textContent=card.dataset.description
+  get('.cw-controls a').href=card.dataset.link
+  get('.cw-controls span').textContent=(idx+1)+' / '+list.length
+  if(!dlg.open)dlg.showModal()
+ }
+ cards.forEach(c=>c.onclick=()=>show(list.indexOf(c)))
+ get('#cw-view .cw-head button').onclick=()=>dlg.close()
+ all('.cw-controls button').forEach((t,i)=>t.onclick=()=>show(idx+(i?1:-1)))
+ dlg.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();show(idx+(e.key==='ArrowLeft'?-1:1))}}
+ dlg.onclick=e=>{if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()}}
+})()
+</script><script>
+(()=>{
+const t=[...document.querySelectorAll('#tools [data-tool]')],d=document.querySelector('#axlarge');
+t.forEach((el,i)=>{
+ el.addEventListener('click',()=>t.forEach(b=>b.tabIndex=b===el?0:-1));
+ el.addEventListener('keydown',e=>{
+ const k={ArrowRight:i+1,ArrowDown:i+1,ArrowLeft:i-1,ArrowUp:i-1,Home:0,End:t.length-1}[e.key];
+ if(k===undefined)return;
+ e.preventDefault();const b=t[(k+t.length)%t.length];b.focus();b.click();
+ });
+});
+document.querySelectorAll('.axshot').forEach(btn=>btn.onclick=()=>{
+ const img=btn.querySelector('img'),target=d.querySelector('img');
+ target.src=img.src;target.alt=img.alt;d.querySelector('strong').textContent=btn.querySelector('span').firstChild.data;
+ d.showModal();d.scrollTo(0,0);
+});
+})();
+</script></body>
 </html>
 
