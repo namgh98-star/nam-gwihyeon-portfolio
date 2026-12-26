@@ -1,0 +1,1050 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>남귀현 포트폴리오 · 이커머스 · 자사몰 CRM · 업무 자동화</title>
+<meta name="description" content="자사몰 CRM·프로모션 효율은 높이고 반복 업무는 줄인 이커머스·자사몰 CRM 마케터 남귀현의 포트폴리오. 친구톡 CRM·정기 프로모션·Meta 숏폼 광고·AI 운영 도구 3종.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#ffffff;
+  --soft:#f5f7fa;
+  --line:#e5e8eb;
+  --line-strong:#d4dbe3;
+  --ink:#191f28;
+  --sub:#4e5968;
+  --muted:#6b7684;
+  --brand:#3182f6;
+  --brand-dark:#1b64da;
+  --brand-soft:#edf4ff;
+  --brand-line:#c8ddff;
+  --dark-bg:#14171d;
+  --dark-card:#1d222b;
+  --dark-line:#2b3240;
+  --dark-ink:#f2f4f6;
+  --dark-sub:#adb5bd;
+  --dark-muted:#8b95a1;
+  --shadow-1:0 1px 2px rgba(15,23,42,.04),0 4px 14px rgba(15,23,42,.03);
+  --shadow-2:0 6px 24px rgba(15,23,42,.07);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none !important;animation:none !important}}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  word-break:keep-all;
+  overflow-x:clip;
+}
+.tnum{font-variant-numeric:tabular-nums}
+:is(a,button):focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:6px}
+.skip{
+  position:absolute;left:-9999px;top:0;z-index:200;
+  padding:12px 18px;background:var(--ink);color:#fff;font-size:14px;font-weight:700;text-decoration:none;border-radius:0 0 10px 0;
+}
+.skip:focus{left:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 28px}
+section[id],footer[id]{scroll-margin-top:68px}
+
+/* 0. Unified Topbar (index · detail · ax-guide 동일 규격) */
+.topbar{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{
+  max-width:1100px;margin:0 auto;padding:0 28px;
+  height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.brand{
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;
+  text-decoration:none;color:var(--ink);font-size:16px;font-weight:800;letter-spacing:-0.025em;
+  white-space:nowrap;
+}
+.brand span{font-size:13px;font-weight:500;color:var(--muted)}
+.nav{display:flex;align-items:center;gap:20px}
+.nav a{
+  display:inline-flex;align-items:center;min-height:44px;
+  font-size:14px;font-weight:600;color:var(--sub);text-decoration:none;white-space:nowrap;
+  transition:color .15s;
+}
+.nav a:hover,.nav a[aria-current="location"]{color:var(--brand-dark)}
+.nav a[aria-current="location"]{font-weight:750}
+.nav a.nav-pdf{
+  min-height:36px;padding:0 13px;border-radius:10px;
+  background:var(--brand-soft);color:var(--brand-dark);font-weight:700;font-size:13.5px;
+}
+.nav a.nav-pdf:hover{background:#dceaff;color:var(--brand-dark)}
+
+/* 1. Hero — 1-Viewport Editorial Opening + Single 4-KPI Strip */
+.hero{
+  padding:64px 0 56px;
+  background:var(--bg);
+  border-bottom:1px solid var(--line);
+}
+.hero-top{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 356px;
+  gap:40px;
+  align-items:end;
+}
+.byline{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+.byline img{
+  width:52px;height:64px;object-fit:cover;object-position:top center;
+  border-radius:12px;border:1px solid var(--line);background:var(--soft);flex:none;
+}
+.byline strong{display:block;font-size:15.5px;font-weight:800;color:var(--ink);letter-spacing:-0.015em}
+.byline span{display:block;margin-top:2px;font-size:13.5px;color:var(--muted);font-weight:500}
+.hero h1{
+  margin:0;
+  font-size:clamp(30px,3.5vw,41px);
+  font-weight:800;line-height:1.26;letter-spacing:-0.032em;
+  color:var(--ink);
+}
+.hero-lead{
+  margin:20px 0 0;max-width:610px;
+  font-size:16.5px;line-height:1.68;color:var(--sub);
+}
+.hero-acts{margin-top:28px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn-p,.btn-s{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:46px;padding:0 20px;border-radius:12px;
+  font-size:14.5px;font-weight:700;text-decoration:none;transition:background .15s,border-color .15s;
+}
+.btn-p{background:var(--brand);color:#fff}
+.btn-p:hover{background:var(--brand-dark)}
+.btn-s{background:#fff;color:var(--ink);border:1px solid var(--line-strong)}
+.btn-s:hover{background:var(--soft)}
+.hero-textlink{
+  margin-left:8px;min-height:44px;display:inline-flex;align-items:center;
+  font-size:14px;font-weight:650;color:var(--sub);text-decoration:none;
+}
+.hero-textlink:hover{color:var(--brand-dark)}
+
+.scope-box{
+  background:var(--soft);border:1px solid var(--line);border-radius:18px;
+  padding:22px 24px;
+}
+.scope-box h2{margin:0 0 14px;font-size:12.5px;font-weight:750;color:var(--muted);letter-spacing:0.01em}
+.scope-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.scope-list li{display:grid;grid-template-columns:68px 1fr;gap:10px;font-size:13.5px;line-height:1.45}
+.scope-list b{color:var(--muted);font-weight:600}
+.scope-list span{color:var(--ink);font-weight:600}
+
+.kpi-bar{
+  margin-top:44px;
+  padding-top:28px;
+  border-top:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;
+}
+.kpi-item{
+  display:block;text-decoration:none;color:inherit;
+  padding:16px 18px;border-radius:14px;border:1px solid transparent;
+  background:var(--soft);transition:border-color .15s,background .15s;
+}
+.kpi-item:hover{border-color:var(--brand-line);background:#f0f6ff}
+.kpi-item span{display:block;font-size:12.5px;font-weight:650;color:var(--sub)}
+.kpi-item strong{
+  display:block;margin-top:6px;
+  font-size:28px;font-weight:800;letter-spacing:-0.03em;color:var(--ink);line-height:1.15;
+  transition:color .15s;
+}
+.kpi-item:hover strong{color:var(--brand-dark)}
+.kpi-item small{display:block;margin-top:6px;font-size:12px;color:var(--muted);line-height:1.4}
+
+/* Shared Section Header */
+.sec-kicker{margin:0 0 8px;font-size:13px;font-weight:750;color:var(--brand-dark);letter-spacing:-0.01em}
+.sec-hd{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:24px;
+  margin-bottom:32px;
+}
+.sec-hd h2{
+  margin:0;font-size:clamp(26px,3vw,34px);font-weight:800;letter-spacing:-0.03em;line-height:1.25;color:var(--ink);
+}
+.sec-hd p{margin:8px 0 0;font-size:15px;color:var(--sub);line-height:1.55;max-width:740px}
+.sec-more{
+  display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;
+  font-size:14px;font-weight:700;color:var(--brand-dark);text-decoration:none;
+}
+.sec-more:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* 2. Section 01 · Cases (Unified 2x2 Vector Data Cards on Soft Gray Canvas) */
+.cases-sec{padding:76px 0;background:var(--soft);border-bottom:1px solid var(--line)}
+.c-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.c-card{
+  background:#fff;border:1px solid var(--line);border-radius:20px;
+  padding:26px 28px 22px;
+  display:flex;flex-direction:column;
+  text-decoration:none;color:inherit;
+  box-shadow:var(--shadow-1);
+  transition:border-color .16s,box-shadow .16s,transform .16s;
+}
+.c-card:hover{border-color:var(--brand);box-shadow:var(--shadow-2);transform:translateY(-2px)}
+.c-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12.5px;font-weight:700}
+.c-meta b{color:var(--brand-dark)}
+.c-meta span{color:var(--muted);font-weight:600;white-space:nowrap}
+
+.c-head{margin-top:12px;display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.c-kpi{font-size:28px;font-weight:800;letter-spacing:-0.035em;color:var(--ink);line-height:1.15}
+.c-kpi em{font-style:normal;color:var(--brand-dark)}
+.c-subbadge{
+  font-size:12px;font-weight:700;color:var(--brand-dark);
+  background:var(--brand-soft);padding:4px 10px;border-radius:999px;white-space:nowrap;
+}
+.c-title{
+  margin:10px 0 0;font-size:18px;font-weight:750;letter-spacing:-0.02em;line-height:1.38;color:var(--ink);
+}
+
+.c-viz{
+  margin-top:18px;padding:16px 18px;
+  background:var(--soft);border:1px solid var(--line);border-radius:14px;
+  min-height:112px;display:flex;flex-direction:column;justify-content:center;gap:10px;
+}
+.v-row{
+  display:grid;grid-template-columns:108px 1fr 56px;align-items:center;gap:10px;
+  font-size:12.5px;color:var(--sub);
+}
+.v-row span{white-space:nowrap;font-weight:600}
+.v-tr{height:10px;border-radius:999px;background:#e2e7ee;overflow:hidden}
+.v-tr i{display:block;height:100%;border-radius:999px;background:#b7c2d0}
+.v-row b{text-align:right;font-weight:700;color:var(--sub)}
+.v-row.hi span{color:var(--ink);font-weight:750}
+.v-row.hi .v-tr i{background:var(--brand)}
+.v-row.hi b{color:var(--brand-dark);font-weight:800}
+
+.v-step{display:grid;grid-template-columns:auto 1fr auto 1fr auto;align-items:center;gap:8px}
+.v-node{font-size:12.5px;font-weight:650;color:var(--sub);white-space:nowrap}
+.v-node.hi{
+  padding:4px 10px;border-radius:999px;background:var(--brand);color:#fff;font-size:12px;font-weight:750;
+}
+.v-seg{height:2px;background:#d3dce6;border-radius:2px}
+.v-seg.on{background:var(--brand)}
+
+.v-foot{
+  padding-top:8px;border-top:1px dashed #d7dfe9;
+  font-size:12px;color:var(--sub);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;
+}
+.v-foot strong{color:var(--ink);font-weight:700}
+
+.c-desc{margin:14px 0 10px;font-size:14px;line-height:1.58;color:var(--sub)}
+.c-role{margin:0 0 14px;display:flex;align-items:baseline;gap:8px;font-size:12.5px;line-height:1.45;color:var(--sub)}
+.c-role b{flex:none;font-size:11.5px;font-weight:750;color:var(--brand-dark);background:var(--brand-soft);padding:2px 7px;border-radius:6px}
+.c-role span{min-width:0;color:var(--ink);font-weight:550}
+.c-ft{
+  margin-top:auto;padding-top:14px;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  font-size:13px;
+}
+.c-ft small{color:var(--muted);font-size:12px}
+.c-ft span{color:var(--brand-dark);font-weight:750;white-space:nowrap}
+
+.extra-box{
+  margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 26px;
+}
+.extra-hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.extra-hd h3{margin:0;font-size:15.5px;font-weight:800;color:var(--ink)}
+.extra-hd span{font-size:12.5px;color:var(--muted)}
+.extra-list{list-style:none;margin:0;padding:0}
+.extra-list li{
+  display:grid;grid-template-columns:210px 145px 1fr;gap:10px 18px;align-items:baseline;
+  padding:11px 0;border-top:1px solid var(--line);font-size:13.5px;line-height:1.5;
+}
+.extra-list b{color:var(--ink);font-weight:700}
+.extra-list em{font-style:normal;font-weight:750;color:var(--brand-dark)}
+.extra-list span{color:var(--sub)}
+
+/* 3. Section 02 · AI Tools (Sole Large Visual Screenshot Anchor) */
+.tools-sec{padding:76px 0;background:var(--bg);border-bottom:1px solid var(--line)}
+.tools-shell{
+  display:grid;grid-template-columns:290px minmax(0,1fr);gap:24px;align-items:stretch;
+}
+.tool-tabs{display:flex;flex-direction:column;gap:10px}
+.tool-tab{
+  text-align:left;cursor:pointer;border:1px solid var(--line);background:var(--soft);
+  border-radius:16px;padding:18px 20px;font-family:inherit;
+  transition:border-color .15s,background .15s,box-shadow .15s;
+}
+.tool-tab:hover{border-color:var(--line-strong)}
+.tool-tab.on{background:#fff;border-color:var(--brand);box-shadow:var(--shadow-1)}
+.tt-k{display:block;font-size:12px;font-weight:750;color:var(--brand-dark)}
+.tt-t{display:block;margin-top:5px;font-size:15.5px;font-weight:800;color:var(--ink);letter-spacing:-0.015em}
+.tt-s{display:block;margin-top:4px;font-size:12.5px;color:var(--sub);line-height:1.45}
+
+.tool-stage{
+  background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:24px;
+}
+.tool-panel{display:none;flex-direction:column}
+.tool-panel.on{display:flex}
+.tp-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.tp-head h3{margin:0;font-size:18px;font-weight:800;color:var(--ink);letter-spacing:-0.02em}
+.tp-head span{font-size:12.5px;font-weight:650;color:var(--muted)}
+.tp-shot{
+  aspect-ratio:1440/633;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;
+}
+.tp-shot img{width:100%;height:100%;object-fit:contain;display:block}
+.tp-cap{margin:8px 0 0;font-size:12px;color:var(--muted)}
+.tp-grid{margin-top:16px;display:grid;grid-template-columns:1fr 1fr 150px;gap:12px}
+.tp-box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+.tp-box small{display:block;font-size:12px;font-weight:700;color:var(--muted)}
+.tp-box p{margin:4px 0 0;font-size:13px;line-height:1.48;color:var(--sub)}
+.tp-box.after{border-color:var(--brand-line);background:var(--brand-soft)}
+.tp-box.after small{color:var(--brand-dark)}
+.tp-box.after p{color:var(--ink);font-weight:600}
+.tp-metric{
+  background:var(--ink);color:#fff;border-radius:12px;padding:13px 15px;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.tp-metric b{font-size:24px;font-weight:800;letter-spacing:-0.03em;line-height:1.1}
+.tp-metric span{margin-top:4px;font-size:12px;color:#b8c2d0}
+.try-flow{
+  margin-top:14px;align-self:flex-start;min-height:44px;display:inline-flex;align-items:center;
+  font-size:14px;font-weight:750;color:var(--brand-dark);text-decoration:none;
+}
+.try-flow:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* 4. Section 03 · Compact Dark Principles Band */
+.dark-band{padding:56px 0;background:var(--dark-bg);color:var(--dark-ink)}
+.dark-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:28px;flex-wrap:wrap}
+.dark-hd .sec-kicker{color:#6ea8fe}
+.dark-hd h2{margin:0;font-size:clamp(22px,2.5vw,28px);font-weight:800;letter-spacing:-0.025em;color:#fff}
+.dark-hd p{margin:0;font-size:14px;color:var(--dark-muted)}
+.rules-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.r-card{background:var(--dark-card);border:1px solid var(--dark-line);border-radius:16px;padding:22px 24px}
+.r-card b{display:block;font-size:12px;font-weight:750;color:#6ea8fe;letter-spacing:0.02em}
+.r-card h3{margin:8px 0 0;font-size:16.5px;font-weight:750;color:#fff;line-height:1.35}
+.r-card p{margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--dark-sub)}
+
+/* 5. Section 04 · Static Career List + Approved Dubeom 2-Col Skills Rail */
+.career-sec{padding:76px 0;background:var(--soft);border-bottom:1px solid var(--line)}
+.exp-card{
+  background:#fff;border:1px solid var(--line);border-radius:20px;padding:8px 28px;
+  box-shadow:var(--shadow-1);
+}
+.exp-row{
+  display:grid;grid-template-columns:152px minmax(0,1fr);gap:14px 24px;
+  padding:22px 0;border-top:1px solid var(--line);align-items:baseline;
+}
+.exp-row:first-child{border-top:0}
+.exp-time{font-size:13.5px;font-weight:650;color:var(--muted)}
+.exp-main-hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.exp-main-hd strong{font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-0.02em}
+.exp-main-hd span{font-size:13.5px;font-weight:600;color:var(--muted)}
+.exp-main-hd .now-tag{
+  font-size:12px;font-weight:750;color:var(--brand-dark);background:var(--brand-soft);
+  padding:2px 8px;border-radius:999px;
+}
+.exp-desc{margin:8px 0 0;font-size:14px;line-height:1.62;color:var(--sub)}
+
+.sk-dubeom{
+  margin-top:22px;padding:30px 34px;border-radius:20px;
+  border:1px solid var(--line);background:#fff;box-shadow:var(--shadow-1);
+  display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px 44px;align-items:start;
+}
+.sk-rail-h{margin:0 0 14px;font-size:20px;font-weight:800;letter-spacing:-0.025em;color:var(--ink)}
+.sk-tabs{display:grid;gap:4px;border-left:1px solid var(--line)}
+.sk-tabs button{
+  position:relative;border:0;background:transparent;text-align:left;min-height:44px;
+  display:flex;align-items:center;gap:10px;padding:8px 10px 8px 18px;
+  font-family:inherit;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;
+  transition:color .15s;
+}
+.sk-tabs button:hover{color:var(--ink)}
+.sk-tabs button.on{color:var(--ink);font-weight:750}
+.sk-tabs button.on::before{
+  content:"";position:absolute;left:-1.5px;top:8px;bottom:8px;width:2.5px;border-radius:99px;background:var(--brand);
+}
+.sk-tabs button svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sk-tabs button .lbl-m{display:none}
+.sk-rail-note{margin:16px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted)}
+
+.sk-pane{min-width:0}
+.sk-eyebrow{display:block;font-size:12.5px;font-weight:750;color:var(--brand-dark)}
+.sk-h{margin:6px 0 0;font-size:21px;font-weight:800;letter-spacing:-0.025em;color:var(--ink)}
+.sk-desc{margin:8px 0 0;font-size:14px;line-height:1.62;color:var(--sub);max-width:640px}
+.sk-pills{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
+.sk-pills li{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:9px;
+  border:1px solid var(--line);background:#f8fafc;font-size:12.5px;font-weight:600;color:#334155;
+}
+.sk-pills li.core{border-color:var(--brand-line);background:var(--brand-soft);color:var(--brand-dark)}
+.sk-pills li.core i{width:6px;height:6px;border-radius:50%;background:var(--brand);display:inline-block}
+.sk-proofs{margin-top:18px;border-top:1px solid var(--line)}
+.sk-row{
+  display:grid;grid-template-columns:38px 1fr 18px;align-items:center;gap:14px;
+  padding:12px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;
+  transition:background .15s;
+}
+.sk-row:hover{background:#f8fafc}
+.sk-badge{
+  width:36px;height:36px;border-radius:10px;background:var(--soft);color:var(--brand-dark);
+  display:grid;place-items:center;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;
+}
+.sk-rt{min-width:0}
+.sk-rt small{display:block;font-size:12px;font-weight:650;color:var(--brand-dark)}
+.sk-rt strong{display:block;margin-top:1px;font-size:14px;font-weight:700;color:var(--ink);line-height:1.4}
+.sk-arr{font-size:15px;color:var(--muted);text-align:right;font-weight:600}
+.sk-row:hover .sk-arr{color:var(--brand-dark)}
+
+.edu-bar{
+  margin-top:18px;padding:18px 24px;border-radius:16px;border:1px solid var(--line);background:#fff;
+  display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px 28px;
+  font-size:13.5px;color:var(--sub);line-height:1.55;
+}
+.edu-bar b{color:var(--ink);margin-right:8px}
+
+/* 6. Compact Dark Closing Footer */
+.closing{padding:64px 0 42px;background:var(--dark-bg);color:var(--dark-ink)}
+.cl-grid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:44px;align-items:start}
+.cl-name{margin:0;font-size:20px;font-weight:800;color:#fff}
+.cl-role{margin:4px 0 0;font-size:13.5px;color:var(--dark-sub)}
+.cl-upd{margin:10px 0 0;font-size:12.5px;color:var(--dark-muted)}
+.cl-btns{margin-top:20px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.cl-copy,.cl-gh{
+  min-height:44px;padding:0 16px;border-radius:10px;font-family:inherit;font-size:13.5px;font-weight:700;
+  display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;
+}
+.cl-copy{background:var(--brand);color:#fff;border:0}
+.cl-copy:hover{background:var(--brand-dark)}
+.cl-gh{background:var(--dark-card);color:var(--dark-ink);border:1px solid var(--dark-line)}
+.cl-gh:hover{border-color:#6ea8fe;color:#fff}
+
+.cl-right h2{margin:0;font-size:13.5px;font-weight:700;color:#6ea8fe}
+.cl-copyline{
+  margin:10px 0 0;font-size:clamp(22px,2.6vw,28px);font-weight:800;line-height:1.38;letter-spacing:-0.025em;color:#fff;
+}
+.cl-copyline em{font-style:normal;color:#6ea8fe}
+.cl-links{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--dark-line)}
+.cl-links li a{
+  display:grid;grid-template-columns:30px 180px 1fr auto;gap:12px;align-items:center;
+  min-height:50px;padding:10px 0;border-bottom:1px solid var(--dark-line);
+  text-decoration:none;color:var(--dark-ink);font-size:13.5px;
+}
+.cl-links li a:hover b,.cl-links li a:hover .go{color:#6ea8fe}
+.cl-links i{font-style:normal;font-size:12px;font-weight:700;color:var(--dark-muted)}
+.cl-links b{font-weight:750;color:#fff;transition:color .15s}
+.cl-links span{color:var(--dark-muted);font-size:13px}
+.cl-links .go{color:#6ea8fe;font-weight:700;white-space:nowrap}
+.cl-foot{
+  margin-top:34px;padding-top:18px;border-top:1px solid var(--dark-line);
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+  font-size:12.5px;color:var(--dark-muted);
+}
+.cl-foot a{color:#adb5bd;min-height:44px;display:inline-flex;align-items:center}
+.cl-foot a:hover{color:#fff}
+
+@media(max-width:900px){
+  .hero-top,.c-grid,.tools-shell,.rules-3,.sk-dubeom,.cl-grid{grid-template-columns:1fr}
+  .kpi-bar{grid-template-columns:1fr 1fr}
+  .tp-grid{grid-template-columns:1fr}
+  .extra-list li{grid-template-columns:1fr;gap:4px}
+  .exp-row{grid-template-columns:1fr;gap:6px}
+  .cl-links li a{grid-template-columns:26px 1fr auto}
+  .cl-links li a span:not(.go){display:none}
+}
+@media(max-width:480px){
+  .wrap,.topbar-in{padding:0 18px}
+  .brand span,.topbar .nav a.hide-m{display:none}
+  .nav{gap:16px}
+  .nav a{font-size:13.5px}
+  .hero{padding:36px 0 36px}
+  .hero h1{font-size:30px}
+  .hero-lead{font-size:15px}
+  .kpi-bar{margin-top:28px;padding-top:22px;gap:10px}
+  .kpi-item{padding:14px}
+  .kpi-item strong{font-size:23px}
+  .cases-sec,.tools-sec,.career-sec{padding:48px 0}
+  .sec-hd{flex-direction:column;align-items:flex-start;gap:6px;margin-bottom:22px}
+  .c-card{padding:20px}
+  .c-kpi{font-size:24px}
+  .c-title{font-size:16.5px}
+  .c-ft{flex-direction:column;align-items:flex-start;gap:6px}
+  .sk-dubeom{padding:22px 18px}
+  .sk-tabs{border-left:0;grid-template-columns:1fr 1fr;gap:8px}
+  .sk-tabs button{border:1px solid var(--line);border-radius:10px;justify-content:center;padding:8px}
+  .sk-tabs button.on{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-dark)}
+  .sk-tabs button.on::before{display:none}
+  .sk-tabs button .lbl-d{display:none}
+  .sk-tabs button .lbl-m{display:inline}
+  .sk-rail-note{display:none}
+  .sk-row{grid-template-columns:34px 1fr 16px;gap:10px}
+  .sk-badge{width:34px;height:34px;font-size:11px}
+}
+@media(max-width:480px){.nav a.nav-pdf{min-height:40px}.c-meta{gap:6px;font-size:12px}}
+@media(max-width:410px){.c-grid{grid-template-columns:minmax(0,1fr)}.c-card,.v-step{min-width:0}.v-step{grid-template-columns:1fr 10px 1.2fr 10px 1.45fr;gap:3px}.v-node{white-space:normal;text-align:center;word-break:keep-all}.c-ft span{white-space:normal;text-align:left;word-break:keep-all}.v-node.hi{padding:5px 3px}.v-row{min-width:0;grid-template-columns:96px 1fr 48px;gap:8px;font-size:12px}}
+.exp-scope{margin:6px 0 0;font-size:13.5px;font-weight:550;color:var(--sub)}
+.exp-cols{margin-top:12px;display:grid;grid-template-columns:0.93fr 1.07fr;gap:14px 0;padding-top:12px;border-top:1px dashed var(--line)}
+.exp-cols h4{margin:0 0 7px;font-size:12px;font-weight:750;letter-spacing:-0.01em}
+.exp-role{padding-right:20px}
+.exp-role h4{color:var(--muted)}
+.exp-res{padding-left:22px;border-left:1.5px solid #dce5f0}
+.exp-res h4{color:var(--brand-dark)}
+.exp-ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.exp-ul li{position:relative;padding-left:13px;font-size:13.5px;line-height:1.48;color:var(--ink)}
+.exp-ul li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:#94a3b8}
+.exp-role .exp-ul li{color:var(--sub)}
+.exp-res .exp-ul li{color:var(--ink)}
+.exp-res .exp-ul li::before{background:var(--brand)}
+.exp-res .exp-ul li b{color:var(--brand-dark);font-weight:750}
+.exp-ul.single{margin-top:9px}
+.exp-ul.single li{color:var(--sub)}
+.nw{white-space:nowrap}
+@media(max-width:760px){.exp-cols{grid-template-columns:1fr;gap:0;margin-top:10px;padding-top:10px}.exp-role{padding-right:0}.exp-res{padding-left:0;border-left:0;margin-top:12px;padding-top:12px;border-top:1px solid #e2e8f0}.exp-row{padding:18px 0}.exp-main-hd{gap:6px}.exp-main-hd strong{font-size:16px}.exp-main-hd span{font-size:12.5px}.exp-main-hd .now-tag{font-size:11.5px;padding:2px 7px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#top">본문으로 건너뛰기</a>
+
+<header class="topbar" aria-label="상단 탐색">
+  <div class="topbar-in">
+    <a class="brand" href="#top">남귀현 <span>자사몰 · CRM · 자동화</span></a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#cases">사례</a>
+      <a href="#tools" class="hide-m">자동화</a>
+      <a href="#career">경력</a>
+      <a href="deck.html" class="hide-m">10장 덱</a>
+      <a href="#contact" class="hide-m">연락처</a>
+      <a href="assets/nam-gwihyeon-portfolio.pdf" class="nav-pdf" download>PDF ↓</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- 1. HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <div class="byline">
+          <img src="assets/profile.jpg" alt="남귀현" width="52" height="64">
+          <div>
+            <strong>남귀현</strong>
+            <span>이커머스 · 자사몰 CRM 마케터</span>
+          </div>
+        </div>
+        <h1>자사몰 CRM·프로모션 효율은 높이고,<br>반복 업무는 줄였습니다.</h1>
+        <p class="hero-lead">
+          주얼리(wbL)·마사지기(비브아) 자사몰에서 친구톡 CRM과 정기 프로모션, Meta 숏폼 광고를 운영했습니다.<br>
+          발송 전에는 최근 구매 이력을, 할인 전에는 원가율을 먼저 확인했고 반복 집계·검수는 사내 운영 도구 3종으로 자동화했습니다.
+        </p>
+        <div class="hero-acts">
+          <a class="btn-p" href="#cases">대표 사례 보기</a>
+          <a class="btn-s" href="assets/nam-gwihyeon-portfolio.pdf" download>10장 PDF 내려받기 ↓</a>
+          <a class="hero-textlink" href="#career">경력 · 실무 역량 →</a>
+        </div>
+      </div>
+
+      <aside class="scope-box" aria-label="담당 범위 요약">
+        <h2>실무 범위 한눈에 보기</h2>
+        <ul class="scope-list">
+          <li><b>총 경력</b><span>약 2년 (2024.04–2026.12 · 인턴 포함)</span></li>
+          <li><b>최근 경력</b><span>더블유아일랜드 (계약직 · 계약 만료)</span></li>
+          <li><b>운영 규모</b><span>회당 매출 1억 원대 정기 프로모션</span></li>
+          <li><b>주요 채널</b><span>친구톡 CRM · 카페24 · Meta 숏폼</span></li>
+          <li><b>자동화</b><span>사내 운영 도구 3종 · 팀 실사용</span></li>
+        </ul>
+      </aside>
+    </div>
+
+    <div class="kpi-bar tnum" aria-label="핵심 성과 4건">
+      <a class="kpi-item" href="cases/crm.html">
+        <span>선별 친구톡 ROAS</span>
+        <strong>1.9배</strong>
+        <small>164.2% → 312.2% · 회당 평균 -73%</small>
+      </a>
+      <a class="kpi-item" href="cases/promo.html">
+        <span>기획전 쿠폰 사용률</span>
+        <strong>2.4배</strong>
+        <small>5.7% → 13.8% (개편 전·후 각 3건)</small>
+      </a>
+      <a class="kpi-item" href="cases/meta.html">
+        <span>Meta 숏폼 6종 합산</span>
+        <strong>327.8%</strong>
+        <small>카페24 라스트클릭 165.8% 분리 확인</small>
+      </a>
+      <a class="kpi-item" href="#tools">
+        <span>AI 사내 운영 도구</span>
+        <strong>3종 사내 사용</strong>
+        <small>4개 매체 캠페인 371개 통합</small>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 2. SECTION 01 · CASES -->
+<section class="cases-sec" id="cases">
+  <div class="wrap">
+    <p class="sec-kicker">01 · 대표 사례</p>
+    <div class="sec-hd">
+      <div>
+        <h2>대표 사례 4건</h2>
+        <p>핵심 성과와 판단 근거를 같은 구조로 정리했습니다. 카드를 누르면 비교표·실제 증빙·기준과 한계로 이어집니다.</p>
+      </div>
+      <a class="sec-more" href="detail.html">전체 사례 상세 보기 →</a>
+    </div>
+
+    <div class="c-grid">
+      <!-- Case 01 -->
+      <a class="c-card" id="case-01" href="cases/crm.html">
+        <div class="c-meta"><b>CASE 01 · 친구톡 CRM</b><span>더블유아일랜드 · 2025.12–2026.12</span></div>
+        <div class="c-head tnum">
+          <strong class="c-kpi">ROAS <em>1.9배</em></strong>
+          <span class="c-subbadge">회당 평균 -73%</span>
+        </div>
+        <h3 class="c-title">회당 발송량은 73% 줄이고, ROAS는 1.9배로 높였습니다</h3>
+        <div class="c-viz tnum">
+          <div class="v-row"><span>전체 발송 (19건)</span><div class="v-tr"><i style="width:53%"></i></div><b>164.2%</b></div>
+          <div class="v-row hi"><span>선별 발송 (31건)</span><div class="v-tr"><i style="width:100%"></i></div><b>312.2%</b></div>
+          <div class="v-foot"><span>행동 조건 기록 12건 <strong>364.2%</strong></span><span>발송비 비중 <strong>60.9% → 32.0%</strong></span></div>
+        </div>
+        <p class="c-desc">최근 구매한 고객을 빼고 관심을 보인 고객 중심으로 선별해 발송했습니다.<br>마감·할인·버튼 3단 친구톡은 사내 기본 템플릿으로 적용됐습니다.</p>
+        <p class="c-role"><b>담당</b><span>발송 대상 설계 · 친구톡 카피·3단 레이아웃 · 카페24 UTM 검증</span></p>
+        <div class="c-ft"><small>2026 순수 친구톡 50건 비교 (중간 구간 3건 제외)</small><span>성과표 · 3단 소재 캡처 보기 →</span></div>
+      </a>
+
+      <!-- Case 02 -->
+      <a class="c-card" id="case-02" href="cases/promo.html">
+        <div class="c-meta"><b>CASE 02 · 자사몰 프로모션</b><span>더블유아일랜드 · 격주 · 회당 1억 원대</span></div>
+        <div class="c-head tnum">
+          <strong class="c-kpi">사용률 <em>2.4배</em></strong>
+          <span class="c-subbadge">3일 만에 전월 80%</span>
+        </div>
+        <h3 class="c-title">쿠폰을 늘리는 대신 적용 상품과 받는 위치를 바꿨습니다</h3>
+        <div class="c-viz tnum">
+          <div class="v-row"><span>개편 전 3건</span><div class="v-tr"><i style="width:41%"></i></div><b>5.7%</b></div>
+          <div class="v-row hi"><span>개편 후 3건</span><div class="v-tr"><i style="width:100%"></i></div><b>13.8%</b></div>
+          <div class="v-foot"><span>대표 행사 썸머 블프 <strong>15.0%</strong></span><span>월매출 상위 10위 <strong>할인 제외</strong></span></div>
+        </div>
+        <p class="c-desc">원가율은 할인 폭을 정하는 기준으로, 상품 선별과 발급 위치는 사용률을 바꾸는 요인으로 나눠 운영했습니다.<br>카테고리 상단 ‘쿠폰 모두받기’로 오픈 3일 만에 전월 다운로드의 80%를 모았습니다.</p>
+        <p class="c-role"><b>담당</b><span>상품 선별 · 원가율 검산 · 온사이트 발급 동선 · 유관 팀 조율</span></p>
+        <div class="c-ft"><small>카페24 사용 ÷ 발급 (매출 증가 지표 아님)</small><span>동선 도식 · 협업 4줄 보기 →</span></div>
+      </a>
+
+      <!-- Case 03 -->
+      <a class="c-card" id="case-03" href="cases/meta.html">
+        <div class="c-meta"><b>CASE 03 · Meta 숏폼 광고</b><span>더블유아일랜드 · 2026.08–11 · 단독</span></div>
+        <div class="c-head tnum">
+          <strong class="c-kpi">합산 <em>327.8%</em></strong>
+          <span class="c-subbadge">라스트클릭 165.8%</span>
+        </div>
+        <h3 class="c-title">클릭률 1위 대신 ROAS가 높은 소재를 유지했습니다</h3>
+        <div class="c-viz tnum">
+          <div class="v-row hi"><span>소재 1 (유지)</span><div class="v-tr"><i style="width:100%"></i></div><b>488.2%</b></div>
+          <div class="v-row"><span>소재 3 (CTR 1위)</span><div class="v-tr"><i style="width:48%"></i></div><b>232.1%</b></div>
+          <div class="v-foot"><span>클릭률은 소재 3 <strong>(5.1%)</strong></span><span>ROAS는 소재 1 <strong>(488.2% · CTR 3.8%)</strong></span></div>
+        </div>
+        <p class="c-desc">최소 재고를 넘는 SKU만 9:16 숏폼 6종으로 편집해 소규모 테스트 예산으로 집행했습니다.<br>클릭률 1위 대신 Meta 전환과 라스트클릭이 함께 확인된 소재를 유지했습니다.</p>
+        <p class="c-role"><b>담당</b><span>상품·재고 선별 · 숏폼 6종 편집 · Meta 단독 집행·검증</span></p>
+        <div class="c-ft"><small>Meta 전환·카페24 라스트클릭 분리 표기</small><span>소재 3종 비교 · 검증 화면 →</span></div>
+      </a>
+
+      <!-- Case 04 -->
+      <a class="c-card" id="case-04" href="cases/partner.html">
+        <div class="c-meta"><b>CASE 04 · 비용 협상 · 시딩</b><span>더블유아일랜드 · 닥터스텍 · 보조 사례</span></div>
+        <div class="c-head tnum">
+          <strong class="c-kpi">고정비 <em>0원</em> · 13채널</strong>
+          <span class="c-subbadge">무상 릴스 18/19건</span>
+        </div>
+        <h3 class="c-title">월 고정비를 0원으로 낮추고, 유튜브 13채널 협찬을 진행했습니다</h3>
+        <div class="c-viz tnum">
+          <div class="v-step">
+            <span class="v-node">기존 계약</span>
+            <span class="v-seg on"></span>
+            <span class="v-node">1차 50% 인하</span>
+            <span class="v-seg on"></span>
+            <span class="v-node hi">2차 전액 면제 (0원)</span>
+          </div>
+          <div class="v-foot"><span>인스타 릴스 <strong>18/19건 (18.2만 회)</strong></span><span>스포츠 유튜브 <strong>13채널 무상</strong></span></div>
+        </div>
+        <p class="c-desc">예산 근거와 실무 신뢰로 외부 솔루션사 월 고정비 전액 면제를 합의했습니다.<br>부담을 낮춘 1:1 소통으로 뷰티 릴스 18건과 스포츠 유튜브 13채널 무상 협찬을 마쳤습니다.</p>
+        <p class="c-role"><b>담당</b><span>외부 솔루션사 2단계 재계약 협의 · 인플루언서 1:1 섭외·관리</span></p>
+        <div class="c-ft"><small>업체명·실금액 비공개 · 발송비 별도 과금</small><span>협상 내용 · 실제 DM 증빙 →</span></div>
+      </a>
+    </div>
+
+    <div class="extra-box">
+      <div class="extra-hd"><h3>추가 실무 경험</h3><span>현장 대응 · 채널 정비 3건</span></div>
+      <ul class="extra-list tnum">
+        <li><b>올리브영 세일 가이드 수정</b><em>47분 만에 재승인</em><span>더블유아일랜드 · 지정 지점 방문 반려 건을 거주지 근처 자율 방문으로 당일 수정</span></li>
+        <li><b>자사몰(비브아) 상품 페이지 정비</b><em>287건 → 65건</em><span>더블유아일랜드 · 종료된 공구·협찬, 테스트 페이지, 중복 상품 정리</span></li>
+        <li><b>네이버 플레이스 키워드 재편</b><em>월 유입 223 → 622회</em><span>닥터스텍 · 검색 키워드 재구성 후 2개월간 월 유입 변화 확인</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 3. SECTION 02 · AI AUTOMATION TOOLS -->
+<section class="tools-sec" id="tools">
+  <div class="wrap">
+    <p class="sec-kicker">02 · AI 활용 업무 자동화</p>
+    <div class="sec-hd">
+      <div>
+        <h2>수기 집계와 반복 검산을<br>사내 운영 도구 3종으로 자동화했습니다</h2>
+        <p>반복되는 집계·검산·시트 정리는 AI와 API로 묶고, 마케터는 판단에 집중할 수 있게 정리했습니다.</p>
+      </div>
+      <a class="sec-more" href="ax-guide.html">예시 데이터로 체험하기 →</a>
+    </div>
+
+    <div class="tools-shell">
+      <div class="tool-tabs" role="tablist" aria-label="운영 도구 3종 선택">
+        <button class="tool-tab on" type="button" role="tab" aria-selected="true" data-tool="0">
+          <span class="tt-k">도구 01 · CRM 성과 대시보드</span>
+          <span class="tt-t">4개 매체 통합 · 371개 캠페인</span>
+          <span class="tt-s">외부 발송 솔루션·카카오·앱푸시 집계 통합</span>
+        </button>
+        <button class="tool-tab" type="button" role="tab" aria-selected="false" data-tool="1">
+          <span class="tt-k">도구 02 · 프로모션 운영 대시보드</span>
+          <span class="tt-t">원가 검산 · 쿠폰 API · 사전 점검</span>
+          <span class="tt-s">경영진 포함 3명 실사용 · 랜딩 쿠폰 11/17건 식별</span>
+        </button>
+        <button class="tool-tab" type="button" role="tab" aria-selected="false" data-tool="2">
+          <span class="tt-k">도구 03 · PPL 관리 대시보드</span>
+          <span class="tt-t">시트 8개 통합 · 유료 툴 해지</span>
+          <span class="tt-s">Apps Script + Gmail 연동 · 협업 53건 추적</span>
+        </button>
+      </div>
+
+      <div class="tool-stage">
+        <div class="tool-panel on" data-panel="0">
+          <div class="tp-head">
+            <h3>CRM 성과 통합 대시보드</h3>
+            <span>외부 솔루션 API 연동 협의 · 사내 실사용</span>
+          </div>
+          <div class="tp-shot"><img src="assets/ax/demo-v3-1.png" alt="CRM 성과 통합 대시보드 예시 데이터 화면" loading="lazy"></div>
+          <p class="tp-cap">※ 예시 데이터로 재현한 UX 화면 · 발송비 차감 매출 기준으로 고효율 세그먼트를 정렬합니다.</p>
+          <div class="tp-grid">
+            <div class="tp-box"><small>개선 전</small><p>4개 관리자 화면을 매번 따로 열어 수기 집계</p></div>
+            <div class="tp-box after"><small>개선 후</small><p>한 화면에서 371개 캠페인 자동 판정 · 발송비 차감 매출 순 정렬</p></div>
+            <div class="tp-metric tnum"><b>371개</b><span>4개 매체 성과 통합</span></div>
+          </div>
+          <a class="try-flow" href="ax-guide.html#ax-01">예시 데이터로 체험하기 →</a>
+        </div>
+
+        <div class="tool-panel" data-panel="1">
+          <div class="tp-head">
+            <h3>프로모션 운영 대시보드</h3>
+            <span>경영진 포함 3명 실사용 · 추석 앵콜 재적용</span>
+          </div>
+          <div class="tp-shot"><img src="assets/ax/demo-v3-2.png" alt="프로모션 운영 대시보드 예시 데이터 화면" decoding="async"></div>
+          <p class="tp-cap">※ 예시 데이터로 재현한 UX 화면 · 사전 랜딩 쿠폰 점검 기능으로 수정 대상을 식별합니다.</p>
+          <div class="tp-grid">
+            <div class="tp-box"><small>개선 전</small><p>엑셀 수기 원가 검산 · 쿠폰 수동 등록 · 오픈 후 오류 발견</p></div>
+            <div class="tp-box after"><small>개선 후</small><p>원가 필터 · 쿠폰 3종 API 등록 · 오픈 전 17건 중 수정 필요 11건 식별</p></div>
+            <div class="tp-metric tnum"><b>11 / 17건</b><span>사전 점검 식별</span></div>
+          </div>
+          <a class="try-flow" href="ax-guide.html#ax-02">예시 데이터로 체험하기 →</a>
+        </div>
+
+        <div class="tool-panel" data-panel="2">
+          <div class="tp-head">
+            <h3>PPL 관리 대시보드</h3>
+            <span>Apps Script · Gmail API · 팀 실사용</span>
+          </div>
+          <div class="tp-shot"><img src="assets/ax/demo-v3-3.png" alt="PPL 관리 대시보드 예시 데이터 화면" decoding="async"></div>
+          <p class="tp-cap">※ 예시 데이터로 재현한 UX 화면 · 흩어진 시트 8개를 통합하고 Gmail 직접 연동으로 유료 메일 툴을 해지했습니다.</p>
+          <div class="tp-grid">
+            <div class="tp-box"><small>개선 전</small><p>브랜드·채널별로 흩어진 스프레드시트 8개와 유료 웹훅 메일 툴 병행</p></div>
+            <div class="tp-box after"><small>개선 후</small><p>단일 화면으로 협업 53건 통합 · Gmail 직접 연동으로 유료 메일 도구 해지</p></div>
+            <div class="tp-metric tnum"><b>8 → 1</b><span>시트 통합 · 툴 해지</span></div>
+          </div>
+          <a class="try-flow" href="ax-guide.html#ax-03">예시 데이터로 체험하기 →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. SECTION 03 · CAREER + APPROVED DUBEOM SKILLS RAIL -->
+<section class="career-sec" id="career">
+  <div class="wrap">
+    <p class="sec-kicker">03 · 경력 · 실무 역량</p>
+    <div class="sec-hd">
+      <div>
+        <h2>경력 및 실무 역량</h2>
+        <p>주문·재고·CS 현장에서 출발해 자사몰 CRM·프로모션·광고·업무 자동화까지 범위를 넓혀 왔습니다.</p>
+      </div>
+      <a class="sec-more" href="deck.html">10장 슬라이드 요약 보기 →</a>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-row">
+        <div class="exp-time tnum">2025.12 – 2026.12</div>
+        <div>
+          <div class="exp-main-hd"><strong>더블유아일랜드</strong><span>글로벌커머스팀 · 마케터 (계약직 · 계약 만료)</span><span class="now-tag">최근 경력</span></div>
+          <p class="exp-scope">주얼리(wbL)·마사지기(비브아) 자사몰 · 격주 회당 매출 1억 원대 정기 프로모션</p>
+          <div class="exp-cols">
+            <div class="exp-role">
+              <h4>주요 역할</h4>
+              <ul class="exp-ul">
+                <li>선별 친구톡 설계 · 회원가입·장바구니·쿠폰 만료 상시 메시지 운영</li>
+                <li>기획전 적용 상품 선별 · 원가율 검산 · 쿠폰 발급 동선 운영</li>
+                <li>재고 검증 기반 Meta 숏폼 6종 기획·편집 · 단독 집행</li>
+                <li>외부 솔루션사 재계약 · 월 고정비 조건 협의</li>
+                <li>CRM 집계 · 쿠폰 점검 · PPL 관리 <span class="nw">AI 운영 도구 3종 적용</span></li>
+              </ul>
+            </div>
+            <div class="exp-res">
+              <h4>주요 성과</h4>
+              <ul class="exp-ul tnum">
+                <li>선별 친구톡 ROAS <b>164.2% → 312.2% (1.9배 · <span class="nw">회당 평균 -73%</span>)</b></li>
+                <li>기획전 쿠폰 사용률 <b>5.7% → 13.8% (2.4배)</b></li>
+                <li>Meta 숏폼 6종 합산 ROAS <b>327.8%</b> (라스트클릭 165.8%)</li>
+                <li>외부 솔루션사 <b>월 고정비 전액 면제 (0원)</b></li>
+                <li><b>유료 메일 도구 해지</b> · 4개 매체 <b>캠페인 371개 통합</b></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="exp-row">
+        <div class="exp-time tnum">2025.04 – 2025.07</div>
+        <div>
+          <div class="exp-main-hd"><strong>닥터스텍</strong><span>마케팅팀 · 인턴</span></div>
+          <p class="exp-scope">뷰티·쿨링 디바이스 무상 협업 · 네이버 플레이스</p>
+          <div class="exp-cols">
+            <div class="exp-role">
+              <h4>주요 역할</h4>
+              <ul class="exp-ul">
+                <li>뷰티 인플루언서 60명 제안 · 배송·게시 추적</li>
+                <li>스포츠 유튜브 채널 발굴 · 무상 협찬 운영</li>
+                <li>네이버 플레이스 검색 키워드 재구성</li>
+              </ul>
+            </div>
+            <div class="exp-res">
+              <h4>주요 성과</h4>
+              <ul class="exp-ul tnum">
+                <li>인플루언서 19명 중 릴스 <b>18건 게시 (94.7% · 18.2만 회)</b></li>
+                <li>스포츠 유튜브 <b>13채널 무상 협찬</b> (6편 4.9만 회)</li>
+                <li>네이버 플레이스 월 유입 <b>223 → 622회</b></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="exp-row">
+        <div class="exp-time tnum">2024.08 – 2025.01</div>
+        <div>
+          <div class="exp-main-hd"><strong>조인메디칼</strong><span>영업지원팀</span></div>
+          <ul class="exp-ul single">
+            <li>카페24·고도몰·B2B 주문 처리 · 고객 CS 응대</li>
+            <li>이카운트 재고 관리 · 3PL 물류 출고 진행</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exp-row">
+        <div class="exp-time tnum">2024.04 – 2024.08</div>
+        <div>
+          <div class="exp-main-hd"><strong>노블컴퍼니</strong><span>채널팀 · 인턴</span></div>
+          <ul class="exp-ul single">
+            <li>브랜드 공식 인스타그램 콘텐츠 기획·운영</li>
+            <li>체험단 모집 · 참여 일정 및 게시 관리</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="sk-dubeom" id="skills-rail">
+      <div class="sk-rail">
+        <p class="sk-rail-h">실무 역량</p>
+        <div class="sk-tabs" role="tablist" aria-label="실무 역량 영역">
+          <button type="button" class="on" role="tab" aria-selected="true" data-skill="0">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M3 21a8 8 0 0 1 16 0"/></svg>
+            <span class="lbl-d">CRM · 리텐션</span><span class="lbl-m">CRM</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-skill="1">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18l-1 13H4L3 8M8 10V6a4 4 0 0 1 8 0v4"/></svg>
+            <span class="lbl-d">자사몰 · 프로모션</span><span class="lbl-m">프로모션</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-skill="2">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 16v-5M12 16V4M18 16V8"/></svg>
+            <span class="lbl-d">퍼포먼스 · 협업</span><span class="lbl-m">광고·협업</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-skill="3">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>
+            <span class="lbl-d">AI 업무 자동화</span><span class="lbl-m">AI 자동화</span>
+          </button>
+        </div>
+        <p class="sk-rail-note">업무별로 사용한 도구와<br>성과를 확인할 수 있습니다.</p>
+      </div>
+      <div class="sk-pane" id="sk-pane" aria-live="polite"></div>
+    </div>
+
+    <div class="edu-bar">
+      <div><b>학력 · 교육</b>한국방송통신대학교 미디어영상학과 (2023.03–2027.02 졸업예정 · 재직 중 원격 병행) · 서울동부기술교육원 디자인 과정 수료(2023.09–2024.02)</div>
+      <div><b>자격</b>GAIQ · GTQ 포토샵 1급 · 컴퓨터활용능력 2급</div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. CLOSING -->
+<footer class="closing" id="contact">
+  <div class="wrap">
+    <div class="cl-grid">
+      <div>
+        <p class="cl-name">남귀현</p>
+        <p class="cl-role">이커머스 · 자사몰 CRM 마케터</p>
+        <p class="cl-upd">최종 업데이트 2026.12</p>
+        <div class="cl-btns">
+          <button class="cl-copy" type="button" data-copy-email>namgh98@naver.com 복사</button>
+          <a class="cl-gh" href="https://github.com/namgh98-star" target="_blank" rel="noopener">github.com/namgh98-star ↗</a>
+        </div>
+      </div>
+      <div class="cl-right">
+        <h2>끝까지 읽어 주셔서 감사합니다</h2>
+        <p class="cl-copyline">숫자로 꼼꼼히 확인하고, 함께 일하는<br><em>동료의 수고까지 줄이는 구성원</em>이 되겠습니다.</p>
+        <ol class="cl-links">
+          <li><a href="detail.html"><i class="tnum">01</i><b>대표 사례 4건 · 심층 증빙</b><span>비교표 · 실제 캡처 · 기준과 한계</span><span class="go">사례 보기 →</span></a></li>
+          <li><a href="assets/nam-gwihyeon-portfolio.pdf" download><i class="tnum">02</i><b>10장 요약 PDF 내려받기</b><span>이력서 첨부 · 오프라인 검토용</span><span class="go">PDF 받기 ↓</span></a></li>
+          <li><a href="deck.html"><i class="tnum">03</i><b>10장 가로 슬라이드 덱</b><span>키보드·마우스로 10장 빠르게 보기</span><span class="go">슬라이드 보기 →</span></a></li>
+          <li><a href="ax-guide.html"><i class="tnum">04</i><b>AI 운영 도구 3종 체험</b><span>CRM · 프로모션 · PPL 인터랙티브 목업</span><span class="go">체험하기 →</span></a></li>
+        </ol>
+      </div>
+    </div>
+    <div class="cl-foot">
+      <span style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap">남귀현 포트폴리오 · D2C 자사몰 프로모션 · CRM · 업무 자동화 <a href="ai.html">Markdown 요약본 ↗</a></span>
+      <span>namgh98-star.github.io/nam-gwihyeon-portfolio</span>
+    </div>
+  </div>
+</footer>
+
+</main>
+
+<script>
+(function(){
+  // 1. AI Tools 3-tab Switcher
+  var toolTabs = [].slice.call(document.querySelectorAll('[data-tool]'));
+  var toolPanels = [].slice.call(document.querySelectorAll('[data-panel]'));
+  toolTabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      var idx = t.getAttribute('data-tool');
+      toolTabs.forEach(function(x){
+        var on = x === t;
+        x.classList.toggle('on', on);
+        x.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      toolPanels.forEach(function(p){
+        p.classList.toggle('on', p.getAttribute('data-panel') === idx);
+      });
+    });
+  });
+
+  // 2. Approved Dubeom 2-Col Skills Rail
+  var skills = [
+    {
+      eyebrow: 'CRM · 리텐션',
+      title: '회당 발송량은 73% 줄이고, ROAS는 1.9배로 높였습니다',
+      desc: '최근 구매한 고객을 빼고 관심을 보인 고객 중심으로 선별해 발송했습니다. 전체 발송과 선별 발송의 성과는 카페24 주문 기준으로 비교했습니다.',
+      pills: [['데이터라이즈',1],['스냅푸시',1],['카카오 비즈니스',1],['아이앱스',0]],
+      proofs: [
+        ['01','더블유아일랜드 · 2026 순수 친구톡 50건','가중 ROAS 1.9배 · 전체 164.2%(19건) vs 선별 312.2%(31건 · 행동 조건 12건 364.2%)','cases/crm.html'],
+        ['소재','친구톡 3단 레이아웃 · Figma','마감 시각·할인율·쿠폰 버튼 순으로 구성해 사내 기본 템플릿에 적용','cases/crm.html#layout'],
+        ['협상','외부 솔루션사 2단계 재계약 협의','월 고정비 50% 인하 후 재협상으로 전액 면제 · 발송비 별도','cases/partner.html#negotiation']
+      ]
+    },
+    {
+      eyebrow: '자사몰 · 프로모션',
+      title: '쿠폰을 늘리는 대신 적용 상품과 받는 위치를 바꿨습니다',
+      desc: '원가율은 할인 폭을 지키는 기준으로, 상품 선별과 발급 위치는 사용률을 바꾸는 요인으로 나눠 운영했습니다. 카테고리 상단 ‘쿠폰 모두받기’로 오픈 3일 만에 전월 다운로드의 80%를 모았습니다.',
+      pills: [['카페24',1],['Figma',1],['이지어드민',0],['스마트스토어',0],['스냅리뷰',0]],
+      proofs: [
+        ['02','더블유아일랜드 · 격주 정기 프로모션','평균 쿠폰 사용률 5.7% → 13.8% · 2.4배 (개편 전·후 각 3건)','cases/promo.html'],
+        ['기준','수익성 가드레일 · 유관 팀 조율','월매출 상위 10위 할인 제외 · 공구 중복 상품 제외 및 원복','cases/promo.html#collab'],
+        ['도구','도구 02 · 프로모션 운영 대시보드','경영진 포함 3명 실사용 · 오픈 전 쿠폰 17건 중 수정 필요 11건 식별','ax-guide.html#ax-02']
+      ]
+    },
+    {
+      eyebrow: '퍼포먼스 · 협업',
+      title: '클릭률 1위 대신 ROAS가 높은 소재를 유지했습니다',
+      desc: '재고를 확인한 SKU로 숏폼 6종을 집행했고, 클릭률 1위(5.1%)보다 ROAS가 높은 소재 1(488.2% · CTR 3.8%)을 주력으로 유지했습니다. 인플루언서 협업도 부담을 낮춘 1:1 소통으로 진행했습니다.',
+      pills: [['Meta 광고 관리자',1],['GLOVV',1],['CapCut',0],['Photoshop',0],['네이버 브랜드검색',0],['ZVZO',0]],
+      proofs: [
+        ['03','더블유아일랜드 · 숏폼 6종 단독','합산 ROAS · Meta 327.8% / 카페24 라스트클릭 165.8%','cases/meta.html'],
+        ['협업','닥터스텍 · 뷰티·스포츠 무상 시딩','무상 협업 19명 중 18건 릴스 게시(94.7%) · 유튜브 13채널 무상 협찬','cases/partner.html#seeding'],
+        ['운영','더블유아일랜드 · 올리브영 세일','거주지 근처 매장도 허용하도록 가이드를 고쳐 47분 만에 재승인','#cases']
+      ]
+    },
+    {
+      eyebrow: 'AI 업무 자동화',
+      title: '성과 집계부터 협찬 관리까지 도구 3종으로 정리했습니다',
+      desc: '외부 솔루션 API 연동 방식을 협의해 성과 판정 대시보드를 정리하고, 기획전 원가 필터·쿠폰 점검과 협찬 메일 연동을 팀 실무에 적용했습니다.',
+      pills: [['Claude Code',1],['Codex',1],['카페24 API',0],['Google Apps Script',0]],
+      proofs: [
+        ['01','CRM 성과 통합 대시보드','4개 매체 캠페인 371건을 발송 후 7일 이내 주문 기준으로 통합','ax-guide.html#ax-01'],
+        ['02','프로모션 운영 대시보드','경영진 포함 3명 실사용 · 원가 필터 · 사전 점검 11/17건 식별','ax-guide.html#ax-02'],
+        ['03','PPL 관리 대시보드','시트 8개를 합쳐 협업 53건 관리 · Gmail 연동 후 유료 메일 도구 해지','ax-guide.html#ax-03']
+      ]
+    }
+  ];
+  var pane = document.getElementById('sk-pane');
+  var skBtns = [].slice.call(document.querySelectorAll('[data-skill]'));
+  function renderSkill(i) {
+    var s = skills[i]; if (!s || !pane) return;
+    skBtns.forEach(function(b, n){
+      var on = n === i;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    pane.textContent = '';
+    var ey = document.createElement('span'); ey.className = 'sk-eyebrow'; ey.textContent = s.eyebrow; pane.appendChild(ey);
+    var hh = document.createElement('h3'); hh.className = 'sk-h'; hh.textContent = s.title; pane.appendChild(hh);
+    var dd = document.createElement('p'); dd.className = 'sk-desc'; dd.textContent = s.desc; pane.appendChild(dd);
+    var ul = document.createElement('ul'); ul.className = 'sk-pills'; ul.setAttribute('aria-label', '사용 도구');
+    s.pills.forEach(function(p){
+      var li = document.createElement('li');
+      if (p[1]) { li.className = 'core'; var dot = document.createElement('i'); li.appendChild(dot); }
+      li.appendChild(document.createTextNode(p[0]));
+      ul.appendChild(li);
+    });
+    pane.appendChild(ul);
+    var pr = document.createElement('div'); pr.className = 'sk-proofs';
+    s.proofs.forEach(function(r){
+      var a = document.createElement('a'); a.className = 'sk-row'; a.href = r[3];
+      var b = document.createElement('span'); b.className = 'sk-badge'; b.textContent = r[0]; a.appendChild(b);
+      var rt = document.createElement('span'); rt.className = 'sk-rt';
+      var sm = document.createElement('small'); sm.textContent = r[1]; rt.appendChild(sm);
+      var st = document.createElement('strong'); st.textContent = r[2]; rt.appendChild(st);
+      a.appendChild(rt);
+      var ar = document.createElement('span'); ar.className = 'sk-arr'; ar.textContent = '→'; a.appendChild(ar);
+      pr.appendChild(a);
+    });
+    pane.appendChild(pr);
+  }
+  skBtns.forEach(function(b, i){ b.addEventListener('click', function(){ renderSkill(i); }); });
+  renderSkill(0);
+
+  // 3. Email Copy Button
+  document.querySelectorAll('[data-copy-email]').forEach(function(btn){
+    var orig = btn.textContent;
+    btn.addEventListener('click', function(){
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText('namgh98@naver.com').then(function(){
+          btn.textContent = '복사됨 ✓';
+          setTimeout(function(){ btn.textContent = orig; }, 2000);
+        });
+      }
+    });
+  });
+
+  // 4. Scroll Active Nav Indicator
+  var navItems = [].slice.call(document.querySelectorAll('.topbar .nav a[href^="#"]'));
+  function updateNav(){
+    var active = navItems.filter(function(a){
+      var el = document.querySelector(a.getAttribute('href'));
+      return el && el.getBoundingClientRect().top <= 120;
+    }).pop();
+    navItems.forEach(function(a){
+      if (a === active) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  addEventListener('scroll', updateNav, {passive:true});
+  updateNav();
+})();
+</script>
+<script>if(matchMedia('(max-width:899px)').matches){document.querySelectorAll('a[href$="deck.html"]').forEach(function(a){a.search='?deck';});}</script></body>
+</html>
